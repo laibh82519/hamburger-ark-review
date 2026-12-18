@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -74,16 +75,26 @@ def clip_text(value: object, limit: int = 500) -> str:
     for phrase in BANNED_PHRASES:
         if phrase.lower() in lowered:
             raise ValueError("forbidden phrase")
-    if "$" in text or "股數" in text or "現值" in text or "付出成本" in text:
+    if "$" in text or "現值" in text or "付出成本" in text:
         raise ValueError("forbidden phrase")
     return text
+
+
+def ceil_pct(value: float) -> float:
+    """Round a percentage up by magnitude to 2 decimal places."""
+    number = float(value)
+    if number == 0:
+        return 0.0
+    if number > 0:
+        return math.ceil(number * 100 - 1e-12) / 100
+    return -math.ceil(abs(number) * 100 - 1e-12) / 100
 
 
 def fmt_pct(value: float | None, digits: int = 2, signed: bool = True) -> str:
     if value is None:
         return "—"
-    number = float(value)
-    text = f"{number:.{digits}f}"
+    number = ceil_pct(value)
+    text = f"{number:.2f}"
     if signed and number > 0:
         text = "+" + text
     return text + "%"
@@ -117,18 +128,44 @@ def theme_of(symbol: str, name: str) -> tuple[str, str]:
     return "other", "其他"
 
 
-def level_band(k9: float | None) -> tuple[str, str]:
+def position_level(k9: float | None) -> int | None:
+    """Map a 0–100 stochastic reading onto hourglass levels 1 (low) through 9 (high)."""
     if k9 is None:
-        return "位階不足", "沒有 K9，這次不拿位階做結論。"
-    if k9 < 20:
-        return "低檔區", f"K9 {k9:.1f}，短線在低檔。"
-    if k9 < 45:
-        return "中低區", f"K9 {k9:.1f}，還在中低檔，不算過熱。"
-    if k9 < 70:
-        return "中性區", f"K9 {k9:.1f}，位階中性。"
-    if k9 < 80:
-        return "偏高區", f"K9 {k9:.1f}，位階偏高，追價空間變小。"
-    return "高檔過熱", f"K9 {k9:.1f}，短線過熱。"
+        return None
+    level = math.ceil((float(k9) / 11.12) - 1e-9)
+    if level < 1:
+        return 1
+    if level > 9:
+        return 9
+    return level
+
+
+def band_name(level: int | None) -> str:
+    if level is None:
+        return "位階不足"
+    if level <= 2:
+        return "低位階"
+    if level <= 4:
+        return "中低位階"
+    if level == 5:
+        return "中位階"
+    if level <= 7:
+        return "中高位階"
+    return "高位階"
+
+
+def level_band(k9: float | None) -> tuple[str, str]:
+    level = position_level(k9)
+    if level is None:
+        return "位階不足", "這次沒有位階，不拿位階做結論。"
+    name = band_name(level)
+    return name, name
+
+
+def holding_sort_key(row: dict) -> tuple:
+    """Numeric Taiwan codes first, then US tickers A–Z."""
+    market = 0 if row.get("market") == "TW" else 1
+    return (market, row.get("symbol") or "")
 
 
 def size_tier(weight: float) -> str:
@@ -144,28 +181,29 @@ def size_tier(weight: float) -> str:
 def size_note(weight: float, ret: float) -> str:
     tier = size_tier(weight)
     if weight >= 5 and ret <= -10:
-        return f"{tier} 權重 {weight:.2f}% 還在水下，部位偏大。"
+        return f"{tier} 權重 {fmt_pct(weight, signed=False)} 仍是負報酬，部位偏大。"
     if weight >= 2 and ret <= -15:
-        return f"{tier} 權重 {weight:.2f}% 跌幅已深，權重和虧損不對稱。"
+        return f"{tier} 權重 {fmt_pct(weight, signed=False)} 跌幅已深，權重和虧損不對稱。"
     if weight >= 5 and ret >= 15:
-        return f"{tier} 權重 {weight:.2f}% 且獲利已厚，留意單一檔過重。"
-    return f"{tier}，權重 {weight:.2f}%，和這個角色大致相符。"
+        return f"{tier} 權重 {fmt_pct(weight, signed=False)} 且獲利已厚，留意單一檔過重。"
+    return f"{tier}，權重 {fmt_pct(weight, signed=False)}，和這個角色大致相符。"
 
 
 def logic_view(ret: float, contrib: float, k9: float | None) -> tuple[str, str]:
+    rate = fmt_pct(ret)
     if ret <= -20 or contrib <= -0.5 or (k9 is not None and k9 < 25 and ret <= -10):
-        note = f"未實現報酬 {fmt_pct(ret)}，報酬貢獻 {fmt_pct(contrib)}。"
+        note = f"報酬率 {rate}。"
         if k9 is not None and k9 < 25:
             note += "短線位階也偏弱，原來的持有理由要重新對過。"
         else:
             note += "拖累已經不小，不能只用長線故事帶過。"
         return "邏輯轉弱", note
     if ret > -8 and (k9 is None or k9 >= 40) and contrib > -0.15:
-        note = f"回撤有限（{fmt_pct(ret)}），對整體的拖累也不重。"
+        note = f"回撤有限（報酬率 {rate}）。"
         if k9 is not None:
-            note += f" K9 {k9:.1f} 還沒壞。"
+            note += f" 位階仍是{band_name(position_level(k9))}。"
         return "邏輯仍在", note
-    note = f"報酬 {fmt_pct(ret)}、貢獻 {fmt_pct(contrib)}，還沒失控，但理由不夠強到可以加碼。"
+    note = f"報酬率 {rate}，還沒失控，但理由不夠強到可以加碼。"
     return "需重新確認", note
 
 
@@ -195,6 +233,10 @@ def annotate(holding: dict) -> dict:
         "unrealized_return_pct": ret,
         "contribution_pct": contrib,
         "k9": k9,
+        "shares": _public_shares(holding.get("shares")),
+        "unrealized_pnl": None if holding.get("unrealized_pnl") is None else float(holding.get("unrealized_pnl")),
+        "currency": holding.get("currency") if holding.get("currency") in {"TWD", "USD"} else None,
+        "position_level": position_level(k9),
         "theme_id": theme_id,
         "theme_label": theme_label,
         "level_band": band,
@@ -267,19 +309,22 @@ def four_answers(row: dict, semi_weight: float) -> dict:
             f"已經不是小回檔。{theme}的故事若還在，也要先承認部位正在拖累組合。"
         )
     elif row["logic_status"] == "邏輯仍在":
-        logic = f"邏輯還在。{row['symbol']} 報酬 {fmt_pct(ret)}，K9 仍是{band}，這次回撤還沒打到持有理由。"
+        if k9 is None:
+            logic = f"邏輯還在。{row['symbol']} 報酬 {fmt_pct(ret)}，這次回撤還沒打到持有理由。"
+        else:
+            logic = f"邏輯還在。{row['symbol']} 報酬 {fmt_pct(ret)}，位階仍是{band}，這次回撤還沒打到持有理由。"
     else:
         logic = f"要重新確認。{row['symbol']} 報酬 {fmt_pct(ret)}、貢獻 {fmt_pct(contrib)}，理由沒有強到可以再加碼。"
     if contrib <= -0.35 or (weight >= 2 and ret < 0):
         efficiency = (
-            f"資金效率偏低。權重 {weight:.2f}% 卻貢獻了 {fmt_pct(contrib)}，"
+            f"資金效率偏低。權重 {fmt_pct(weight, signed=False)} 卻貢獻了 {fmt_pct(contrib)}，"
             "同樣的比重若沒有這段拖累，整體報酬會少掉這一截。"
         )
     else:
-        efficiency = f"資金效率還好。權重只有 {weight:.2f}%，對整體的影響是 {fmt_pct(contrib)}，不是主要漏水點。"
+        efficiency = f"資金效率還好。權重只有 {fmt_pct(weight, signed=False)}，對整體的影響是 {fmt_pct(contrib)}，不是主要漏水點。"
     if row["theme_id"] in HOT_THEMES and semi_weight >= 15 and ret < 0:
         alternative = (
-            f"半導體相關權重合計已有 {semi_weight:.1f}%。{row['symbol']} 又是{theme}且在水下，"
+            f"半導體相關權重合計已有 {fmt_pct(semi_weight, signed=False)}。{row['symbol']} 又是{theme}且為負報酬，"
             "與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。"
         )
     elif row["theme_id"] == "leveraged":
@@ -291,11 +336,16 @@ def four_answers(row: dict, semi_weight: float) -> dict:
         )
     if k9 is not None and k9 < 30 and ret <= -15:
         payoff = (
-            f"K9 {k9:.1f} 已在{band}，未實現報酬 {fmt_pct(ret)}。續抱的機會是止跌後的反彈；"
+            f"位階是{band}，未實現報酬 {fmt_pct(ret)}。續抱的機會是止跌後的反彈；"
             "風險是趨勢還沒走完，權重會繼續把整體往下拉。"
         )
     elif k9 is not None and k9 >= 70:
-        payoff = f"K9 {k9:.1f} 在{band}，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。"
+        payoff = f"位階是{band}，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。"
+    elif k9 is None:
+        payoff = (
+            f"這次沒有位階可對，報酬 {fmt_pct(ret)}。續抱可以，但要設清楚觀察點："
+            "止跌才留，繼續破位就縮小。"
+        )
     else:
         payoff = (
             f"位階是{band}，報酬 {fmt_pct(ret)}。續抱可以，但要設清楚觀察點："
@@ -330,7 +380,7 @@ def build_ark_review(
     macro_notes: list[str] | None = None,
 ) -> dict:
     rows = [annotate(holding) for holding in holdings]
-    rows.sort(key=lambda row: (-row["weight_pct"], row["symbol"]))
+    rows.sort(key=holding_sort_key)
     count = len(rows)
     tw_weight = float((market_weights_pct or {}).get("TW") or 0)
     us_weight = float((market_weights_pct or {}).get("US") or 0)
@@ -424,16 +474,16 @@ def build_ark_review(
         )
 
     if risk_level == "偏高":
-        posture = f"風控姿勢是先縮小，不是逢低攤平。優先看 {_names(queue, 2)}，槓桿權重 {leveraged_weight:.1f}% 不再加。"
+        posture = f"風控姿勢是先縮小，不是逢低攤平。優先看 {_names(queue, 2)}，槓桿權重 {fmt_pct(leveraged_weight, signed=False)} 不再加。"
     elif risk_level == "可控":
         posture = "風控水位還在可接受範圍。維持核心，只汰掉邏輯轉弱的小部位，不因為短線起伏改整個結構。"
     else:
-        posture = f"風控水位中等。攻擊型主題權重 {aggressive:.1f}%，水下的主力部位權重 {underwater_heavy_weight:.1f}%。這段先調節拖累，不加重新倉。"
+        posture = f"風控水位中等。攻擊型主題權重 {fmt_pct(aggressive, signed=False)}，負報酬的主力部位權重 {fmt_pct(underwater_heavy_weight, signed=False)}。這段先調節拖累，不加重新倉。"
 
     macro_block = _attach_notes(macro or unavailable_macro(), macro_notes or [])
     backdrop = macro_block.get("operation_impact") or "這次沒有足夠的公開行情，結論只看部位本身。"
     drag_text = (
-        f"最大的拖累是 {drag['symbol']} {drag['name']}，權重 {drag['weight_pct']:.2f}%，報酬貢獻 {fmt_pct(drag['contribution_pct'])}。"
+        f"最大的拖累是 {drag['symbol']} {drag['name']}，權重 {fmt_pct(drag['weight_pct'], signed=False)}，報酬貢獻 {fmt_pct(drag['contribution_pct'])}。"
         if drag
         else "目前沒有明顯的負貢獻檔。"
     )
@@ -449,30 +499,29 @@ def build_ark_review(
     takeaway = _one_line(portfolio_return_pct, risk_level, queue, leveraged_weight, aggressive)
     summary_paragraphs = [
         (
-            f"整體未實現報酬 {fmt_pct(portfolio_return_pct)}。台股權重 {tw_weight:.2f}%，美股權重 {us_weight:.2f}%。"
-            f"水上 {len(winners)} 檔、權重 {winner_weight:.1f}%；水下 {len(losers)} 檔、權重 {loser_weight:.1f}%。"
+            f"整體報酬（台股＋美股合併） {fmt_pct(portfolio_return_pct)}。台股權重 {fmt_pct(tw_weight, signed=False)}，美股權重 {fmt_pct(us_weight, signed=False)}。"
+            f"正報酬 {len(winners)} 檔、負報酬 {len(losers)} 檔。"
         ),
         " ".join(part for part in (drag_text, lead_text) if part),
         backdrop,
     ]
     inventory_paragraphs = [
-        f"目前 {count} 檔。台股 {tw_weight:.2f}%，美股 {us_weight:.2f}%，資金主要在美股。",
+        f"目前 {count} 檔。台股 {fmt_pct(tw_weight, signed=False)}，美股 {fmt_pct(us_weight, signed=False)}，資金主要在美股。",
         (
-            f"賺錢的 {len(winners)} 檔，權重合計 {winner_weight:.1f}%；"
-            f"還在水下的 {len(losers)} 檔，權重合計 {loser_weight:.1f}%。"
-            + (f"打平的有 {len(flats)} 檔。" if flats else "")
+            f"正報酬 {len(winners)} 檔，負報酬 {len(losers)} 檔。"
+            + (f"打平 {len(flats)} 檔。" if flats else "")
         ),
         "看貢獻而不是只看漲跌：" + drag_text,
     ]
     structure_paragraphs = [
         (
-            f"第一大權重 {ordered[0]['symbol'] if ordered else '—'} 占 {top1:.2f}%，"
-            f"前 5 大合計 {top5:.1f}%，前 10 大合計 {top10:.1f}%。"
+            f"第一大權重 {ordered[0]['symbol'] if ordered else '—'} 占 {fmt_pct(top1, signed=False)}，"
+            f"前 5 大合計 {fmt_pct(top5, signed=False)}，前 10 大合計 {fmt_pct(top10, signed=False)}。"
         ),
         (
-            f"半導體、AI 與科技、槓桿這類攻擊型主題合計 {aggressive:.1f}%；"
-            f"廣域高息、能源、醫療、金融這類較穩的部位合計 {steady:.1f}%。"
-            f"單一最大主題是 {themes[0]['label'] if themes else '—'}，權重 {themes[0]['weight_pct']:.1f}%。" if themes else ""
+            f"半導體、AI 與科技、槓桿這類攻擊型主題合計 {fmt_pct(aggressive, signed=False)}；"
+            f"廣域高息、能源、醫療、金融這類較穩的部位合計 {fmt_pct(steady, signed=False)}。"
+            f"單一最大主題是 {themes[0]['label'] if themes else '—'}，權重 {fmt_pct(themes[0]['weight_pct'], signed=False)}。" if themes else ""
         ),
         _verdict_sentence(verdict_tag, top5, aggressive, leveraged_weight),
     ]
@@ -482,26 +531,26 @@ def build_ark_review(
         f"題材屬半導體、AI 與科技或槓桿，但 K9 已到 55 以上、不再是低檔優勢的有 {len(theme_gap)} 檔。",
     ]
     risk_paragraphs = [
-        f"槓桿部位權重 {leveraged_weight:.1f}%" + (f"，主要是 {_names(leveraged_rows, 3)}。" if leveraged_rows else "。"),
-        f"半導體權重 {semi_weight:.1f}%，攻擊型主題合計 {aggressive:.1f}%。權重至少 2% 且還在水下的部位，合計 {underwater_heavy_weight:.1f}%。",
+        f"槓桿部位權重 {fmt_pct(leveraged_weight, signed=False)}" + (f"，主要是 {_names(leveraged_rows, 3)}。" if leveraged_rows else "。"),
+        f"半導體權重 {fmt_pct(semi_weight, signed=False)}，攻擊型主題合計 {fmt_pct(aggressive, signed=False)}。權重至少 2% 且為負報酬的部位，合計 {fmt_pct(underwater_heavy_weight, signed=False)}。",
         posture + " 這段只看已投入的持股結構。CSV 沒有外部現金，不能把帳戶裡的閒錢算進來。",
     ]
     strengths = []
     if winner_weight >= 25:
-        strengths.append(f"還有 {winner_weight:.1f}% 的權重在水上，不是整組一起壞掉。")
+        strengths.append(f"還有 {fmt_pct(winner_weight, signed=False)} 的權重是正報酬，不是整組一起壞掉。")
     if steady >= 15:
-        strengths.append(f"約 {steady:.1f}% 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。")
+        strengths.append(f"約 {fmt_pct(steady, signed=False)} 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。")
     if top1 < 12:
-        strengths.append(f"單一檔最大權重 {top1:.1f}%，還沒有到押注單一公司的程度。")
+        strengths.append(f"單一檔最大權重 {fmt_pct(top1, signed=False)}，還沒有到押注單一公司的程度。")
     if not strengths:
         strengths.append("部位有分散在台美兩地，調整時還有可以互換的空間。")
     risks = [drag_text]
     if leveraged_weight >= 3:
-        risks.append(f"槓桿權重 {leveraged_weight:.1f}%，波動會比現貨部位更大。")
+        risks.append(f"槓桿權重 {fmt_pct(leveraged_weight, signed=False)}，波動會比現貨部位更大。")
     if aggressive >= 35:
-        risks.append(f"攻擊型主題權重 {aggressive:.1f}%，指數轉弱時組合會一起承壓。")
+        risks.append(f"攻擊型主題權重 {fmt_pct(aggressive, signed=False)}，指數轉弱時組合會一起承壓。")
     if underwater_heavy_weight >= 10:
-        risks.append(f"水下的主力部位權重達 {underwater_heavy_weight:.1f}%，拖累不是小倉造成的。")
+        risks.append(f"負報酬的主力部位權重達 {fmt_pct(underwater_heavy_weight, signed=False)}，拖累不是小倉造成的。")
     watch = []
     if queue:
         watch.append(f"先看 {_names(queue, 3)} 的調節四問，這是近端最影響整體的幾檔。")
@@ -511,7 +560,7 @@ def build_ark_review(
     if score_line:
         watch.append(score_line)
     if not watch:
-        watch.append("下一步就看水下主力部位有沒有止跌，沒有止跌就不加倉。")
+        watch.append("下一步就看負報酬的主力部位有沒有止跌，沒有止跌就不加倉。")
 
     return {
         "one_line": takeaway,
@@ -578,21 +627,21 @@ def _contrib_brief(row: dict) -> dict:
 
 def _verdict_sentence(tag: str, top5: float, aggressive: float, leveraged: float) -> str:
     if tag == "偏集中":
-        return f"結論是偏集中。前 5 大已有 {top5:.1f}%，攻擊型主題 {aggressive:.1f}%。還持有得住，但已經不適合再往同一個方向加碼。"
+        return f"結論是偏集中。前 5 大已有 {fmt_pct(top5, signed=False)}，攻擊型主題 {fmt_pct(aggressive, signed=False)}。還持有得住，但已經不適合再往同一個方向加碼。"
     if tag == "風險偏高":
-        return f"結論是風險偏高。槓桿權重 {leveraged:.1f}% 會放大漲跌，現在先降這部分，不談擴張。"
+        return f"結論是風險偏高。槓桿權重 {fmt_pct(leveraged, signed=False)} 會放大漲跌，現在先降這部分，不談擴張。"
     if tag == "大致均衡":
         return "結論是大致均衡。權重沒有過度堆在少數檔，主題也有分開，維持這個結構比重排更重要。"
-    return f"結論是集中度中等。攻擊型主題 {aggressive:.1f}% 還能接受，但再往上加就會變成單一故事。"
+    return f"結論是集中度中等。攻擊型主題 {fmt_pct(aggressive, signed=False)} 還能接受，但再往上加就會變成單一故事。"
 
 
 def _one_line(portfolio_return: float, risk_level: str, queue: list[dict], leveraged: float, aggressive: float) -> str:
     names = _names(queue, 2)
     if risk_level == "偏高" or portfolio_return <= -8:
-        return f"先處理 {names}：這些部位又重又弱，槓桿權重 {leveraged:.1f}% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
+        return f"先處理 {names}：這些部位又重又弱，槓桿權重 {fmt_pct(leveraged, signed=False)} 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
     if risk_level == "可控" and portfolio_return >= 0:
         return f"結構還行，維持核心配置；只把 {names} 裡邏輯轉弱的部位換掉，不因為指數波動改整組。"
-    return f"近端以調節為主：先看 {names}，攻擊型主題權重 {aggressive:.1f}% 不再提高，高位階不加碼。"
+    return f"近端以調節為主：先看 {names}，攻擊型主題權重 {fmt_pct(aggressive, signed=False)} 不再提高，高位階不加碼。"
 
 
 def _macro_watch(macro: dict) -> str:
@@ -741,8 +790,8 @@ def _signal_note(name, kind, level, change_1d, change_5d, above20, above60, scor
         level_text = f"{level:.0f}"
         unit = "點"
     elif kind == "yield":
-        level_text = f"{level:.2f}"
-        unit = "%"
+        level_text = fmt_pct(level, signed=False)
+        unit = ""
     else:
         level_text = f"{level:.2f}"
         unit = ""
@@ -886,6 +935,26 @@ def _attach_notes(macro: dict, notes: list[str]) -> dict:
     return macro
 
 
+def _public_shares(value) -> int | float | None:
+    if value is None or value == "":
+        return None
+    number = float(value)
+    if not math.isfinite(number) or number < 0:
+        return None
+    if abs(number - round(number)) < 1e-9:
+        return int(round(number))
+    return round(number, 6)
+
+
+def _position_level_or_none(value) -> int | None:
+    if value is None or value == "":
+        return None
+    level = int(value)
+    if level < 1 or level > 9:
+        return None
+    return level
+
+
 def _float_or_none(value, digits: int | None = 4):
     if value is None or value == "":
         return None
@@ -970,6 +1039,10 @@ def public_ark_review(review: dict) -> dict:
                 "unrealized_return_pct": float(item.get("unrealized_return_pct") or 0),
                 "contribution_pct": float(item.get("contribution_pct") or 0),
                 "k9": None if item.get("k9") is None else float(item["k9"]),
+                "shares": _public_shares(item.get("shares")),
+                "unrealized_pnl": None if item.get("unrealized_pnl") is None else float(item.get("unrealized_pnl")),
+                "currency": item.get("currency") if item.get("currency") in {"TWD", "USD"} else None,
+                "position_level": _position_level_or_none(item.get("position_level")),
                 "theme_id": text(item.get("theme_id"), 24),
                 "theme_label": text(item.get("theme_label"), 24),
                 "level_band": text(item.get("level_band"), 16),

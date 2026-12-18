@@ -6,14 +6,10 @@ on:
   workflow_dispatch:
   schedule:
     # Asia/Taipei is UTC+8 all year. These weekday clocks stay on the same UTC weekday.
-    # 09:00 Taipei -> 01:00 UTC
-    # 15:00 Taipei -> 07:00 UTC
-    # 17:30 Taipei -> 09:30 UTC
-    # 23:45 Taipei -> 15:45 UTC
-    - cron: "0 1 * * 1-5"
-    - cron: "0 7 * * 1-5"
-    - cron: "30 9 * * 1-5"
-    - cron: "45 15 * * 1-5"
+    # 08:00 Taipei -> 00:00 UTC
+    # 16:00 Taipei -> 08:00 UTC
+    - cron: "0 0 * * 1-5"
+    - cron: "0 8 * * 1-5"
 
 permissions:
   contents: write

@@ -1,5 +1,8 @@
 (function () {
   const rows = [];
+  const sortState = { key: "symbol", dir: 1 };
+  const GAUGE_WIDTHS = [100, 80, 62, 44, 30, 44, 62, 80, 100];
+  const GAUGE_COLORS = ["#22c55e", "#4ade80", "#84cc16", "#cddc39", "#eab308", "#f59e0b", "#f97316", "#ea580c", "#ef4444"];
 
   document.addEventListener("DOMContentLoaded", init);
 
@@ -21,6 +24,17 @@
     window.addEventListener("beforeprint", () => {
       document.querySelectorAll("details").forEach((item) => { item.open = true; });
     });
+    document.querySelectorAll("table.holdings thead button.sort").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.key;
+        if (sortState.key === key) sortState.dir *= -1;
+        else {
+          sortState.key = key;
+          sortState.dir = 1;
+        }
+        applySort();
+      });
+    });
     document.getElementById("search").addEventListener("input", filterRows);
     document.getElementById("market").addEventListener("change", filterRows);
     document.getElementById("reset").addEventListener("click", () => {
@@ -39,11 +53,10 @@
     const when = formatDay(data.as_of);
     document.title = "漢堡的方舟復盤｜" + when.dotted + "｜科技版";
     document.getElementById("topline").textContent = when.dotted + " · 漢堡的投資筆記 · 百分比版";
-    document.getElementById("sideNote").innerHTML = "先看結構，再看價格。<br>先有風險預算，再談加碼。<br><br>股票快照 " + when.slash + "<br>Asia/Taipei<br><br>只顯示百分比與 K9<br>不含金額與現金";
+    document.getElementById("sideNote").innerHTML = "先看結構，再看價格。<br>先有風險預算，再談加碼。<br><br>股票快照 " + when.slash + "<br>Asia/Taipei<br><br>含股數與未實現損益<br>不含現金與帳戶資訊";
 
     const twCount = data.holdings.filter((item) => item.market === "TW").length;
     const usCount = data.holdings.filter((item) => item.market === "US").length;
-    document.getElementById("heroLead").textContent = (review.summary && review.summary.paragraphs && review.summary.paragraphs[0]) || "";
     const chips = document.getElementById("chips");
     chips.replaceChildren(chip("台股" + twCount + "檔"), chip("美股" + usCount + "檔"), chip("10段完整架構"));
 
@@ -64,7 +77,7 @@
     fillMacro(review);
     fillFinal(review);
     document.getElementById("conclusionText").textContent = review.conclusion || review.one_line || "—";
-    document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>僅顯示比例與指標，不含實際金額與現金部位。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
+    document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>不含個人現金部位與帳戶資訊。僅供個人復盤紀錄，非投資建議。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
     filterRows();
   }
 
@@ -141,34 +154,36 @@
     document.getElementById("usSummary").textContent = "美股｜" + usCount + "檔";
     document.getElementById("twBody").replaceChildren();
     document.getElementById("usBody").replaceChildren();
-    list.forEach((item) => {
+    list.slice().sort(compareHoldings).forEach((item) => {
       const tr = holdingRow(item);
       rows.push(tr);
       document.getElementById(item.market === "US" ? "usBody" : "twBody").append(tr);
     });
+    applySort();
   }
 
   function holdingRow(item) {
     const tr = document.createElement("tr");
+    const level = positionLevel(item);
     tr.dataset.code = item.symbol || "";
+    tr.dataset.symbol = item.symbol || "";
     tr.dataset.market = item.market === "US" ? "美股" : "台股";
     tr.dataset.theme = item.theme_label || "";
+    tr.dataset.shares = numberAttr(item.shares);
+    tr.dataset.ret = numberAttr(item.unrealized_return_pct);
+    tr.dataset.pnl = numberAttr(item.unrealized_pnl);
+    tr.dataset.level = level ? String(level) : "";
     tr.append(cell("標的", boldName(item.symbol, item.name)));
-    tr.append(metricCell("權重", pct(item.weight_pct, false), ""));
-    tr.append(metricCell("未實現報酬", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
-    tr.append(metricCell("報酬貢獻", pct(item.contribution_pct, true), signClass(item.contribution_pct)));
-    tr.append(metricCell("K9", k9Text(item.k9), ""));
+    tr.append(metricCell("股數", formatShares(item.shares), ""));
+    tr.append(metricCell("報酬率", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
+    tr.append(metricCell("未實現報酬", formatPnl(item.unrealized_pnl, item.currency, item.market), signClass(item.unrealized_pnl)));
     const judge = document.createElement("td");
-    judge.dataset.label = "位階／部位";
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = item.level_band || "位階不足";
-    const size = document.createElement("small");
-    size.textContent = (item.size_tier || "") + "。" + (item.size_note || "");
-    judge.append(tag, size);
+    judge.className = "level";
+    judge.dataset.label = "位階";
+    judge.append(hourglassGauge(level, bandLabel(level)));
     tr.append(judge);
     const logic = document.createElement("td");
-    logic.dataset.label = "邏輯與下一步";
+    logic.dataset.label = "重點與下一步";
     const title = document.createElement("b");
     title.textContent = (item.theme_label || "持股") + "｜" + (item.logic_status || "");
     const copy = document.createElement("p");
@@ -340,7 +355,7 @@
     const up = list.filter((item) => Number(item.unrealized_return_pct) > 0);
     const down = list.filter((item) => Number(item.unrealized_return_pct) < 0);
     const tr = document.createElement("tr");
-    [name, String(count), pct(weight, false), up.length + " 檔／" + pct(sum(up, "weight_pct"), false), down.length + " 檔／" + pct(sum(down, "weight_pct"), false)].forEach((text) => {
+    [name, String(count), pct(weight, false), up.length + " 檔", down.length + " 檔"].forEach((text) => {
       const td = document.createElement("td");
       td.textContent = text;
       tr.append(td);
@@ -478,9 +493,42 @@
   function pct(value, signed) {
     const number = Number(value);
     if (!Number.isFinite(number)) return "—";
-    const body = Math.abs(number) < 0.005 && number !== 0 ? number.toFixed(4) : number.toFixed(2);
+    const rounded = number === 0 ? 0 : (number > 0
+      ? Math.ceil(number * 100 - 1e-12) / 100
+      : -Math.ceil(Math.abs(number) * 100 - 1e-12) / 100);
+    const body = rounded.toFixed(2);
     if (!signed) return body + "%";
-    return (number > 0 ? "+" : "") + body + "%";
+    return (rounded > 0 ? "+" : "") + body + "%";
+  }
+
+  function formatShares(value) {
+    if (value == null || value === "") return "—";
+    const number = Number(value);
+    if (!Number.isFinite(number)) return "—";
+    if (Math.abs(number - Math.round(number)) < 1e-9) {
+      return Math.round(number).toLocaleString("en-US");
+    }
+    let trimmed = number.toFixed(6);
+    while (trimmed.endsWith("0")) trimmed = trimmed.slice(0, -1);
+    if (trimmed.endsWith(".")) trimmed = trimmed.slice(0, -1);
+    const parts = trimmed.split(".");
+    const whole = Number(parts[0]).toLocaleString("en-US");
+    return parts[1] ? whole + "." + parts[1] : whole;
+  }
+
+  function formatPnl(amount, currency, market) {
+    if (amount == null || amount === "") return "—";
+    const number = Number(amount);
+    if (!Number.isFinite(number)) return "—";
+    const code = currency === "USD" || currency === "TWD" ? currency : (market === "US" ? "USD" : market === "TW" ? "TWD" : "");
+    if (!code) return "—";
+    const prefix = code === "USD" ? "US$" : "NT$";
+    const sign = number > 0 ? "+" : number < 0 ? "-" : "";
+    const absolute = Math.abs(number);
+    const body = code === "USD"
+      ? absolute.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(absolute).toLocaleString("en-US");
+    return prefix + " " + sign + body;
   }
 
   function signClass(value) {
@@ -489,13 +537,92 @@
     return number > 0 ? "pos" : "neg";
   }
 
-  function k9Text(value) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toFixed(1) : "—";
+  function applySort() {
+    ["twBody", "usBody"].forEach((id) => {
+      const body = document.getElementById(id);
+      const items = [...body.querySelectorAll("tr")];
+      items.sort(compareRows);
+      items.forEach((row) => body.append(row));
+    });
+    document.querySelectorAll("table.holdings thead th[data-sort]").forEach((header) => {
+      if (header.dataset.sort === sortState.key) {
+        header.setAttribute("aria-sort", sortState.dir > 0 ? "ascending" : "descending");
+      } else header.removeAttribute("aria-sort");
+    });
   }
 
-  function sum(list, key) {
-    return list.reduce((total, item) => total + (Number(item[key]) || 0), 0);
+  function compareHoldings(a, b) {
+    const market = (a.market === "US") - (b.market === "US");
+    if (market) return market;
+    return (a.symbol || "").localeCompare(b.symbol || "", "en");
+  }
+
+  function compareRows(a, b) {
+    if (sortState.key === "symbol") {
+      return sortState.dir * (a.dataset.symbol || "").localeCompare(b.dataset.symbol || "", "en");
+    }
+    const left = Number(a.dataset[sortState.key]);
+    const right = Number(b.dataset[sortState.key]);
+    const leftOk = a.dataset[sortState.key] !== "" && Number.isFinite(left);
+    const rightOk = b.dataset[sortState.key] !== "" && Number.isFinite(right);
+    if (!leftOk && !rightOk) return (a.dataset.symbol || "").localeCompare(b.dataset.symbol || "", "en");
+    if (!leftOk) return 1;
+    if (!rightOk) return -1;
+    if (left !== right) return (left - right) * sortState.dir;
+    return (a.dataset.symbol || "").localeCompare(b.dataset.symbol || "", "en");
+  }
+
+  function positionLevel(item) {
+    const stored = Number(item.position_level);
+    if (Number.isInteger(stored) && stored >= 1 && stored <= 9) return stored;
+    const score = Number(item.k9);
+    if (!Number.isFinite(score)) return 0;
+    const level = Math.ceil(score / 11.12 - 1e-9);
+    if (level < 1) return 1;
+    if (level > 9) return 9;
+    return level;
+  }
+
+  function bandLabel(level) {
+    if (!level) return "位階不足";
+    if (level <= 2) return "低位階";
+    if (level <= 4) return "中低位階";
+    if (level === 5) return "中位階";
+    if (level <= 7) return "中高位階";
+    return "高位階";
+  }
+
+  function hourglassGauge(level, label) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "gauge");
+    svg.setAttribute("viewBox", "0 0 42 36");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+    svg.setAttribute("title", label);
+    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    title.textContent = label;
+    svg.append(title);
+    const barHeight = 2.4;
+    const gap = 1.8;
+    GAUGE_WIDTHS.forEach((percent, index) => {
+      const step = index + 1;
+      const width = 40 * percent / 100;
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", ((42 - width) / 2).toFixed(2));
+      rect.setAttribute("y", ((9 - step) * (barHeight + gap)).toFixed(2));
+      rect.setAttribute("width", width.toFixed(2));
+      rect.setAttribute("height", barHeight.toFixed(2));
+      rect.setAttribute("rx", "1.2");
+      rect.setAttribute("fill", step <= level ? GAUGE_COLORS[index] : "#4b5563");
+      svg.append(rect);
+    });
+    return svg;
+  }
+
+  function numberAttr(value) {
+    if (value == null || value === "") return "";
+    const number = Number(value);
+    return Number.isFinite(number) ? String(number) : "";
   }
 
   function formatDay(iso) {

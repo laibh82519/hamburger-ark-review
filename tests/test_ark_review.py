@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -182,6 +183,84 @@ class ArkReviewTests(unittest.TestCase):
             self.assertIn(title, summary)
         self.assertNotIn("$", summary)
         self.assertNotIn(_chars(0x8ECD, 0x4E8B), summary)
+        self.assertNotIn("水上", summary)
+        self.assertNotIn("水下", summary)
+        self.assert_no_numeric_k9(summary, "4. 各檔檢視", "5. 方舟位階排序")
+        self.assert_no_numeric_k9(summary, "6. 調節四問", "7. 風控水位")
+
+    def test_plain_counts_sort_and_section_six_bands(self):
+        review = ark.build_ark_review(
+            sample_holdings(),
+            portfolio_return_pct=-10.7,
+            market_weights_pct={"TW": 35, "US": 65},
+        )
+        blob = json.dumps(review, ensure_ascii=False)
+        self.assertNotIn("水上", blob)
+        self.assertNotIn("水下", blob)
+        lead = review["summary"]["paragraphs"][0]
+        self.assertRegex(lead, r"正報酬 \d+ 檔、負報酬 \d+ 檔。$")
+        self.assertNotRegex(lead, r"檔、權重")
+        inventory = review["inventory"]["paragraphs"][1]
+        self.assertRegex(inventory, r"^正報酬 \d+ 檔，負報酬 \d+ 檔。")
+        self.assertNotIn("權重", inventory)
+        self.assertNotIn("%", inventory)
+        prose = "\n".join(
+            item[key]
+            for item in review["four_questions"]
+            for key in ("logic", "efficiency", "alternative", "risk_reward", "action")
+        )
+        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", prose))
+        self.assertIsNone(re.search(r"\(K9", prose))
+        self.assertIn("中低位階", prose)
+        for row in review["holdings_review"]:
+            visible = "\n".join(row[key] or "" for key in ("level_band", "level_note", "logic_note", "size_note"))
+            self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", visible), visible)
+            self.assertIsNone(re.search(r"\(K9", visible), visible)
+        ordered = [row["symbol"] for row in review["holdings_review"]]
+        self.assertEqual(ordered, ["00631L", "2330", "AVGO", "MSFT", "NVDA", "XOM"])
+        mixed = [
+            {"market": "US", "symbol": "WDC"},
+            {"market": "TW", "symbol": "2330"},
+            {"market": "US", "symbol": "AAPL"},
+            {"market": "TW", "symbol": "0050"},
+            {"market": "US", "symbol": "AMD"},
+        ]
+        self.assertEqual(
+            [row["symbol"] for row in sorted(mixed, key=ark.holding_sort_key)],
+            ["0050", "2330", "AAPL", "AMD", "WDC"],
+        )
+        self.assertEqual(ark.position_level(0), 1)
+        self.assertEqual(ark.position_level(11.12), 1)
+        self.assertEqual(ark.position_level(55.6), 5)
+        self.assertEqual(ark.position_level(83.8), 8)
+        self.assertEqual(ark.position_level(100), 9)
+        self.assertIsNone(ark.position_level(None))
+        self.assertEqual(ark.level_band(13.2)[0], "低位階")
+        self.assertEqual(ark.level_band(83.8)[0], "高位階")
+        self.assertNotRegex(ark.level_band(83.8)[1], r"\d")
+        for relative in ("scripts/ark_review.py", "public/app.js", "public/index.html"):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("水上", source)
+            self.assertNotIn("水下", source)
+        page = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+        script = (ROOT / "public" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("heroLead", page)
+        self.assertNotIn("heroLead", script)
+        self.assertIn("正報酬檔數", page)
+        self.assertIn("負報酬檔數", page)
+        self.assertIn('data-key="level"', page)
+        section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
+        self.assertNotIn("K9", section4)
+        self.assertNotIn('data-key="k9"', section4)
+        self.assertNotIn("k9Text", script)
+        self.assertNotIn('metricCell("K9"', script)
+        for color in ("#22c55e", "#4ade80", "#84cc16", "#cddc39", "#eab308", "#f59e0b", "#f97316", "#ea580c", "#ef4444", "#4b5563"):
+            self.assertIn(color, script)
+
+    def assert_no_numeric_k9(self, text, start, end):
+        section = text.split(start, 1)[1].split(end, 1)[0]
+        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section), section[:240])
+        self.assertIsNone(re.search(r"\(K9", section))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -32,8 +33,6 @@ ZZZ,Zeta Test,"90","10","-100","-9%",US,USD,"100","10","1,000","900",-
 SYMBOLS = {"測試甲": "AAA1", "測試乙": "BBB2", "國泰臺韓科技": "00735"}
 
 LEAK_TOKENS = (
-    "27,884",
-    "27884",
     "100,000",
     "100000",
     "95,000",
@@ -48,7 +47,6 @@ LEAK_TOKENS = (
     "-4.7",
     "2.5%",
     "-9%",
-    "股數",
     "付出成本",
     "現值",
     "市價",
@@ -75,6 +73,10 @@ class ParserTests(unittest.TestCase):
     def test_tw_csv_skips_summary_rows_and_prefers_unrealized_pnl(self):
         raws = u.parse_tw_csv(TW_CSV, u.load_symbol_map_from(SYMBOLS), fx=30)
         self.assertEqual([item.symbol for item in raws], ["AAA1", "BBB2"])
+        self.assertEqual(raws[0].shares, 27884)
+        self.assertEqual(raws[0].unrealized_pnl, -5000)
+        self.assertEqual(raws[0].currency, "TWD")
+        self.assertEqual(raws[1].shares, 2000)
         self.assertNotIn("100000", repr(raws[0]))
         self.assertNotIn("95000", repr(raws[0]))
         public, portfolio, weights = u.percentages_from_raws(raws[:1] + raws[1:], places=6)
@@ -86,8 +88,14 @@ class ParserTests(unittest.TestCase):
         symbols = sorted(item.symbol for item in raws)
         self.assertEqual(symbols, ["BRK/B", "ZZZ"])
         zzz = next(item for item in raws if item.symbol == "ZZZ")
+        self.assertEqual(zzz.shares, 10)
+        self.assertEqual(zzz.unrealized_pnl, -100)
+        self.assertEqual(zzz.currency, "USD")
         public, _portfolio, _weights = u.percentages_from_raws([zzz], places=6)
         self.assertAlmostEqual(public[0]["unrealized_return_pct"], -10.0, places=6)
+        self.assertEqual(public[0]["unrealized_pnl"], -100)
+        self.assertEqual(public[0]["currency"], "USD")
+        self.assertEqual(public[0]["shares"], 10)
 
     def test_symbol_lookup_accepts_traditional_and_simple_tai(self):
         mapped = u.load_symbol_map_from(SYMBOLS)
@@ -111,6 +119,68 @@ class ParserTests(unittest.TestCase):
         raws = u.parse_tw_csv(text, {"甲": "AAA"}, fx=30)
         public, _portfolio, _weights = u.percentages_from_raws(raws, places=6)
         self.assertAlmostEqual(public[0]["unrealized_return_pct"], 10.0, places=6)
+
+    def test_share_column_prefers_current_inventory_and_merges_lots(self):
+        tw = (
+            "股票名稱,股數,總損益,交易別,成交均價,市價,現值,付出成本,預估損益,報酬率,幣別\n"
+            "甲,8,-9,現股,1,1,100,109,-9,-8%,TWD\n"
+            "甲,3,-2,現股,1,1,40,42,-2,-5%,TWD\n"
+        )
+        raws = u.merge_raws(u.parse_tw_csv(tw, {"甲": "1111"}, fx=30))
+        self.assertEqual(len(raws), 1)
+        self.assertEqual(raws[0].shares, 11)
+        self.assertEqual(raws[0].unrealized_pnl, -11)
+        self.assertEqual(raws[0].currency, "TWD")
+        us = (
+            "代號,股票名稱,最新價,目前庫存,投資損益,報酬率,市場,幣別,均價,可用庫存,庫存成本,現值,含息報酬率\n"
+            "QQQ,Fallback,\"10\",,\"-4.69\",\"-1%\",US,USD,\"10\",\"0.59835\",\"10\",\"9.4\",-\n"
+        )
+        parsed = u.parse_us_csv(us, fx=32)
+        self.assertEqual(parsed[0].shares, 0.59835)
+        self.assertEqual(parsed[0].unrealized_pnl, -4.69)
+        self.assertEqual(parsed[0].currency, "USD")
+        document = {
+            "schema_version": 1,
+            "as_of": "2026-12-18T08:00:00+08:00",
+            "portfolio_return_pct": -0.0008,
+            "market_weights_pct": {"TW": 40, "US": 60},
+            "holding_count": 1,
+            "review": {
+                "has_previous": False,
+                "top_gainers": [],
+                "top_losers": [],
+                "top_positive_contributors": [],
+                "top_negative_contributors": [],
+                "k9_oversold": [],
+                "k9_overbought": [],
+                "changes": {"added": [], "removed": [], "weight_shifts": []},
+            },
+            "holdings": [{
+                "market": "TW",
+                "symbol": "1111",
+                "name": "甲",
+                "weight_pct": 100,
+                "unrealized_return_pct": -0.0057,
+                "contribution_pct": -0.0057,
+                "k9": 10,
+                "shares": 1000,
+                "unrealized_pnl": -4746,
+                "currency": "TWD",
+                "現值": 999,
+            }],
+        }
+        blob = u.dumps_document(document)
+        loaded = json.loads(blob)
+        holding = loaded["holdings"][0]
+        self.assertEqual(holding["shares"], 1000)
+        self.assertEqual(holding["unrealized_pnl"], -4746)
+        self.assertEqual(holding["currency"], "TWD")
+        self.assertNotIn("現值", holding)
+        self.assertEqual(loaded["portfolio_return_pct"], -0.01)
+        self.assertEqual(u.fmt_pct(0.0008), "+0.01%")
+        self.assertEqual(u.fmt_pct(-0.0057), "-0.01%")
+        self.assertEqual(u.fmt_pct(0), "0.00%")
+        self.assertEqual(u.fmt_pct(1.1), "+1.10%")
 
 
 class MathAndReviewTests(unittest.TestCase):
@@ -412,17 +482,10 @@ class DriveAndPersistTests(unittest.TestCase):
         }
         clean = u.sanitize_document(dirty)
         blob = json.dumps(clean, ensure_ascii=False)
-        for token in ("shares", "27884", "999999", "現值", "cost_twd", "purpose", '"usd_twd"', "123456"):
+        for token in ("999999", "現值", "cost_twd", "purpose", '"usd_twd"', "123456"):
             self.assertNotIn(token, blob)
-        self.assertEqual(set(clean["holdings"][0]), {
-            "market",
-            "symbol",
-            "name",
-            "weight_pct",
-            "unrealized_return_pct",
-            "contribution_pct",
-            "k9",
-        })
+        self.assertEqual(clean["holdings"][0]["shares"], 27884)
+        self.assertNotIn("現值", clean["holdings"][0])
         dirty["holdings"][0]["weight_pct"] = 50000
         with self.assertRaises(u.LeakError):
             u.dumps_document(dirty)
@@ -489,7 +552,16 @@ class DriveAndPersistTests(unittest.TestCase):
             self.assertNotIn("fx_usd_twd", nova)
             loaded = json.loads(latest)
             self.assertNotIn("usd_twd", loaded)
-            self.assertNotIn("shares", latest)
+            self.assertEqual(by_symbol["AAA1"]["shares"], 27884)
+            self.assertEqual(by_symbol["AAA1"]["unrealized_pnl"], -5000)
+            self.assertEqual(by_symbol["AAA1"]["currency"], "TWD")
+            self.assertEqual(by_symbol["ZZZ"]["shares"], 10)
+            self.assertEqual(by_symbol["ZZZ"]["unrealized_pnl"], -100)
+            self.assertEqual(by_symbol["ZZZ"]["currency"], "USD")
+            self.assertNotIn("現值", latest)
+            self.assertNotIn("付出成本", latest)
+            self.assertNotIn("100,000", latest)
+            self.assertNotIn("100000", latest)
             shift_symbols = {item["symbol"] for item in loaded["review"]["changes"]["weight_shifts"]}
             self.assertIn("BBB2", shift_symbols)
             self.assertNotIn("AAA1", shift_symbols)
@@ -559,8 +631,12 @@ class SeedAndSiteContractTests(unittest.TestCase):
         }
         document = u.document_from_seed_snapshot(snapshot, as_of="2026-12-17T23:32:00+08:00")
         blob = u.dumps_document(document)
-        for token in ("purpose", "csv_sha256", '"usd_twd"', "shares", "現值", "do not copy"):
+        for token in ("purpose", "csv_sha256", '"usd_twd"', "現值", "do not copy"):
             self.assertNotIn(token, blob)
+        published = json.loads(blob)["holdings"]
+        tsmc = next(item for item in published if item["symbol"] == "2330")
+        self.assertEqual(tsmc["shares"], 10)
+        self.assertNotIn("unrealized_pnl", tsmc)
         self.assertIn("fx_usd_twd", json.loads(blob))
         self.assertFalse(json.loads(blob)["review"]["has_previous"])
         self.assertEqual(json.loads(blob)["review"]["changes"]["added"], [])
@@ -572,17 +648,17 @@ class SeedAndSiteContractTests(unittest.TestCase):
     def test_committed_site_is_percentage_only(self):
         latest_path = ROOT / "public" / "data" / "latest.json"
         nova_path = ROOT / "public" / "data" / "nova-summary.txt"
-        history_path = ROOT / "public" / "data" / "history" / "2026-12-17.json"
+        history_path = ROOT / "public" / "data" / "history" / "2026-12-18.json"
         symbol_path = ROOT / "scripts" / "tw_symbol_map.json"
         self.assertTrue(latest_path.exists())
         document = json.loads(latest_path.read_text(encoding="utf-8"))
         self.assertEqual(document["holding_count"], 64)
         self.assertEqual(len(document["holdings"]), 64)
-        self.assertAlmostEqual(document["portfolio_return_pct"], -10.764809, places=6)
-        self.assertAlmostEqual(document["market_weights_pct"]["TW"], 34.570832, places=6)
-        self.assertAlmostEqual(document["market_weights_pct"]["US"], 65.429168, places=6)
+        self.assertEqual(document["portfolio_return_pct"], u.ceil_pct(-11.864629))
+        self.assertEqual(document["market_weights_pct"]["TW"], u.ceil_pct(34.914363))
+        self.assertEqual(document["market_weights_pct"]["US"], u.ceil_pct(65.085637))
         self.assertTrue(document["as_of"].endswith("+08:00"))
-        self.assertFalse(document["review"]["has_previous"])
+        self.assertTrue(document["review"]["has_previous"])
         self.assertEqual(document["review"]["top_gainers"][0]["symbol"], "NVT")
         self.assertEqual(document["review"]["top_losers"][0]["symbol"], "APLD")
         self.assertEqual(document["review"]["k9_overbought"][0]["symbol"], "AVGO")
@@ -605,14 +681,17 @@ class SeedAndSiteContractTests(unittest.TestCase):
         tsmc = next(item for item in document["holdings"] if item["symbol"] == "2330")
         self.assertEqual(tsmc["name"], "台積電")
         blob = latest_path.read_text(encoding="utf-8")
-        for token in ("$", "股數", "現值", "付出成本", "purpose", "csv_sha256", '"usd_twd"', "shares"):
+        for token in ("$", "現值", "付出成本", "purpose", "csv_sha256", '"usd_twd"', "cost_twd", "pnl_twd"):
             self.assertNotIn(token, blob)
         self.assertEqual(history_path.read_text(encoding="utf-8"), blob)
         nova = nova_path.read_text(encoding="utf-8")
         self.assertIn("漢堡方舟復盤", nova)
-        self.assertIn("2026-12-17 23:32", nova)
-        self.assertIn("-10.76%", nova)
-        self.assertIn("尚無前期快照可比較", nova)
+        self.assertIn("2026-12-18 18:50", nova)
+        self.assertIn("-11.87%", nova)
+        self.assertNotIn("+0.000", nova)
+        self.assertIsNone(re.search(r"\d\.\d{3,}%", nova))
+        self.assertIn("與前次快照相比，沒有新增、移除，也沒有達 0.30 個百分點的權重變動。", nova)
+        self.assertIn("正報酬 12 檔，負報酬 52 檔。", nova)
         self.assertIn("1. 先講總結", nova)
         self.assertIn("10. 一句操作結論", nova)
         self.assertNotIn("$", nova)
@@ -638,20 +717,43 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn('href="#s1"', page)
         self.assertIn('href="#s10"', page)
         self.assertIn("https://www.instagram.com/ark_hamburger_lai", page)
-        self.assertIn("僅顯示比例與指標，不含實際金額與現金部位。", page)
-        self.assertIn("./data/nova-summary.txt", page)
-        self.assertIn("./data/latest.json", page)
+        self.assertIn("呈現持股結構、報酬率、股數與未實現損益紀錄，不含個人現金部位與帳戶資訊；僅供個人復盤紀錄，非投資建議。資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。", page)
+        self.assertIn("每檔列出股數、報酬率、未實現報酬、位階與檢視重點。", page)
+        section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
+        for label in ("股數", "報酬率", "未實現報酬", "位階", "重點與下一步"):
+            self.assertIn(label, section4)
+        self.assertNotIn("報酬貢獻", section4)
+        self.assertNotIn("權重", section4)
+        self.assertIn("資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。", page)
+        self.assertNotIn("heroLead", page)
+        self.assertNotIn("latest.json", page)
+        self.assertNotIn("nova-summary.txt", page)
+        self.assertIn("正報酬檔數", page)
+        self.assertIn("負報酬檔數", page)
         self.assertIn("./data/latest.json", js)
+        self.assertNotIn("水上", page + js + nova)
+        self.assertNotIn("水下", page + js + nova)
+        for start, end in (("4. 各檔檢視", "5. 方舟位階排序"), ("6. 調節四問", "7. 風控水位")):
+            section = nova.split(start, 1)[1].split(end, 1)[0]
+            self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section), section[:240])
+            self.assertIsNone(re.search(r"\(K9", section))
+        section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
+        self.assertNotIn("K9", section4)
+        self.assertNotIn('data-key="k9"', page)
         self.assertIn("#57d6eb", css)
         self.assertIn(".neg", css)
         self.assertIn(".pos", css)
         self.assertIn(".hero", css)
         self.assertIn(".conclusion", css)
-        self.assertNotIn("$", page + css + js + nova)
+        self.assertNotIn("$", page + css + nova)
+        self.assertNotIn("$", js.replace("NT$", "").replace("US$", ""))
+        self.assertIn("整體報酬（台股＋美股合併）", page)
         for token in ("openai", "chart.js", "grok", "chatgpt"):
             self.assertNotIn(token, js.lower())
-        for cron in ("0 1 * * 1-5", "0 7 * * 1-5", "30 9 * * 1-5", "45 15 * * 1-5"):
+        for cron in ("0 0 * * 1-5", "0 8 * * 1-5"):
             self.assertIn(cron, workflow)
+        for cron in ("0 1 * * 1-5", "0 7 * * 1-5", "30 9 * * 1-5", "45 15 * * 1-5"):
+            self.assertNotIn(cron, workflow)
         self.assertIn("GOOGLE_SERVICE_ACCOUNT_JSON", workflow)
         self.assertIn("actions/deploy-pages", workflow)
         self.assertIn("contents: write", workflow)
