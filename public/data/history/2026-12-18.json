@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-18T18:50:55+08:00",
+  "as_of": "2026-12-18T19:44:19+08:00",
   "timezone": "Asia/Taipei",
   "portfolio_return_pct": -11.87,
   "market_weights_pct": {
@@ -294,7 +294,10 @@
       "weight_pct": 9.06,
       "unrealized_return_pct": -26.16,
       "contribution_pct": -2.83,
-      "k9": 96.5858
+      "k9": 96.5858,
+      "shares": 22.78365,
+      "unrealized_pnl": -1073.05,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -303,7 +306,10 @@
       "weight_pct": 7.91,
       "unrealized_return_pct": -11.85,
       "contribution_pct": -0.94,
-      "k9": 97.9379
+      "k9": 97.9379,
+      "shares": 5.45022,
+      "unrealized_pnl": -355.74,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -312,7 +318,10 @@
       "weight_pct": 7.58,
       "unrealized_return_pct": -2.59,
       "contribution_pct": -0.18,
-      "k9": 63.8584
+      "k9": 63.8584,
+      "shares": 9.17536,
+      "unrealized_pnl": -67.2,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -321,7 +330,10 @@
       "weight_pct": 5.91,
       "unrealized_return_pct": -10.32,
       "contribution_pct": -0.6,
-      "k9": 34.7025
+      "k9": 34.7025,
+      "shares": 4.53014,
+      "unrealized_pnl": -227.02,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -330,7 +342,10 @@
       "weight_pct": 5.47,
       "unrealized_return_pct": -29.43,
       "contribution_pct": -2.01,
-      "k9": 71.1679
+      "k9": 71.1679,
+      "shares": 2556,
+      "unrealized_pnl": -25236.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -339,7 +354,10 @@
       "weight_pct": 4.85,
       "unrealized_return_pct": -4.75,
       "contribution_pct": -0.22,
-      "k9": 98.1491
+      "k9": 98.1491,
+      "shares": 4.62317,
+      "unrealized_pnl": -80.8,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -348,7 +366,10 @@
       "weight_pct": 3.99,
       "unrealized_return_pct": -4.88,
       "contribution_pct": -0.19,
-      "k9": 7.1686
+      "k9": 7.1686,
+      "shares": 1.01083,
+      "unrealized_pnl": -68.35,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -357,7 +378,10 @@
       "weight_pct": 3.59,
       "unrealized_return_pct": 0.01,
       "contribution_pct": 0.01,
-      "k9": 86.6875
+      "k9": 86.6875,
+      "shares": 4.65277,
+      "unrealized_pnl": 0.01,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -366,7 +390,10 @@
       "weight_pct": 3.03,
       "unrealized_return_pct": -7.93,
       "contribution_pct": -0.23,
-      "k9": 49.9683
+      "k9": 49.9683,
+      "shares": 2.4989,
+      "unrealized_pnl": -87.2,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -375,7 +402,10 @@
       "weight_pct": 2.94,
       "unrealized_return_pct": -18.11,
       "contribution_pct": -0.58,
-      "k9": 20.7078
+      "k9": 20.7078,
+      "shares": 20.01386,
+      "unrealized_pnl": -217.48,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -384,7 +414,10 @@
       "weight_pct": 2.89,
       "unrealized_return_pct": -6.31,
       "contribution_pct": -0.18,
-      "k9": 65.1282
+      "k9": 65.1282,
+      "shares": 1574,
+      "unrealized_pnl": -2145.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -393,7 +426,10 @@
       "weight_pct": 2.82,
       "unrealized_return_pct": 4.46,
       "contribution_pct": 0.11,
-      "k9": 97.5219
+      "k9": 97.5219,
+      "shares": 0.67438,
+      "unrealized_pnl": 40.12,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -402,7 +438,10 @@
       "weight_pct": 2.69,
       "unrealized_return_pct": -14.42,
       "contribution_pct": -0.4,
-      "k9": 77.5641
+      "k9": 77.5641,
+      "shares": 570,
+      "unrealized_pnl": -5010.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -411,7 +450,10 @@
       "weight_pct": 2.52,
       "unrealized_return_pct": -14.55,
       "contribution_pct": -0.38,
-      "k9": 74.2991
+      "k9": 74.2991,
+      "shares": 311,
+      "unrealized_pnl": -4746.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -420,7 +462,10 @@
       "weight_pct": 2.48,
       "unrealized_return_pct": -5.75,
       "contribution_pct": -0.14,
-      "k9": 15.1852
+      "k9": 15.1852,
+      "shares": 949,
+      "unrealized_pnl": -1668.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -429,7 +474,10 @@
       "weight_pct": 2.41,
       "unrealized_return_pct": -4.43,
       "contribution_pct": -0.1,
-      "k9": 36.3015
+      "k9": 36.3015,
+      "shares": 702,
+      "unrealized_pnl": -1233.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -438,7 +486,10 @@
       "weight_pct": 2.32,
       "unrealized_return_pct": -15.1,
       "contribution_pct": -0.37,
-      "k9": 93.5484
+      "k9": 93.5484,
+      "shares": 343,
+      "unrealized_pnl": -4553.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -447,7 +498,10 @@
       "weight_pct": 2.26,
       "unrealized_return_pct": -24.53,
       "contribution_pct": -0.65,
-      "k9": 93.8671
+      "k9": 93.8671,
+      "shares": 573,
+      "unrealized_pnl": -8117.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -456,7 +510,10 @@
       "weight_pct": 2.19,
       "unrealized_return_pct": -4.58,
       "contribution_pct": -0.1,
-      "k9": 51.1628
+      "k9": 51.1628,
+      "shares": 1162,
+      "unrealized_pnl": -1159.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -465,7 +522,10 @@
       "weight_pct": 1.57,
       "unrealized_return_pct": -25.49,
       "contribution_pct": -0.48,
-      "k9": 48.6909
+      "k9": 48.6909,
+      "shares": 1.4926,
+      "unrealized_pnl": -178.53,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -474,7 +534,10 @@
       "weight_pct": 1.23,
       "unrealized_return_pct": 2.2,
       "contribution_pct": 0.03,
-      "k9": 88.4866
+      "k9": 88.4866,
+      "shares": 0.5867,
+      "unrealized_pnl": 8.77,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -483,7 +546,10 @@
       "weight_pct": 1.2,
       "unrealized_return_pct": -17.89,
       "contribution_pct": -0.23,
-      "k9": 55.361
+      "k9": 55.361,
+      "shares": 346,
+      "unrealized_pnl": -2886.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -492,7 +558,10 @@
       "weight_pct": 1.11,
       "unrealized_return_pct": -2.94,
       "contribution_pct": -0.03,
-      "k9": 41.2699
+      "k9": 41.2699,
+      "shares": 946,
+      "unrealized_pnl": -368.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -501,7 +570,10 @@
       "weight_pct": 1.06,
       "unrealized_return_pct": -3.39,
       "contribution_pct": -0.04,
-      "k9": 32.4562
+      "k9": 32.4562,
+      "shares": 545,
+      "unrealized_pnl": -408.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -510,7 +582,10 @@
       "weight_pct": 0.9,
       "unrealized_return_pct": -0.36,
       "contribution_pct": -0.01,
-      "k9": 46.8589
+      "k9": 46.8589,
+      "shares": 1.05855,
+      "unrealized_pnl": -1.06,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -519,7 +594,10 @@
       "weight_pct": 0.88,
       "unrealized_return_pct": -2.45,
       "contribution_pct": -0.02,
-      "k9": 14.3197
+      "k9": 14.3197,
+      "shares": 1.16812,
+      "unrealized_pnl": -7.34,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -528,7 +606,10 @@
       "weight_pct": 0.88,
       "unrealized_return_pct": -2.86,
       "contribution_pct": -0.03,
-      "k9": 44.4879
+      "k9": 44.4879,
+      "shares": 0.52146,
+      "unrealized_pnl": -8.56,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -537,7 +618,10 @@
       "weight_pct": 0.87,
       "unrealized_return_pct": -3.79,
       "contribution_pct": -0.03,
-      "k9": 83.4023
+      "k9": 83.4023,
+      "shares": 0.87008,
+      "unrealized_pnl": -11.36,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -546,7 +630,10 @@
       "weight_pct": 0.78,
       "unrealized_return_pct": -18.09,
       "contribution_pct": -0.15,
-      "k9": 51.145
+      "k9": 51.145,
+      "shares": 335,
+      "unrealized_pnl": -1884.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -555,7 +642,10 @@
       "weight_pct": 0.76,
       "unrealized_return_pct": -17.32,
       "contribution_pct": -0.14,
-      "k9": 62.8571
+      "k9": 62.8571,
+      "shares": 302,
+      "unrealized_pnl": -1748.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -564,7 +654,10 @@
       "weight_pct": 0.75,
       "unrealized_return_pct": -1.62,
       "contribution_pct": -0.02,
-      "k9": 65.1164
+      "k9": 65.1164,
+      "shares": 440,
+      "unrealized_pnl": -136.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -573,7 +666,10 @@
       "weight_pct": 0.71,
       "unrealized_return_pct": 0.21,
       "contribution_pct": 0.01,
-      "k9": 98.8141
+      "k9": 98.8141,
+      "shares": 168,
+      "unrealized_pnl": 16.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -582,7 +678,10 @@
       "weight_pct": 0.69,
       "unrealized_return_pct": 14.51,
       "contribution_pct": 0.08,
-      "k9": 95.8939
+      "k9": 95.8939,
+      "shares": 0.77667,
+      "unrealized_pnl": 29.03,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -591,7 +690,10 @@
       "weight_pct": 0.67,
       "unrealized_return_pct": -1.38,
       "contribution_pct": -0.01,
-      "k9": 60.7144
+      "k9": 60.7144,
+      "shares": 157,
+      "unrealized_pnl": -103.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -600,7 +702,10 @@
       "weight_pct": 0.62,
       "unrealized_return_pct": 2.1,
       "contribution_pct": 0.02,
-      "k9": 94.965
+      "k9": 94.965,
+      "shares": 1.08126,
+      "unrealized_pnl": 4.19,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -609,7 +714,10 @@
       "weight_pct": 0.61,
       "unrealized_return_pct": 1.93,
       "contribution_pct": 0.02,
-      "k9": 94.7519
+      "k9": 94.7519,
+      "shares": 1.64671,
+      "unrealized_pnl": 3.85,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -618,7 +726,10 @@
       "weight_pct": 0.6,
       "unrealized_return_pct": 0.08,
       "contribution_pct": 0.01,
-      "k9": 74.8971
+      "k9": 74.8971,
+      "shares": 0.43777,
+      "unrealized_pnl": 0.15,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -627,7 +738,10 @@
       "weight_pct": 0.6,
       "unrealized_return_pct": -0.9,
       "contribution_pct": -0.01,
-      "k9": 23.153
+      "k9": 23.153,
+      "shares": 1.32505,
+      "unrealized_pnl": -1.8,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -636,7 +750,10 @@
       "weight_pct": 0.59,
       "unrealized_return_pct": -1.59,
       "contribution_pct": -0.01,
-      "k9": 38.2994
+      "k9": 38.2994,
+      "shares": 0.46769,
+      "unrealized_pnl": -3.17,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -645,7 +762,10 @@
       "weight_pct": 0.59,
       "unrealized_return_pct": -8.29,
       "contribution_pct": -0.05,
-      "k9": 69.5312
+      "k9": 69.5312,
+      "shares": 78,
+      "unrealized_pnl": -586.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -654,7 +774,10 @@
       "weight_pct": 0.59,
       "unrealized_return_pct": -2.35,
       "contribution_pct": -0.02,
-      "k9": 17.5556
+      "k9": 17.5556,
+      "shares": 0.59835,
+      "unrealized_pnl": -4.69,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -663,7 +786,10 @@
       "weight_pct": 0.59,
       "unrealized_return_pct": -20.04,
       "contribution_pct": -0.13,
-      "k9": 62.2575
+      "k9": 62.2575,
+      "shares": 143,
+      "unrealized_pnl": -1618.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -672,7 +798,10 @@
       "weight_pct": 0.58,
       "unrealized_return_pct": -35.92,
       "contribution_pct": -0.29,
-      "k9": 18.3811
+      "k9": 18.3811,
+      "shares": 6.95223,
+      "unrealized_pnl": -107.84,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -681,7 +810,10 @@
       "weight_pct": 0.53,
       "unrealized_return_pct": 1.66,
       "contribution_pct": 0.01,
-      "k9": 84.0001
+      "k9": 84.0001,
+      "shares": 83,
+      "unrealized_pnl": 94.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -690,7 +822,10 @@
       "weight_pct": 0.44,
       "unrealized_return_pct": -26.83,
       "contribution_pct": -0.15,
-      "k9": 56.6695
+      "k9": 56.6695,
+      "shares": 2.35776,
+      "unrealized_pnl": -53.7,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -699,7 +834,10 @@
       "weight_pct": 0.43,
       "unrealized_return_pct": -14.07,
       "contribution_pct": -0.07,
-      "k9": 83.1731
+      "k9": 83.1731,
+      "shares": 209,
+      "unrealized_pnl": -772.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -708,7 +846,10 @@
       "weight_pct": 0.36,
       "unrealized_return_pct": 18.43,
       "contribution_pct": 0.05,
-      "k9": 79.8423
+      "k9": 79.8423,
+      "shares": 0.9768,
+      "unrealized_pnl": 18.44,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -717,7 +858,10 @@
       "weight_pct": 0.3,
       "unrealized_return_pct": -0.54,
       "contribution_pct": -0.01,
-      "k9": 99.3362
+      "k9": 99.3362,
+      "shares": 0.26156,
+      "unrealized_pnl": -0.54,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -726,7 +870,10 @@
       "weight_pct": 0.3,
       "unrealized_return_pct": -0.69,
       "contribution_pct": -0.01,
-      "k9": 21.7195
+      "k9": 21.7195,
+      "shares": 0.95973,
+      "unrealized_pnl": -0.69,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -735,7 +882,10 @@
       "weight_pct": 0.28,
       "unrealized_return_pct": -6.62,
       "contribution_pct": -0.02,
-      "k9": 42.5864
+      "k9": 42.5864,
+      "shares": 0.31329,
+      "unrealized_pnl": -6.62,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -744,7 +894,10 @@
       "weight_pct": 0.28,
       "unrealized_return_pct": -6.71,
       "contribution_pct": -0.02,
-      "k9": 36.5731
+      "k9": 36.5731,
+      "shares": 0.16967,
+      "unrealized_pnl": -6.71,
+      "currency": "USD"
     },
     {
       "market": "US",
@@ -753,7 +906,10 @@
       "weight_pct": 0.27,
       "unrealized_return_pct": -10.57,
       "contribution_pct": -0.03,
-      "k9": 25.4039
+      "k9": 25.4039,
+      "shares": 0.45516,
+      "unrealized_pnl": -10.57,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -762,7 +918,10 @@
       "weight_pct": 0.19,
       "unrealized_return_pct": 3.84,
       "contribution_pct": 0.01,
-      "k9": 80.4878
+      "k9": 80.4878,
+      "shares": 1,
+      "unrealized_pnl": 77.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -771,7 +930,10 @@
       "weight_pct": 0.12,
       "unrealized_return_pct": 0.71,
       "contribution_pct": 0.01,
-      "k9": 61.5384
+      "k9": 61.5384,
+      "shares": 22,
+      "unrealized_pnl": 9.0,
+      "currency": "TWD"
     },
     {
       "market": "US",
@@ -780,7 +942,10 @@
       "weight_pct": 0.11,
       "unrealized_return_pct": -61.51,
       "contribution_pct": -0.16,
-      "k9": 37.2449
+      "k9": 37.2449,
+      "shares": 3,
+      "unrealized_pnl": -57.41,
+      "currency": "USD"
     },
     {
       "market": "TW",
@@ -789,7 +954,10 @@
       "weight_pct": 0.07,
       "unrealized_return_pct": -25.44,
       "contribution_pct": -0.03,
-      "k9": 71.7703
+      "k9": 71.7703,
+      "shares": 21,
+      "unrealized_pnl": -264.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -798,7 +966,10 @@
       "weight_pct": 0.07,
       "unrealized_return_pct": -23.83,
       "contribution_pct": -0.02,
-      "k9": 73.6842
+      "k9": 73.6842,
+      "shares": 15,
+      "unrealized_pnl": -208.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -807,7 +978,10 @@
       "weight_pct": 0.05,
       "unrealized_return_pct": -26.38,
       "contribution_pct": -0.02,
-      "k9": 76.6839
+      "k9": 76.6839,
+      "shares": 19,
+      "unrealized_pnl": -192.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -816,7 +990,10 @@
       "weight_pct": 0.05,
       "unrealized_return_pct": -0.4,
       "contribution_pct": -0.01,
-      "k9": 86.5979
+      "k9": 86.5979,
+      "shares": 43,
+      "unrealized_pnl": -2.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -825,7 +1002,10 @@
       "weight_pct": 0.03,
       "unrealized_return_pct": -31.5,
       "contribution_pct": -0.02,
-      "k9": 69.5238
+      "k9": 69.5238,
+      "shares": 8,
+      "unrealized_pnl": -131.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -834,7 +1014,10 @@
       "weight_pct": 0.03,
       "unrealized_return_pct": -31.48,
       "contribution_pct": -0.02,
-      "k9": 71.9852
+      "k9": 71.9852,
+      "shares": 10,
+      "unrealized_pnl": -130.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -843,7 +1026,10 @@
       "weight_pct": 0.02,
       "unrealized_return_pct": -28.26,
       "contribution_pct": -0.01,
-      "k9": 70.0
+      "k9": 70.0,
+      "shares": 2,
+      "unrealized_pnl": -63.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -852,7 +1038,10 @@
       "weight_pct": 0.02,
       "unrealized_return_pct": -28.38,
       "contribution_pct": -0.01,
-      "k9": 38.9147
+      "k9": 38.9147,
+      "shares": 3,
+      "unrealized_pnl": -61.0,
+      "currency": "TWD"
     },
     {
       "market": "TW",
@@ -861,7 +1050,10 @@
       "weight_pct": 0.01,
       "unrealized_return_pct": -10.12,
       "contribution_pct": -0.01,
-      "k9": 39.9503
+      "k9": 39.9503,
+      "shares": 8,
+      "unrealized_pnl": -9.0,
+      "currency": "TWD"
     }
   ],
   "fx_usd_twd": 33.085371,
@@ -923,9 +1115,9 @@
       "tw_weight_pct": 34.92,
       "us_weight_pct": 65.09,
       "profitable_count": 12,
-      "profitable_weight_pct": 12.07,
+      "profitable_weight_pct": 12.02,
       "underwater_count": 52,
-      "underwater_weight_pct": 88.23,
+      "underwater_weight_pct": 87.99,
       "flat_count": 0,
       "top_positive": [
         {
@@ -958,9 +1150,9 @@
         },
         {
           "market": "US",
-          "symbol": "CSCO",
-          "name": "Cisco Systems Inc",
-          "weight_pct": 0.61,
+          "symbol": "PLTR",
+          "name": "Palantir Technologies Inc",
+          "weight_pct": 0.62,
           "contribution_pct": 0.02
         }
       ],
@@ -1009,38 +1201,38 @@
     },
     "structure": {
       "top1_weight_pct": 9.06,
-      "top5_weight_pct": 35.93,
-      "top10_weight_pct": 54.33,
+      "top5_weight_pct": 35.91,
+      "top10_weight_pct": 54.29,
       "top1_symbol": "NVDA",
       "themes": [
         {
           "id": "semi",
           "label": "半導體",
-          "weight_pct": 27.61,
+          "weight_pct": 27.57,
           "count": 11
         },
         {
           "id": "ai",
           "label": "AI 與科技",
-          "weight_pct": 27.23,
+          "weight_pct": 27.16,
           "count": 16
         },
         {
           "id": "broad",
           "label": "廣域與高息",
-          "weight_pct": 15.79,
+          "weight_pct": 15.72,
           "count": 13
         },
         {
           "id": "health",
           "label": "醫療",
-          "weight_pct": 9.77,
+          "weight_pct": 9.75,
           "count": 6
         },
         {
           "id": "energy",
           "label": "能源",
-          "weight_pct": 6.4,
+          "weight_pct": 6.38,
           "count": 6
         },
         {
@@ -1052,13 +1244,13 @@
         {
           "id": "financial",
           "label": "金融",
-          "weight_pct": 2.95,
+          "weight_pct": 2.94,
           "count": 4
         },
         {
           "id": "other",
           "label": "其他",
-          "weight_pct": 2.89,
+          "weight_pct": 2.87,
           "count": 6
         },
         {
@@ -1070,9 +1262,9 @@
       ],
       "verdict_tag": "偏集中",
       "paragraphs": [
-        "第一大權重 NVDA 占 9.06%，前 5 大合計 35.93%，前 10 大合計 54.33%。",
-        "半導體、AI 與科技、槓桿這類攻擊型主題合計 60.31%；廣域高息、能源、醫療、金融這類較穩的部位合計 34.91%。單一最大主題是 半導體，權重 27.61%。",
-        "結論是偏集中。前 5 大已有 35.93%，攻擊型主題 60.31%。還持有得住，但已經不適合再往同一個方向加碼。"
+        "第一大權重 NVDA 占 9.06%，前 5 大合計 35.91%，前 10 大合計 54.29%。",
+        "半導體、AI 與科技、槓桿這類攻擊型主題合計 60.19%；廣域高息、能源、醫療、金融這類較穩的部位合計 34.77%。單一最大主題是 半導體，權重 27.57%。",
+        "結論是偏集中。前 5 大已有 35.91%，攻擊型主題 60.19%。還持有得住，但已經不適合再往同一個方向加碼。"
       ]
     },
     "holdings_review": [
@@ -1084,9 +1276,9 @@
         "unrealized_return_pct": -10.12,
         "contribution_pct": -0.01,
         "k9": 39.9503,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 8,
+        "unrealized_pnl": -9.0,
+        "currency": "TWD",
         "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1105,9 +1297,9 @@
         "unrealized_return_pct": -14.55,
         "contribution_pct": -0.38,
         "k9": 74.2991,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 311,
+        "unrealized_pnl": -4746.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1126,9 +1318,9 @@
         "unrealized_return_pct": -14.42,
         "contribution_pct": -0.4,
         "k9": 77.5641,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 570,
+        "unrealized_pnl": -5010.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1147,9 +1339,9 @@
         "unrealized_return_pct": -17.89,
         "contribution_pct": -0.23,
         "k9": 55.361,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 346,
+        "unrealized_pnl": -2886.0,
+        "currency": "TWD",
         "position_level": 5,
         "theme_id": "financial",
         "theme_label": "金融",
@@ -1168,9 +1360,9 @@
         "unrealized_return_pct": -20.04,
         "contribution_pct": -0.13,
         "k9": 62.2575,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 143,
+        "unrealized_pnl": -1618.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1189,9 +1381,9 @@
         "unrealized_return_pct": -29.43,
         "contribution_pct": -2.01,
         "k9": 71.1679,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 2556,
+        "unrealized_pnl": -25236.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "leveraged",
         "theme_label": "槓桿",
@@ -1210,9 +1402,9 @@
         "unrealized_return_pct": -1.38,
         "contribution_pct": -0.01,
         "k9": 60.7144,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 157,
+        "unrealized_pnl": -103.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -1231,9 +1423,9 @@
         "unrealized_return_pct": -4.43,
         "contribution_pct": -0.1,
         "k9": 36.3015,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 702,
+        "unrealized_pnl": -1233.0,
+        "currency": "TWD",
         "position_level": 4,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1252,9 +1444,9 @@
         "unrealized_return_pct": 0.71,
         "contribution_pct": 0.01,
         "k9": 61.5384,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 22,
+        "unrealized_pnl": 9.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1273,9 +1465,9 @@
         "unrealized_return_pct": -28.38,
         "contribution_pct": -0.01,
         "k9": 38.9147,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 3,
+        "unrealized_pnl": -61.0,
+        "currency": "TWD",
         "position_level": 4,
         "theme_id": "other",
         "theme_label": "其他",
@@ -1294,9 +1486,9 @@
         "unrealized_return_pct": -8.29,
         "contribution_pct": -0.05,
         "k9": 69.5312,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 78,
+        "unrealized_pnl": -586.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1315,9 +1507,9 @@
         "unrealized_return_pct": -28.26,
         "contribution_pct": -0.01,
         "k9": 70.0,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 2,
+        "unrealized_pnl": -63.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1336,9 +1528,9 @@
         "unrealized_return_pct": -15.1,
         "contribution_pct": -0.37,
         "k9": 93.5484,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 343,
+        "unrealized_pnl": -4553.0,
+        "currency": "TWD",
         "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1357,9 +1549,9 @@
         "unrealized_return_pct": 1.66,
         "contribution_pct": 0.01,
         "k9": 84.0001,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 83,
+        "unrealized_pnl": 94.0,
+        "currency": "TWD",
         "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1378,9 +1570,9 @@
         "unrealized_return_pct": -17.32,
         "contribution_pct": -0.14,
         "k9": 62.8571,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 302,
+        "unrealized_pnl": -1748.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1399,9 +1591,9 @@
         "unrealized_return_pct": 0.21,
         "contribution_pct": 0.01,
         "k9": 98.8141,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 168,
+        "unrealized_pnl": 16.0,
+        "currency": "TWD",
         "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1420,9 +1612,9 @@
         "unrealized_return_pct": -31.5,
         "contribution_pct": -0.02,
         "k9": 69.5238,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 8,
+        "unrealized_pnl": -131.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1441,9 +1633,9 @@
         "unrealized_return_pct": -24.53,
         "contribution_pct": -0.65,
         "k9": 93.8671,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 573,
+        "unrealized_pnl": -8117.0,
+        "currency": "TWD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1462,9 +1654,9 @@
         "unrealized_return_pct": -25.44,
         "contribution_pct": -0.03,
         "k9": 71.7703,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 21,
+        "unrealized_pnl": -264.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1483,9 +1675,9 @@
         "unrealized_return_pct": -5.75,
         "contribution_pct": -0.14,
         "k9": 15.1852,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 949,
+        "unrealized_pnl": -1668.0,
+        "currency": "TWD",
         "position_level": 2,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1504,9 +1696,9 @@
         "unrealized_return_pct": -18.09,
         "contribution_pct": -0.15,
         "k9": 51.145,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 335,
+        "unrealized_pnl": -1884.0,
+        "currency": "TWD",
         "position_level": 5,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1525,9 +1717,9 @@
         "unrealized_return_pct": -26.38,
         "contribution_pct": -0.02,
         "k9": 76.6839,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 19,
+        "unrealized_pnl": -192.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1546,9 +1738,9 @@
         "unrealized_return_pct": -23.83,
         "contribution_pct": -0.02,
         "k9": 73.6842,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 15,
+        "unrealized_pnl": -208.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1567,9 +1759,9 @@
         "unrealized_return_pct": -14.07,
         "contribution_pct": -0.07,
         "k9": 83.1731,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 209,
+        "unrealized_pnl": -772.0,
+        "currency": "TWD",
         "position_level": 8,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1588,9 +1780,9 @@
         "unrealized_return_pct": -6.31,
         "contribution_pct": -0.18,
         "k9": 65.1282,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1574,
+        "unrealized_pnl": -2145.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1609,9 +1801,9 @@
         "unrealized_return_pct": -31.48,
         "contribution_pct": -0.02,
         "k9": 71.9852,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 10,
+        "unrealized_pnl": -130.0,
+        "currency": "TWD",
         "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1630,9 +1822,9 @@
         "unrealized_return_pct": -1.62,
         "contribution_pct": -0.02,
         "k9": 65.1164,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 440,
+        "unrealized_pnl": -136.0,
+        "currency": "TWD",
         "position_level": 6,
         "theme_id": "other",
         "theme_label": "其他",
@@ -1651,9 +1843,9 @@
         "unrealized_return_pct": -2.94,
         "contribution_pct": -0.03,
         "k9": 41.2699,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 946,
+        "unrealized_pnl": -368.0,
+        "currency": "TWD",
         "position_level": 4,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1672,9 +1864,9 @@
         "unrealized_return_pct": -4.58,
         "contribution_pct": -0.1,
         "k9": 51.1628,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1162,
+        "unrealized_pnl": -1159.0,
+        "currency": "TWD",
         "position_level": 5,
         "theme_id": "cycle",
         "theme_label": "景氣循環",
@@ -1693,9 +1885,9 @@
         "unrealized_return_pct": -0.4,
         "contribution_pct": -0.01,
         "k9": 86.5979,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 43,
+        "unrealized_pnl": -2.0,
+        "currency": "TWD",
         "position_level": 8,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1714,9 +1906,9 @@
         "unrealized_return_pct": -3.39,
         "contribution_pct": -0.04,
         "k9": 32.4562,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 545,
+        "unrealized_pnl": -408.0,
+        "currency": "TWD",
         "position_level": 3,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
@@ -1735,9 +1927,9 @@
         "unrealized_return_pct": 3.84,
         "contribution_pct": 0.01,
         "k9": 80.4878,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1,
+        "unrealized_pnl": 77.0,
+        "currency": "TWD",
         "position_level": 8,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1756,9 +1948,9 @@
         "unrealized_return_pct": -2.35,
         "contribution_pct": -0.02,
         "k9": 17.5556,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.59835,
+        "unrealized_pnl": -4.69,
+        "currency": "USD",
         "position_level": 2,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1777,9 +1969,9 @@
         "unrealized_return_pct": -0.36,
         "contribution_pct": -0.01,
         "k9": 46.8589,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.05855,
+        "unrealized_pnl": -1.06,
+        "currency": "USD",
         "position_level": 5,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -1798,9 +1990,9 @@
         "unrealized_return_pct": -0.69,
         "contribution_pct": -0.01,
         "k9": 21.7195,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.95973,
+        "unrealized_pnl": -0.69,
+        "currency": "USD",
         "position_level": 2,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -1819,9 +2011,9 @@
         "unrealized_return_pct": -11.85,
         "contribution_pct": -0.94,
         "k9": 97.9379,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 5.45022,
+        "unrealized_pnl": -355.74,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1840,9 +2032,9 @@
         "unrealized_return_pct": 0.01,
         "contribution_pct": 0.01,
         "k9": 86.6875,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 4.65277,
+        "unrealized_pnl": 0.01,
+        "currency": "USD",
         "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1861,9 +2053,9 @@
         "unrealized_return_pct": -61.51,
         "contribution_pct": -0.16,
         "k9": 37.2449,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 3,
+        "unrealized_pnl": -57.41,
+        "currency": "USD",
         "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1882,9 +2074,9 @@
         "unrealized_return_pct": 4.46,
         "contribution_pct": 0.11,
         "k9": 97.5219,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.67438,
+        "unrealized_pnl": 40.12,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1903,9 +2095,9 @@
         "unrealized_return_pct": -0.54,
         "contribution_pct": -0.01,
         "k9": 99.3362,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.26156,
+        "unrealized_pnl": -0.54,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -1924,9 +2116,9 @@
         "unrealized_return_pct": -2.86,
         "contribution_pct": -0.03,
         "k9": 44.4879,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.52146,
+        "unrealized_pnl": -8.56,
+        "currency": "USD",
         "position_level": 5,
         "theme_id": "financial",
         "theme_label": "金融",
@@ -1945,9 +2137,9 @@
         "unrealized_return_pct": 14.51,
         "contribution_pct": 0.08,
         "k9": 95.8939,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.77667,
+        "unrealized_pnl": 29.03,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1966,9 +2158,9 @@
         "unrealized_return_pct": 1.93,
         "contribution_pct": 0.02,
         "k9": 94.7519,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.64671,
+        "unrealized_pnl": 3.85,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "other",
         "theme_label": "其他",
@@ -1987,9 +2179,9 @@
         "unrealized_return_pct": -10.57,
         "contribution_pct": -0.03,
         "k9": 25.4039,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.45516,
+        "unrealized_pnl": -10.57,
+        "currency": "USD",
         "position_level": 3,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2008,9 +2200,9 @@
         "unrealized_return_pct": -3.79,
         "contribution_pct": -0.03,
         "k9": 83.4023,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.87008,
+        "unrealized_pnl": -11.36,
+        "currency": "USD",
         "position_level": 8,
         "theme_id": "other",
         "theme_label": "其他",
@@ -2029,9 +2221,9 @@
         "unrealized_return_pct": -2.59,
         "contribution_pct": -0.18,
         "k9": 63.8584,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 9.17536,
+        "unrealized_pnl": -67.2,
+        "currency": "USD",
         "position_level": 6,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -2050,9 +2242,9 @@
         "unrealized_return_pct": -7.93,
         "contribution_pct": -0.23,
         "k9": 49.9683,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 2.4989,
+        "unrealized_pnl": -87.2,
+        "currency": "USD",
         "position_level": 5,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -2071,9 +2263,9 @@
         "unrealized_return_pct": -2.45,
         "contribution_pct": -0.02,
         "k9": 14.3197,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.16812,
+        "unrealized_pnl": -7.34,
+        "currency": "USD",
         "position_level": 2,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -2092,9 +2284,9 @@
         "unrealized_return_pct": -6.62,
         "contribution_pct": -0.02,
         "k9": 42.5864,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.31329,
+        "unrealized_pnl": -6.62,
+        "currency": "USD",
         "position_level": 4,
         "theme_id": "financial",
         "theme_label": "金融",
@@ -2113,9 +2305,9 @@
         "unrealized_return_pct": -4.88,
         "contribution_pct": -0.19,
         "k9": 7.1686,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.01083,
+        "unrealized_pnl": -68.35,
+        "currency": "USD",
         "position_level": 1,
         "theme_id": "health",
         "theme_label": "醫療",
@@ -2134,9 +2326,9 @@
         "unrealized_return_pct": 2.2,
         "contribution_pct": 0.03,
         "k9": 88.4866,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.5867,
+        "unrealized_pnl": 8.77,
+        "currency": "USD",
         "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -2155,9 +2347,9 @@
         "unrealized_return_pct": -25.49,
         "contribution_pct": -0.48,
         "k9": 48.6909,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.4926,
+        "unrealized_pnl": -178.53,
+        "currency": "USD",
         "position_level": 5,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2176,9 +2368,9 @@
         "unrealized_return_pct": -10.32,
         "contribution_pct": -0.6,
         "k9": 34.7025,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 4.53014,
+        "unrealized_pnl": -227.02,
+        "currency": "USD",
         "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -2197,9 +2389,9 @@
         "unrealized_return_pct": -35.92,
         "contribution_pct": -0.29,
         "k9": 18.3811,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 6.95223,
+        "unrealized_pnl": -107.84,
+        "currency": "USD",
         "position_level": 2,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2218,9 +2410,9 @@
         "unrealized_return_pct": -6.71,
         "contribution_pct": -0.02,
         "k9": 36.5731,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.16967,
+        "unrealized_pnl": -6.71,
+        "currency": "USD",
         "position_level": 4,
         "theme_id": "other",
         "theme_label": "其他",
@@ -2239,9 +2431,9 @@
         "unrealized_return_pct": -26.16,
         "contribution_pct": -2.83,
         "k9": 96.5858,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 22.78365,
+        "unrealized_pnl": -1073.05,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -2260,9 +2452,9 @@
         "unrealized_return_pct": 18.43,
         "contribution_pct": 0.05,
         "k9": 79.8423,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.9768,
+        "unrealized_pnl": 18.44,
+        "currency": "USD",
         "position_level": 8,
         "theme_id": "other",
         "theme_label": "其他",
@@ -2281,9 +2473,9 @@
         "unrealized_return_pct": -18.11,
         "contribution_pct": -0.58,
         "k9": 20.7078,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 20.01386,
+        "unrealized_pnl": -217.48,
+        "currency": "USD",
         "position_level": 2,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2302,9 +2494,9 @@
         "unrealized_return_pct": 0.08,
         "contribution_pct": 0.01,
         "k9": 74.8971,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.43777,
+        "unrealized_pnl": 0.15,
+        "currency": "USD",
         "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -2323,9 +2515,9 @@
         "unrealized_return_pct": -26.83,
         "contribution_pct": -0.15,
         "k9": 56.6695,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 2.35776,
+        "unrealized_pnl": -53.7,
+        "currency": "USD",
         "position_level": 6,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2344,9 +2536,9 @@
         "unrealized_return_pct": 2.1,
         "contribution_pct": 0.02,
         "k9": 94.965,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.08126,
+        "unrealized_pnl": 4.19,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -2365,9 +2557,9 @@
         "unrealized_return_pct": -4.75,
         "contribution_pct": -0.22,
         "k9": 98.1491,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 4.62317,
+        "unrealized_pnl": -80.8,
+        "currency": "USD",
         "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
@@ -2386,9 +2578,9 @@
         "unrealized_return_pct": -1.59,
         "contribution_pct": -0.01,
         "k9": 38.2994,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 0.46769,
+        "unrealized_pnl": -3.17,
+        "currency": "USD",
         "position_level": 4,
         "theme_id": "financial",
         "theme_label": "金融",
@@ -2407,9 +2599,9 @@
         "unrealized_return_pct": -0.9,
         "contribution_pct": -0.01,
         "k9": 23.153,
-        "shares": null,
-        "unrealized_pnl": null,
-        "currency": null,
+        "shares": 1.32505,
+        "unrealized_pnl": -1.8,
+        "currency": "USD",
         "position_level": 3,
         "theme_id": "energy",
         "theme_label": "能源",
@@ -2605,13 +2797,13 @@
         },
         {
           "market": "TW",
-          "symbol": "00894",
-          "name": "中信小資高價30",
-          "weight_pct": 0.03,
-          "unrealized_return_pct": -31.5,
+          "symbol": "00935",
+          "name": "野村臺灣新科技50",
+          "weight_pct": 0.07,
+          "unrealized_return_pct": -23.83,
           "contribution_pct": -0.02,
-          "k9": 69.5238,
-          "reason": "未實現報酬 -31.50%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
+          "k9": 73.6842,
+          "reason": "未實現報酬 -23.83%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
@@ -2625,13 +2817,13 @@
         },
         {
           "market": "TW",
-          "symbol": "00935",
-          "name": "野村臺灣新科技50",
-          "weight_pct": 0.07,
-          "unrealized_return_pct": -23.83,
+          "symbol": "00894",
+          "name": "中信小資高價30",
+          "weight_pct": 0.03,
+          "unrealized_return_pct": -31.5,
           "contribution_pct": -0.02,
-          "k9": 73.6842,
-          "reason": "未實現報酬 -23.83%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
+          "k9": 69.5238,
+          "reason": "未實現報酬 -31.50%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
@@ -2645,16 +2837,6 @@
         },
         {
           "market": "TW",
-          "symbol": "00728",
-          "name": "第一金工業30",
-          "weight_pct": 0.02,
-          "unrealized_return_pct": -28.38,
-          "contribution_pct": -0.01,
-          "k9": 38.9147,
-          "reason": "未實現報酬 -28.38%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
-        },
-        {
-          "market": "TW",
           "symbol": "00735",
           "name": "國泰臺韓科技",
           "weight_pct": 0.02,
@@ -2662,6 +2844,16 @@
           "contribution_pct": -0.01,
           "k9": 70.0,
           "reason": "未實現報酬 -28.26%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00728",
+          "name": "第一金工業30",
+          "weight_pct": 0.02,
+          "unrealized_return_pct": -28.38,
+          "contribution_pct": -0.01,
+          "k9": 38.9147,
+          "reason": "未實現報酬 -28.38%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
         }
       ],
       "high_level": [
@@ -3205,7 +3397,7 @@
         "k9": 96.5858,
         "logic": "邏輯轉弱。NVDA 未實現報酬 -26.16%、報酬貢獻 -2.83%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
         "efficiency": "資金效率偏低。權重 9.06% 卻貢獻了 -2.83%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。NVDA 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。NVDA 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "優先檢討減碼"
       },
@@ -3219,7 +3411,7 @@
         "k9": 71.1679,
         "logic": "邏輯轉弱。00631L 未實現報酬 -29.43%、報酬貢獻 -2.01%，已經不是小回檔。槓桿的故事若還在，也要先承認部位正在拖累組合。",
         "efficiency": "資金效率偏低。權重 5.47% 卻貢獻了 -2.01%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。00631L 又是槓桿且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。00631L 又是槓桿且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是中高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "優先檢討減碼"
       },
@@ -3233,7 +3425,7 @@
         "k9": 97.9379,
         "logic": "邏輯轉弱。AMD 未實現報酬 -11.85%、報酬貢獻 -0.94%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
         "efficiency": "資金效率偏低。權重 7.91% 卻貢獻了 -0.94%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。AMD 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。AMD 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "優先檢討減碼"
       },
@@ -3247,7 +3439,7 @@
         "k9": 93.8671,
         "logic": "邏輯轉弱。00911 未實現報酬 -24.53%、報酬貢獻 -0.65%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
         "efficiency": "資金效率偏低。權重 2.26% 卻貢獻了 -0.65%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。00911 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。00911 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "暫維持觀察"
       },
@@ -3261,7 +3453,7 @@
         "k9": 34.7025,
         "logic": "邏輯轉弱。MSFT 未實現報酬 -10.32%、報酬貢獻 -0.60%，已經不是小回檔。AI 與科技的故事若還在，也要先承認部位正在拖累組合。",
         "efficiency": "資金效率偏低。權重 5.91% 卻貢獻了 -0.60%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。MSFT 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。MSFT 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是中低位階，報酬 -10.32%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
         "action": "暫維持觀察"
       },
@@ -3303,21 +3495,21 @@
         "k9": 77.5641,
         "logic": "要重新確認。0052 報酬 -14.42%、貢獻 -0.40%，理由沒有強到可以再加碼。",
         "efficiency": "資金效率偏低。權重 2.69% 卻貢獻了 -0.40%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 27.61%。0052 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "alternative": "半導體相關權重合計已有 27.57%。0052 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
         "risk_reward": "位階是中高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "暫維持觀察"
       }
     ],
     "risk": {
       "leveraged_weight_pct": 5.47,
-      "semi_weight_pct": 27.61,
-      "aggressive_weight_pct": 60.31,
-      "underwater_heavy_weight_pct": 70.5,
+      "semi_weight_pct": 27.57,
+      "aggressive_weight_pct": 60.19,
+      "underwater_heavy_weight_pct": 70.42,
       "level": "偏高",
       "posture": "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.47% 不再加。",
       "paragraphs": [
         "槓桿部位權重 5.47%，主要是 00631L。",
-        "半導體權重 27.61%，攻擊型主題合計 60.31%。權重至少 2% 且為負報酬的部位，合計 70.50%。",
+        "半導體權重 27.57%，攻擊型主題合計 60.19%。權重至少 2% 且為負報酬的部位，合計 70.42%。",
         "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.47% 不再加。 這段只看已投入的持股結構。CSV 沒有外部現金，不能把帳戶裡的閒錢算進來。"
       ],
       "leveraged": [
@@ -3344,7 +3536,7 @@
           "above_ma20": false,
           "above_ma60": false,
           "score": "中性",
-          "note": "台灣加權指數 38437點，1日 +0.44%，5日 +4.41%，20日線之下、60日線之下。判定中性。短線在反彈，但兩條均線都還沒站回，這段漲幅不當成加碼訊號。"
+          "note": "台灣加權指數 38437點，1日 +0.45%，5日 +4.41%，20日線之下、60日線之下。判定中性。短線在反彈，但兩條均線都還沒站回，這段漲幅不當成加碼訊號。"
         },
         {
           "id": "gspc",
@@ -3358,7 +3550,7 @@
           "above_ma20": true,
           "above_ma60": false,
           "score": "中性",
-          "note": "S&P 500 7197點，1日 +3.19%，5日 +2.13%，20日線之上、60日線之下。判定中性。方向還不夠清楚，不因為這一項改操作。"
+          "note": "S&P 500 7197點，1日 +3.20%，5日 +2.13%，20日線之上、60日線之下。判定中性。方向還不夠清楚，不因為這一項改操作。"
         },
         {
           "id": "ixic",
@@ -3372,7 +3564,7 @@
           "above_ma20": true,
           "above_ma60": false,
           "score": "加分",
-          "note": "那斯達克指數 24420點，1日 +4.14%，5日 +4.65%，20日線之上、60日線之下。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
+          "note": "那斯達克指數 24420點，1日 +4.15%，5日 +4.66%，20日線之上、60日線之下。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
         },
         {
           "id": "sox",
@@ -3394,13 +3586,13 @@
           "symbol": "^VIX",
           "available": true,
           "cached": false,
-          "index_level": 20.84,
-          "change_1d_pct": 2.26,
-          "change_5d_pct": -10.37,
+          "index_level": 20.85,
+          "change_1d_pct": 2.31,
+          "change_5d_pct": -10.33,
           "above_ma20": false,
           "above_ma60": true,
           "score": "加分",
-          "note": "VIX 20.84，1日 +2.26%，5日 -10.37%，20日線之下、60日線之上。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
+          "note": "VIX 20.85，1日 +2.31%，5日 -10.33%，20日線之下、60日線之上。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
         },
         {
           "id": "tnx",
@@ -3414,7 +3606,7 @@
           "above_ma20": true,
           "above_ma60": false,
           "score": "扣分",
-          "note": "美國10年期公債殖利率 4.97%，1日 +1.55%，5日 +0.85%，20日線之上、60日線之下。判定扣分。對這個組合是逆風，近端不加高貝塔、不加槓桿。"
+          "note": "美國10年期公債殖利率 4.98%，1日 +1.56%，5日 +0.86%，20日線之上、60日線之下。判定扣分。對這個組合是逆風，近端不加高貝塔、不加槓桿。"
         },
         {
           "id": "usdtwd",
@@ -3422,9 +3614,9 @@
           "symbol": "TWD=X",
           "available": true,
           "cached": false,
-          "index_level": 33.123,
+          "index_level": 33.12,
           "change_1d_pct": 0.17,
-          "change_5d_pct": 0.27,
+          "change_5d_pct": 0.26,
           "above_ma20": true,
           "above_ma60": true,
           "score": "中性",
@@ -3435,14 +3627,14 @@
     },
     "final": {
       "strengths": [
-        "約 34.91% 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。",
+        "約 34.77% 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。",
         "單一檔最大權重 9.06%，還沒有到押注單一公司的程度。"
       ],
       "risks": [
         "最大的拖累是 NVDA NVIDIA Corp，權重 9.06%，報酬貢獻 -2.83%。",
         "槓桿權重 5.47%，波動會比現貨部位更大。",
-        "攻擊型主題權重 60.31%，指數轉弱時組合會一起承壓。",
-        "負報酬的主力部位權重達 70.50%，拖累不是小倉造成的。"
+        "攻擊型主題權重 60.19%，指數轉弱時組合會一起承壓。",
+        "負報酬的主力部位權重達 70.42%，拖累不是小倉造成的。"
       ],
       "watch": [
         "先看 NVDA、00631L、AMD 的調節四問，這是近端最影響整體的幾檔。",
