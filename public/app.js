@@ -53,7 +53,7 @@
     const when = formatDay(data.as_of);
     document.title = "漢堡的方舟復盤｜" + when.dotted + "｜科技版";
     document.getElementById("topline").textContent = when.dotted + " · 漢堡的投資筆記 · 百分比版";
-    document.getElementById("sideNote").innerHTML = "先看結構，再看價格。<br>先有風險預算，再談加碼。<br><br>股票快照 " + when.slash + "<br>Asia/Taipei<br><br>只顯示百分比與 K9<br>不含金額與現金";
+    document.getElementById("sideNote").innerHTML = "先看結構，再看價格。<br>先有風險預算，再談加碼。<br><br>股票快照 " + when.slash + "<br>Asia/Taipei<br><br>含股數與未實現損益<br>不含現金與帳戶資訊";
 
     const twCount = data.holdings.filter((item) => item.market === "TW").length;
     const usCount = data.holdings.filter((item) => item.market === "US").length;
@@ -77,7 +77,7 @@
     fillMacro(review);
     fillFinal(review);
     document.getElementById("conclusionText").textContent = review.conclusion || review.one_line || "—";
-    document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>僅顯示比例與指標，不含實際金額與現金部位。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
+    document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>不含個人現金部位與帳戶資訊。僅供個人復盤紀錄，非投資建議。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
     filterRows();
   }
 
@@ -169,21 +169,21 @@
     tr.dataset.symbol = item.symbol || "";
     tr.dataset.market = item.market === "US" ? "美股" : "台股";
     tr.dataset.theme = item.theme_label || "";
-    tr.dataset.weight = numberAttr(item.weight_pct);
+    tr.dataset.shares = numberAttr(item.shares);
     tr.dataset.ret = numberAttr(item.unrealized_return_pct);
-    tr.dataset.contrib = numberAttr(item.contribution_pct);
+    tr.dataset.pnl = numberAttr(item.unrealized_pnl);
     tr.dataset.level = level ? String(level) : "";
     tr.append(cell("標的", boldName(item.symbol, item.name)));
-    tr.append(metricCell("權重", pct(item.weight_pct, false), ""));
-    tr.append(metricCell("未實現報酬", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
-    tr.append(metricCell("報酬貢獻", pct(item.contribution_pct, true), signClass(item.contribution_pct)));
+    tr.append(metricCell("股數", formatShares(item.shares), ""));
+    tr.append(metricCell("報酬率", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
+    tr.append(metricCell("未實現報酬", formatPnl(item.unrealized_pnl, item.currency, item.market), signClass(item.unrealized_pnl)));
     const judge = document.createElement("td");
     judge.className = "level";
     judge.dataset.label = "位階";
     judge.append(hourglassGauge(level, bandLabel(level)));
     tr.append(judge);
     const logic = document.createElement("td");
-    logic.dataset.label = "邏輯與下一步";
+    logic.dataset.label = "重點與下一步";
     const title = document.createElement("b");
     title.textContent = (item.theme_label || "持股") + "｜" + (item.logic_status || "");
     const copy = document.createElement("p");
@@ -493,9 +493,42 @@
   function pct(value, signed) {
     const number = Number(value);
     if (!Number.isFinite(number)) return "—";
-    const body = Math.abs(number) < 0.005 && number !== 0 ? number.toFixed(4) : number.toFixed(2);
+    const rounded = number === 0 ? 0 : (number > 0
+      ? Math.ceil(number * 100 - 1e-12) / 100
+      : -Math.ceil(Math.abs(number) * 100 - 1e-12) / 100);
+    const body = rounded.toFixed(2);
     if (!signed) return body + "%";
-    return (number > 0 ? "+" : "") + body + "%";
+    return (rounded > 0 ? "+" : "") + body + "%";
+  }
+
+  function formatShares(value) {
+    if (value == null || value === "") return "—";
+    const number = Number(value);
+    if (!Number.isFinite(number)) return "—";
+    if (Math.abs(number - Math.round(number)) < 1e-9) {
+      return Math.round(number).toLocaleString("en-US");
+    }
+    let trimmed = number.toFixed(6);
+    while (trimmed.endsWith("0")) trimmed = trimmed.slice(0, -1);
+    if (trimmed.endsWith(".")) trimmed = trimmed.slice(0, -1);
+    const parts = trimmed.split(".");
+    const whole = Number(parts[0]).toLocaleString("en-US");
+    return parts[1] ? whole + "." + parts[1] : whole;
+  }
+
+  function formatPnl(amount, currency, market) {
+    if (amount == null || amount === "") return "—";
+    const number = Number(amount);
+    if (!Number.isFinite(number)) return "—";
+    const code = currency === "USD" || currency === "TWD" ? currency : (market === "US" ? "USD" : market === "TW" ? "TWD" : "");
+    if (!code) return "—";
+    const prefix = code === "USD" ? "US$" : "NT$";
+    const sign = number > 0 ? "+" : number < 0 ? "-" : "";
+    const absolute = Math.abs(number);
+    const body = code === "USD"
+      ? absolute.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      : Math.round(absolute).toLocaleString("en-US");
+    return prefix + " " + sign + body;
   }
 
   function signClass(value) {
@@ -587,6 +620,7 @@
   }
 
   function numberAttr(value) {
+    if (value == null || value === "") return "";
     const number = Number(value);
     return Number.isFinite(number) ? String(number) : "";
   }

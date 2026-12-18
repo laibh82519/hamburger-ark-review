@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the public hamburger-ark percentage snapshot.
 
-Dollar amounts, share counts, costs, and market values may exist only as
-local variables while a broker CSV is parsed. Files written by this script
-are limited to percentages, ratios, ranks, and K9. A missing service-account
-secret exits 0 and leaves public/data untouched.
+Dollar amounts, costs, and market values may exist only as local variables
+while a broker CSV is parsed. Published files keep percentages, ratios,
+ranks, K9, and share counts. A missing service-account secret exits 0 and
+leaves public/data untouched.
 """
 
 from __future__ import annotations
@@ -57,7 +57,6 @@ LEAK_MARKERS = (
     "$",
     "NT$",
     "US$",
-    "股數",
     "付出成本",
     "庫存成本",
     "成交均價",
@@ -69,8 +68,6 @@ LEAK_MARKERS = (
     "最新價",
     "可用庫存",
     "目前庫存",
-    "shares",
-    "share_count",
     "cost_twd",
     "pnl_twd",
     "value_twd",
@@ -94,13 +91,27 @@ class LeakError(Exception):
 class _Raw:
     """In-memory lot. ``repr`` deliberately omits amounts."""
 
-    def __init__(self, market: str, symbol: str, name: str, cost_twd: float, value_twd: float, pnl_twd: float):
+    def __init__(
+        self,
+        market: str,
+        symbol: str,
+        name: str,
+        cost_twd: float,
+        value_twd: float,
+        pnl_twd: float,
+        shares: float | None = None,
+        unrealized_pnl: float | None = None,
+        currency: str | None = None,
+    ):
         self.market = market
         self.symbol = symbol
         self.name = name
         self.cost_twd = cost_twd
         self.value_twd = value_twd
         self.pnl_twd = pnl_twd
+        self.shares = shares
+        self.unrealized_pnl = unrealized_pnl
+        self.currency = currency
 
     def __repr__(self) -> str:
         return f"_Raw({self.market},{self.symbol},{self.name})"
@@ -199,6 +210,22 @@ def read_csv_rows(text: str) -> tuple[list[str], list[dict[str, str]]]:
     return fieldnames, rows
 
 
+SHARE_COLUMNS = ("股數", "庫存股數", "持有股數", "目前庫存", "可用庫存", "Quantity", "Qty", "Shares", "shares")
+
+
+def read_shares(row: dict) -> float | None:
+    for name in SHARE_COLUMNS:
+        if name not in row:
+            continue
+        number = parse_number(row.get(name))
+        if number is None:
+            continue
+        if number < 0:
+            return None
+        return number
+    return None
+
+
 def _require_columns(fieldnames: list[str], required: tuple[str, ...], label: str) -> None:
     missing = [name for name in required if name not in fieldnames]
     if missing:
@@ -258,7 +285,10 @@ def parse_tw_csv(text: str, symbol_map: dict[str, str], fx: float) -> list[_Raw]
         symbol = resolve_tw_symbol(name, symbol_map)
         if not symbol:
             logging.info("TW name is not in the symbol map yet: %s", name)
-        parsed.append(_Raw("TW", symbol, name, cost_twd, value_twd, pnl_twd))
+        parsed.append(_Raw(
+            "TW", symbol, name, cost_twd, value_twd, pnl_twd,
+            read_shares(row), pnl_twd, "TWD",
+        ))
     return parsed
 
 
@@ -289,7 +319,10 @@ def parse_us_csv(text: str, fx: float) -> list[_Raw]:
         except UpdateError:
             logging.info("Skipping US row with an unsupported currency: %s", symbol)
             continue
-        parsed.append(_Raw("US", symbol, name, cost_twd, value_twd, pnl_twd))
+        parsed.append(_Raw(
+            "US", symbol, name, cost_twd, value_twd, pnl_twd,
+            read_shares(row), pnl_value, "USD",
+        ))
     return parsed
 
 
@@ -314,6 +347,16 @@ def merge_raws(raws: list[_Raw]) -> list[_Raw]:
         current.cost_twd += raw.cost_twd
         current.value_twd += raw.value_twd
         current.pnl_twd += raw.pnl_twd
+        if current.shares is None and raw.shares is None:
+            current.shares = None
+        else:
+            current.shares = (current.shares or 0) + (raw.shares or 0)
+        if current.unrealized_pnl is None and raw.unrealized_pnl is None:
+            current.unrealized_pnl = None
+        else:
+            current.unrealized_pnl = (current.unrealized_pnl or 0) + (raw.unrealized_pnl or 0)
+        if not current.currency:
+            current.currency = raw.currency
         if not current.symbol and raw.symbol:
             current.symbol = raw.symbol
     return [merged[key] for key in order]
@@ -338,6 +381,9 @@ def percentages_from_raws(raws: list[_Raw], places: int | None = 6) -> tuple[lis
                 "unrealized_return_pct": quantize(item.pnl_twd / item.cost_twd * 100, places),
                 "contribution_pct": quantize(item.pnl_twd / total_cost * 100, places),
                 "k9": None,
+                "shares": ark_review._public_shares(item.shares),
+                "unrealized_pnl": None if item.unrealized_pnl is None else float(item.unrealized_pnl),
+                "currency": item.currency if item.currency in {"TWD", "USD"} else None,
             }
         )
     portfolio_return = quantize(total_pnl / total_cost * 100, places)
@@ -587,6 +633,9 @@ def build_document(
                 "unrealized_return_pct": quantize(item["unrealized_return_pct"], number_places),
                 "contribution_pct": quantize(item["contribution_pct"], number_places),
                 "k9": quantize(item.get("k9"), k9_places) if item.get("k9") is not None else None,
+                "shares": ark_review._public_shares(item.get("shares")),
+                "unrealized_pnl": None if item.get("unrealized_pnl") is None else float(item["unrealized_pnl"]),
+                "currency": item.get("currency") if item.get("currency") in {"TWD", "USD"} else None,
             }
         )
     public_holdings.sort(key=lambda item: (-float(item["weight_pct"]), item.get("symbol") or ""))
@@ -634,6 +683,9 @@ def document_from_seed_snapshot(
                 "unrealized_return_pct": item["unrealized_return_pct"],
                 "contribution_pct": item["contribution_pct"],
                 "k9": item.get("k9"),
+                "shares": item.get("shares"),
+                "unrealized_pnl": item.get("unrealized_pnl"),
+                "currency": item.get("currency"),
             }
         )
     fx_raw = snapshot.get("usd_twd", snapshot.get("fx_usd_twd"))
@@ -665,21 +717,11 @@ def market_label(market: str) -> str:
     return {"TW": "台股", "US": "美股"}.get(market, market)
 
 
+ceil_pct = ark_review.ceil_pct
+
+
 def fmt_pct(value: float | None, digits: int = 2, signed: bool = True) -> str:
-    if value is None:
-        return "—"
-    number = float(value)
-    places = digits
-    if number != 0 and abs(number) < 0.5 * (10 ** (-digits)):
-        places = 4
-    text = f"{number:.{places}f}"
-    if float(text) == 0 and number != 0:
-        text = f"{number:.6f}"
-    if float(text) == 0:
-        return "0.00%"
-    if signed and number > 0:
-        text = "+" + text
-    return text + "%"
+    return ark_review.fmt_pct(value, digits=digits, signed=signed)
 
 
 def fmt_k9(value: float | None) -> str:
@@ -732,7 +774,7 @@ def render_nova_summary(document: dict) -> str:
     lines = [
         "漢堡方舟復盤",
         f"資料時間：{format_as_of(document.get('as_of') or '')}",
-        f"整體未實現報酬率：{fmt_pct(document.get('portfolio_return_pct'))}",
+        f"整體報酬（台股＋美股合併）：{fmt_pct(document.get('portfolio_return_pct'))}",
         f"市場權重：台股 {fmt_pct(weights.get('TW'), signed=False)} ／ 美股 {fmt_pct(weights.get('US'), signed=False)}",
         f"持股檔數：{int(document.get('holding_count') or 0)}",
         "",
@@ -776,17 +818,16 @@ def render_nova_summary(document: dict) -> str:
             lines.append("權重變動（絕對值達 0.30 個百分點以上）：")
             for item in shifts:
                 delta = float(item.get("delta_weight_pct") or 0)
-                sign = "+" if delta > 0 else ""
                 lines.append(
                     f"- {item.get('symbol') or '—'} {item.get('name') or ''}（{market_label(item.get('market') or '')}）"
                     f"{fmt_pct(item.get('from_weight_pct'), signed=False)} → {fmt_pct(item.get('to_weight_pct'), signed=False)}"
-                    f"（{sign}{delta:.2f}）"
+                    f"（{fmt_pct(delta).rstrip('%')}）"
                 )
     ark_review.append_nova(lines, document.get("ark_review") or {})
     lines.extend(
         [
             "",
-            "說明：僅顯示比例與指標，不含實際金額與現金部位。",
+            "說明：呈現持股結構、報酬率、股數與未實現損益紀錄，不含個人現金部位與帳戶資訊；僅供個人復盤紀錄，非投資建議。",
             "",
         ]
     )
@@ -801,7 +842,7 @@ def _clean_holding(item: dict) -> dict:
     name = clean_text(item.get("name"))
     if len(symbol) > 16 or len(name) > 80 or not name:
         raise LeakError("holding identity is not usable")
-    return {
+    cleaned = {
         "market": market,
         "symbol": symbol,
         "name": name,
@@ -810,6 +851,14 @@ def _clean_holding(item: dict) -> dict:
         "contribution_pct": float(item["contribution_pct"]),
         "k9": None if item.get("k9") is None else float(item["k9"]),
     }
+    if "shares" in item:
+        cleaned["shares"] = ark_review._public_shares(item.get("shares"))
+    if "unrealized_pnl" in item and item.get("unrealized_pnl") is not None:
+        cleaned["unrealized_pnl"] = float(item["unrealized_pnl"])
+    currency = clean_text(item.get("currency")).upper()
+    if currency in {"TWD", "USD"}:
+        cleaned["currency"] = currency
+    return cleaned
 
 
 def sanitize_document(document: dict) -> dict:
@@ -886,7 +935,26 @@ def sanitize_document(document: dict) -> dict:
             raise LeakError("ark review is not publishable") from exc
     if clean["holding_count"] != len(clean["holdings"]):
         clean["holding_count"] = len(clean["holdings"])
-    return clean
+    return _ceil_percentages(clean)
+
+
+def _ceil_percentages(value, key: str = ""):
+    if isinstance(value, dict):
+        if key.endswith("_pct"):
+            return {
+                name: ark_review.ceil_pct(float(inner))
+                if isinstance(inner, (int, float)) and not isinstance(inner, bool)
+                else _ceil_percentages(inner, name)
+                for name, inner in value.items()
+            }
+        return {name: _ceil_percentages(inner, name) for name, inner in value.items()}
+    if isinstance(value, list):
+        return [_ceil_percentages(inner, key) for inner in value]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return value
+    if key.endswith("_pct"):
+        return ark_review.ceil_pct(float(value))
+    return value
 
 
 def assert_safe_numbers(document: dict) -> None:
@@ -908,6 +976,14 @@ def assert_safe_numbers(document: dict) -> None:
             if parent_key == "index_level":
                 if number < 0 or number > 200000:
                     raise LeakError("refusing to write an unexpected index level")
+                return
+            if parent_key == "shares":
+                if number < 0 or number > 1_000_000_000:
+                    raise LeakError("refusing to write an unexpected share count")
+                return
+            if parent_key == "unrealized_pnl":
+                if abs(number) > 1_000_000_000_000:
+                    raise LeakError("refusing to write an unexpected unrealized result")
                 return
             if abs(number) > 1000:
                 raise LeakError("refusing to write a number outside percentage scale")
