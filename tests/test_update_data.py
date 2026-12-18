@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -639,9 +640,18 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn('href="#s10"', page)
         self.assertIn("https://www.instagram.com/ark_hamburger_lai", page)
         self.assertIn("僅顯示比例與指標，不含實際金額與現金部位。", page)
-        self.assertIn("./data/nova-summary.txt", page)
-        self.assertIn("./data/latest.json", page)
+        self.assertIn("資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。", page)
+        self.assertNotIn("heroLead", page)
+        self.assertNotIn("latest.json", page)
+        self.assertNotIn("nova-summary.txt", page)
+        self.assertIn("正報酬檔數", page)
+        self.assertIn("負報酬檔數", page)
         self.assertIn("./data/latest.json", js)
+        self.assertNotIn("水上", page + js + nova)
+        self.assertNotIn("水下", page + js + nova)
+        section6 = nova.split("6. 調節四問", 1)[1].split("7. 風控水位", 1)[0]
+        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section6))
+        self.assertIsNone(re.search(r"\(K9", section6))
         self.assertIn("#57d6eb", css)
         self.assertIn(".neg", css)
         self.assertIn(".pos", css)
@@ -650,8 +660,10 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertNotIn("$", page + css + js + nova)
         for token in ("openai", "chart.js", "grok", "chatgpt"):
             self.assertNotIn(token, js.lower())
-        for cron in ("0 1 * * 1-5", "0 7 * * 1-5", "30 9 * * 1-5", "45 15 * * 1-5"):
+        for cron in ("0 0 * * 1-5", "0 8 * * 1-5"):
             self.assertIn(cron, workflow)
+        for cron in ("0 1 * * 1-5", "0 7 * * 1-5", "30 9 * * 1-5", "45 15 * * 1-5"):
+            self.assertNotIn(cron, workflow)
         self.assertIn("GOOGLE_SERVICE_ACCOUNT_JSON", workflow)
         self.assertIn("actions/deploy-pages", workflow)
         self.assertIn("contents: write", workflow)

@@ -20,3 +20,8 @@ h2{letter-spacing:.02em}h2 .n{color:#5dd0e2;border-color:#38566f;font-family:ui-
  .calc{grid-template-columns:1fr}.calc label{font-size:14px}.calc input{font-size:16px;min-height:46px}.result{font-size:14px}.conclusion{padding:22px;font-size:20px}.sources{font-size:13px}.sources h3{font-size:18px}.foot{font-size:12px}.sources code{overflow-wrap:anywhere}
 }
 @media screen and (max-width:360px){.kpis{grid-template-columns:1fr}.donut{grid-template-columns:1fr}.donut svg{justify-self:center}.hero h1{font-size:27px}.holdings tr{grid-template-columns:1fr}.holdings td{grid-column:1/-1}.barrow{grid-template-columns:80px minmax(0,1fr) 80px}}
+.holdings thead button.sort,.holdings thead button.sort:hover{background:transparent;border:0;border-radius:0;padding:0;color:inherit;font:inherit;font-weight:700;letter-spacing:.02em;line-height:1.45;text-align:left;cursor:pointer}
+.holdings thead th[aria-sort="ascending"] button.sort::after{content:" ↑"}
+.holdings thead th[aria-sort="descending"] button.sort::after{content:" ↓"}
+.gauge{display:block;width:40px;height:36px;margin:0 auto}
+.holdings td.level{text-align:center;vertical-align:middle}

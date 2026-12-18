@@ -32,7 +32,6 @@
     <div>
       <div class="eyebrow">HAMBURGER INTELLIGENCE / ARK REVIEW</div>
       <h1>漢堡的投資雷達<br>層層拆解，掌握風險。</h1>
-      <p id="heroLead">正在讀取持股比例。</p>
       <div class="chips" id="chips"></div>
     </div>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250" role="img" aria-label="漢堡個人識別：電路與分層漢堡圖像">
@@ -97,7 +96,7 @@
     </div>
     <div class="tablewrap" style="margin-top:18px">
       <table>
-        <thead><tr><th>市場</th><th>檔數</th><th>權重</th><th>水上檔數／權重</th><th>水下檔數／權重</th></tr></thead>
+        <thead><tr><th>市場</th><th>檔數</th><th>權重</th><th>正報酬檔數</th><th>負報酬檔數</th></tr></thead>
         <tbody id="marketBody"></tbody>
       </table>
     </div>
@@ -130,11 +129,11 @@
     <p class="printnote">列印包含全部持股，不受螢幕篩選影響。</p>
     <details open>
       <summary id="twSummary">台股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th>標的</th><th>權重</th><th>未實現報酬</th><th>報酬貢獻</th><th>K9</th><th>位階／部位</th><th>邏輯與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="k9"><button type="button" class="sort" data-key="k9">K9</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
     </details>
     <details open>
       <summary id="usSummary">美股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th>標的</th><th>權重</th><th>未實現報酬</th><th>報酬貢獻</th><th>K9</th><th>位階／部位</th><th>邏輯與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="k9"><button type="button" class="sort" data-key="k9">K9</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
     </details>
     <p id="empty" class="empty">找不到符合條件的持股。</p>
   </section>
@@ -196,12 +195,10 @@
 
   <div class="sources">
     <h3>資料來源與計算說明</h3>
-    <p>百分比由持股快照在更新時換算，頁面只讀 <a href="./data/latest.json">latest.json</a> 與 <a href="./data/nova-summary.txt">nova-summary.txt</a>。公開指數來自 Yahoo 圖表：加權、S&amp;P 500、那斯達克、費城半導體、VIX、美國 10 年殖利率、美元兌台幣。抓不到就沿用上一筆或標成暫缺。</p>
-    <p>權重＝個股部位 ÷ 全部持股部位。報酬貢獻與未實現報酬都只以百分比呈現。K9 是 9 日隨機指標的 %K。快照不含現金，所以風控水位不能把閒錢算進去。</p>
+    <p>這是個人持股的比例複盤，只呈現百分比與比率，不含金額與股數。權重以持股部位為分母。未實現報酬與報酬貢獻都只以百分比表示。內容供個人檢視紀錄，不是投資建議。</p>
+    <p>資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。</p>
     <ul>
       <li><a href="https://www.instagram.com/ark_hamburger_lai" target="_blank" rel="noopener noreferrer">Instagram｜@ark_hamburger_lai ↗</a></li>
-      <li><a href="./data/latest.json">最新百分比 JSON</a></li>
-      <li><a href="./data/nova-summary.txt">Nova 純文字摘要</a></li>
     </ul>
   </div>
   <p class="foot" id="foot">僅顯示比例與指標，不含實際金額與現金部位。<br><a href="https://www.instagram.com/ark_hamburger_lai">@ark_hamburger_lai</a></p>

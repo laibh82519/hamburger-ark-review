@@ -24,7 +24,7 @@ python3 -m http.server 4173 --directory public
 
 - 推上 `main`
 - 手動 `workflow_dispatch`
-- 台北時間週一到週五 09:00、15:00、17:30、23:45
+- 台北時間週一到週五 08:00、16:00
 
 流程是：
 
