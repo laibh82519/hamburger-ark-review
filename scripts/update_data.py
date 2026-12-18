@@ -662,6 +662,9 @@ def build_document(
         macro=macro,
         macro_notes=macro_notes,
     )
+    block = document.get("ark_review") or {}
+    if isinstance(block.get("macro"), dict):
+        block["macro"]["as_of"] = as_of
     return document
 
 

@@ -1,8 +1,7 @@
 (function () {
   const rows = [];
   const sortState = { key: "symbol", dir: 1 };
-  const GAUGE_WIDTHS = [100, 80, 62, 44, 30, 44, 62, 80, 100];
-  const GAUGE_COLORS = ["#22c55e", "#4ade80", "#84cc16", "#cddc39", "#eab308", "#f59e0b", "#f97316", "#ea580c", "#ef4444"];
+  const MEMO_KEY = "hamburger-ark-memo";
 
   document.addEventListener("DOMContentLoaded", init);
 
@@ -74,7 +73,7 @@
     fillRanks(review);
     fillQuestions(review);
     fillRisk(review);
-    fillMacro(review);
+    fillMacro(review, when);
     fillFinal(review);
     document.getElementById("conclusionText").textContent = review.conclusion || review.one_line || "—";
     document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>不含個人現金部位與帳戶資訊。僅供個人復盤紀錄，非投資建議。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
@@ -164,7 +163,6 @@
 
   function holdingRow(item) {
     const tr = document.createElement("tr");
-    const level = positionLevel(item);
     tr.dataset.code = item.symbol || "";
     tr.dataset.symbol = item.symbol || "";
     tr.dataset.market = item.market === "US" ? "美股" : "台股";
@@ -172,16 +170,10 @@
     tr.dataset.shares = numberAttr(item.shares);
     tr.dataset.ret = numberAttr(item.unrealized_return_pct);
     tr.dataset.pnl = numberAttr(item.unrealized_pnl);
-    tr.dataset.level = level ? String(level) : "";
     tr.append(cell("標的", boldName(item.symbol, item.name)));
     tr.append(metricCell("股數", formatShares(item.shares), ""));
     tr.append(metricCell("報酬率", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
     tr.append(metricCell("未實現報酬", formatPnl(item.unrealized_pnl, item.currency, item.market), signClass(item.unrealized_pnl)));
-    const judge = document.createElement("td");
-    judge.className = "level";
-    judge.dataset.label = "位階";
-    judge.append(hourglassGauge(level, bandLabel(level)));
-    tr.append(judge);
     const logic = document.createElement("td");
     logic.dataset.label = "重點與下一步";
     const title = document.createElement("b");
@@ -241,9 +233,39 @@
         p.append(b, document.createElement("br"), document.createTextNode(answer || ""));
         block.append(p);
       });
-      card.append(block);
+      const memoLabel = document.createElement("label");
+      memoLabel.className = "memo";
+      memoLabel.append(document.createTextNode("個人備忘錄"));
+      const memo = document.createElement("textarea");
+      memo.rows = 3;
+      memo.placeholder = "寫下你的看法，或回答上面四點。";
+      memo.value = readMemo(item.symbol);
+      memo.addEventListener("input", () => saveMemo(item.symbol, memo.value));
+      memoLabel.append(memo);
+      card.append(block, memoLabel);
       host.append(card);
     });
+  }
+
+  function readMemo(symbol) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}");
+      return saved[symbol] || "";
+    } catch (_error) {
+      return "";
+    }
+  }
+
+  function saveMemo(symbol, text) {
+    if (!symbol) return;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(MEMO_KEY) || "{}") || {};
+    } catch (_error) {
+      saved = {};
+    }
+    saved[symbol] = text;
+    localStorage.setItem(MEMO_KEY, JSON.stringify(saved));
   }
 
   function fillRisk(review) {
@@ -263,9 +285,14 @@
     );
   }
 
-  function fillMacro(review) {
+  function fillMacro(review, when) {
     const macro = review.macro || {};
     const signals = macro.signals || [];
+    const stamp = document.createElement("p");
+    stamp.className = "subline";
+    const cached = signals.some((item) => item.cached);
+    stamp.textContent = "大盤與本次持股更新一起讀取：" + ((when && when.full) || "日期未知") + "（Asia/Taipei）。" + (cached ? "有指數這次沒重讀到，沿用上次成功的讀數。" : "");
+    document.getElementById("macroFlow").before(stamp);
     const plus = signals.filter((item) => item.score === "加分").map((item) => item.name).join("、") || "無";
     const minus = signals.filter((item) => item.score === "扣分").map((item) => item.name).join("、") || "無";
     const flow = document.getElementById("macroFlow");
@@ -570,53 +597,6 @@
     if (!rightOk) return -1;
     if (left !== right) return (left - right) * sortState.dir;
     return (a.dataset.symbol || "").localeCompare(b.dataset.symbol || "", "en");
-  }
-
-  function positionLevel(item) {
-    const stored = Number(item.position_level);
-    if (Number.isInteger(stored) && stored >= 1 && stored <= 9) return stored;
-    const score = Number(item.k9);
-    if (!Number.isFinite(score)) return 0;
-    const level = Math.ceil(score / 11.12 - 1e-9);
-    if (level < 1) return 1;
-    if (level > 9) return 9;
-    return level;
-  }
-
-  function bandLabel(level) {
-    if (!level) return "位階不足";
-    if (level <= 2) return "低位階";
-    if (level <= 4) return "中低位階";
-    if (level === 5) return "中位階";
-    if (level <= 7) return "中高位階";
-    return "高位階";
-  }
-
-  function hourglassGauge(level, label) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "gauge");
-    svg.setAttribute("viewBox", "0 0 42 36");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", label);
-    svg.setAttribute("title", label);
-    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    title.textContent = label;
-    svg.append(title);
-    const barHeight = 2.4;
-    const gap = 1.8;
-    GAUGE_WIDTHS.forEach((percent, index) => {
-      const step = index + 1;
-      const width = 40 * percent / 100;
-      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      rect.setAttribute("x", ((42 - width) / 2).toFixed(2));
-      rect.setAttribute("y", ((9 - step) * (barHeight + gap)).toFixed(2));
-      rect.setAttribute("width", width.toFixed(2));
-      rect.setAttribute("height", barHeight.toFixed(2));
-      rect.setAttribute("rx", "1.2");
-      rect.setAttribute("fill", step <= level ? GAUGE_COLORS[index] : "#4b5563");
-      svg.append(rect);
-    });
-    return svg;
   }
 
   function numberAttr(value) {

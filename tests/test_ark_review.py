@@ -186,7 +186,10 @@ class ArkReviewTests(unittest.TestCase):
         self.assertNotIn("水上", summary)
         self.assertNotIn("水下", summary)
         self.assert_no_numeric_k9(summary, "4. 各檔檢視", "5. 方舟位階排序")
+        self.assert_no_numeric_k9(summary, "5. 方舟位階排序", "6. 調節四問")
         self.assert_no_numeric_k9(summary, "6. 調節四問", "7. 風控水位")
+        self.assertIn("最近是否需要用錢？", summary)
+        self.assertNotIn("升溫調節", summary)
 
     def test_plain_counts_sort_and_section_six_bands(self):
         review = ark.build_ark_review(
@@ -248,14 +251,14 @@ class ArkReviewTests(unittest.TestCase):
         self.assertNotIn("heroLead", script)
         self.assertIn("正報酬檔數", page)
         self.assertIn("負報酬檔數", page)
-        self.assertIn('data-key="level"', page)
         section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
         self.assertNotIn("K9", section4)
+        self.assertNotIn("位階", section4)
         self.assertNotIn('data-key="k9"', section4)
+        self.assertNotIn('data-key="level"', section4)
         self.assertNotIn("k9Text", script)
         self.assertNotIn('metricCell("K9"', script)
-        for color in ("#22c55e", "#4ade80", "#84cc16", "#cddc39", "#eab308", "#f59e0b", "#f97316", "#ea580c", "#ef4444", "#4b5563"):
-            self.assertIn(color, script)
+        self.assertIn("個人備忘錄", script)
 
     def assert_no_numeric_k9(self, text, start, end):
         section = text.split(start, 1)[1].split(end, 1)[0]

@@ -431,10 +431,10 @@ def build_ark_review(
             reason = f"未實現報酬 {fmt_pct(row['unrealized_return_pct'])}，報酬貢獻 {fmt_pct(row['contribution_pct'])}，已到要拿出來做調節四問的門檻。"
             adjust.append(_brief(row, reason))
         if is_high_level(row):
-            reason = f"K9 {fmt_num(row['k9'], 1)}，未實現報酬 {fmt_pct(row['unrealized_return_pct'])}，位階偏高，加碼不划算。"
+            reason = f"位階偏高，未實現報酬 {fmt_pct(row['unrealized_return_pct'])}，加碼不划算。"
             high.append(_brief(row, reason))
         if theme_lacks_edge(row):
-            reason = f"題材是{row['theme_label']}，K9 {fmt_num(row['k9'], 1)} 已離開低檔，現在的風險報酬不佔便宜。"
+            reason = f"題材是{row['theme_label']}，位階已離開低檔，現在的風險報酬不佔便宜。"
             theme_gap.append(_brief(row, reason))
     adjust.sort(key=lambda row: (row["contribution_pct"], row["symbol"]))
     high.sort(key=lambda row: (-(row["k9"] or 0), row["symbol"]))
@@ -527,8 +527,8 @@ def build_ark_review(
     ]
     rank_paragraphs = [
         f"報酬不如預期、要做調節四問的有 {len(adjust)} 檔，門檻是未實現報酬不到 -15%，或報酬貢獻不到 -0.35%。",
-        f"高位階要留意調節的有 {len(high)} 檔。這裡的高位階是 K9 達到 70，或報酬已超過 +10% 且 K9 仍在 60 以上。",
-        f"題材屬半導體、AI 與科技或槓桿，但 K9 已到 55 以上、不再是低檔優勢的有 {len(theme_gap)} 檔。",
+        f"高位階要留意調節的有 {len(high)} 檔。這些檔位階偏高，加碼不划算。",
+        f"題材屬半導體、AI 與科技或槓桿，但位階已離開低檔、不再佔便宜的有 {len(theme_gap)} 檔。",
     ]
     risk_paragraphs = [
         f"槓桿部位權重 {fmt_pct(leveraged_weight, signed=False)}" + (f"，主要是 {_names(leveraged_rows, 3)}。" if leveraged_rows else "。"),
@@ -1135,6 +1135,7 @@ def public_ark_review(review: dict) -> dict:
         },
         "macro": {
             "source": text(macro.get("source") or "unavailable", 16),
+            "as_of": text(macro.get("as_of") or "", 40),
             "operation_impact": text(macro.get("operation_impact"), 400),
             "signals": signals,
             "notes": [text(item, 240) for item in macro.get("notes") or [] if text(item, 240)],
@@ -1186,7 +1187,16 @@ def append_nova(lines: list[str], review: dict) -> None:
             lines.append("無")
         for item in group[:8]:
             lines.append(f"- {item.get('symbol')} {item.get('name')} {item.get('reason')}")
-    lines.extend(["", "6. 調節四問"])
+    lines.extend([
+        "",
+        "6. 調節四問",
+        "先問自己：",
+        "最近是否需要用錢？",
+        "是否想提前達成離職目標？",
+        "是否想修剪枯枝、提高資金效率？",
+        "如果都不是，再問自己：",
+        "能接受未實現獲利回吐嗎？",
+    ])
     for item in review.get("four_questions") or []:
         lines.append(f"{item.get('symbol')} {item.get('name')}｜{item.get('action')}")
         lines.append(f"邏輯是否還在？{item.get('logic')}")

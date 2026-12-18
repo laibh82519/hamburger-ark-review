@@ -119,7 +119,7 @@
 
   <section id="s4">
     <h2><span class="n">04</span>各檔檢視</h2>
-    <p id="s4Intro">每檔列出股數、報酬率、未實現報酬、位階與檢視重點。</p>
+    <p id="s4Intro">每檔列出股數、報酬率、未實現報酬與檢視重點。</p>
     <div class="filters">
       <input id="search" type="search" aria-label="搜尋持股" placeholder="搜尋代號、名稱或主題">
       <select id="market" aria-label="篩選市場"><option value="">全部市場</option><option>台股</option><option>美股</option></select>
@@ -129,11 +129,11 @@
     <p class="printnote">列印包含全部持股，不受螢幕篩選影響。</p>
     <details open>
       <summary id="twSummary">台股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="shares"><button type="button" class="sort" data-key="shares">股數</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">報酬率</button></th><th data-sort="pnl"><button type="button" class="sort" data-key="pnl">未實現報酬</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>重點與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="shares"><button type="button" class="sort" data-key="shares">股數</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">報酬率</button></th><th data-sort="pnl"><button type="button" class="sort" data-key="pnl">未實現報酬</button></th><th>重點與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
     </details>
     <details open>
       <summary id="usSummary">美股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="shares"><button type="button" class="sort" data-key="shares">股數</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">報酬率</button></th><th data-sort="pnl"><button type="button" class="sort" data-key="pnl">未實現報酬</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>重點與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="shares"><button type="button" class="sort" data-key="shares">股數</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">報酬率</button></th><th data-sort="pnl"><button type="button" class="sort" data-key="pnl">未實現報酬</button></th><th>重點與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
     </details>
     <p id="empty" class="empty">找不到符合條件的持股。</p>
   </section>
@@ -149,7 +149,23 @@
 
   <section id="s6">
     <h2><span class="n">06</span>調節四問</h2>
-    <p>把「想等回本」改成「今天是否還值得持有」。以下是條件式檢視，不代表已經買賣。</p>
+    <div class="grid2 ask">
+      <div class="card">
+        <h3>先問自己：</h3>
+        <ul>
+          <li>最近是否需要用錢？</li>
+          <li>是否想提前達成離職目標？</li>
+          <li>是否想修剪枯枝、提高資金效率？</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>如果都不是，再問自己：</h3>
+        <ul>
+          <li>能接受未實現獲利回吐嗎？</li>
+        </ul>
+      </div>
+    </div>
+    <p>下面各檔仍保留四點檢視。個人備忘錄只留在這台瀏覽器，不會上傳。</p>
     <div class="grid2" id="questions"></div>
   </section>
 

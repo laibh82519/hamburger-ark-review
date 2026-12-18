@@ -670,6 +670,9 @@ class SeedAndSiteContractTests(unittest.TestCase):
             "unrealized_return_pct",
             "contribution_pct",
             "k9",
+            "shares",
+            "unrealized_pnl",
+            "currency",
         }
         for holding in document["holdings"]:
             self.assertEqual(set(holding), allowed_holding_keys)
@@ -686,7 +689,7 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertEqual(history_path.read_text(encoding="utf-8"), blob)
         nova = nova_path.read_text(encoding="utf-8")
         self.assertIn("漢堡方舟復盤", nova)
-        self.assertIn("2026-12-18 18:50", nova)
+        self.assertIn("2026-12-18 19:44", nova)
         self.assertIn("-11.87%", nova)
         self.assertNotIn("+0.000", nova)
         self.assertIsNone(re.search(r"\d\.\d{3,}%", nova))
@@ -718,10 +721,21 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn('href="#s10"', page)
         self.assertIn("https://www.instagram.com/ark_hamburger_lai", page)
         self.assertIn("呈現持股結構、報酬率、股數與未實現損益紀錄，不含個人現金部位與帳戶資訊；僅供個人復盤紀錄，非投資建議。資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。", page)
-        self.assertIn("每檔列出股數、報酬率、未實現報酬、位階與檢視重點。", page)
+        self.assertIn("每檔列出股數、報酬率、未實現報酬與檢視重點。", page)
         section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
-        for label in ("股數", "報酬率", "未實現報酬", "位階", "重點與下一步"):
+        for label in ("股數", "報酬率", "未實現報酬", "重點與下一步"):
             self.assertIn(label, section4)
+        self.assertNotIn("位階", section4)
+        self.assertNotIn('data-key="level"', section4)
+        section6 = page.split('id="s6"', 1)[1].split('id="s7"', 1)[0]
+        self.assertIn("最近是否需要用錢？", section6)
+        self.assertIn("是否想提前達成離職目標？", section6)
+        self.assertIn("是否想修剪枯枝、提高資金效率？", section6)
+        self.assertIn("能接受未實現獲利回吐嗎？", section6)
+        self.assertNotIn("升溫調節", section6)
+        self.assertNotIn("風控調節", section6)
+        self.assertIn("個人備忘錄", js)
+        self.assertIn("大盤與本次持股更新一起讀取", js)
         self.assertNotIn("報酬貢獻", section4)
         self.assertNotIn("權重", section4)
         self.assertIn("資料更新時間為週一到週五 08:00、16:00（台北時間 UTC+8）。", page)
@@ -733,7 +747,7 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn("./data/latest.json", js)
         self.assertNotIn("水上", page + js + nova)
         self.assertNotIn("水下", page + js + nova)
-        for start, end in (("4. 各檔檢視", "5. 方舟位階排序"), ("6. 調節四問", "7. 風控水位")):
+        for start, end in (("4. 各檔檢視", "5. 方舟位階排序"), ("5. 方舟位階排序", "6. 調節四問"), ("6. 調節四問", "7. 風控水位")):
             section = nova.split(start, 1)[1].split(end, 1)[0]
             self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section), section[:240])
             self.assertIsNone(re.search(r"\(K9", section))
