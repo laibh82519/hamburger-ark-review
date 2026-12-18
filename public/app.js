@@ -172,13 +172,11 @@
     tr.dataset.weight = numberAttr(item.weight_pct);
     tr.dataset.ret = numberAttr(item.unrealized_return_pct);
     tr.dataset.contrib = numberAttr(item.contribution_pct);
-    tr.dataset.k9 = numberAttr(item.k9);
     tr.dataset.level = level ? String(level) : "";
     tr.append(cell("標的", boldName(item.symbol, item.name)));
     tr.append(metricCell("權重", pct(item.weight_pct, false), ""));
     tr.append(metricCell("未實現報酬", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
     tr.append(metricCell("報酬貢獻", pct(item.contribution_pct, true), signClass(item.contribution_pct)));
-    tr.append(metricCell("K9", k9Text(item.k9), ""));
     const judge = document.createElement("td");
     judge.className = "level";
     judge.dataset.label = "位階";
@@ -591,11 +589,6 @@
   function numberAttr(value) {
     const number = Number(value);
     return Number.isFinite(number) ? String(number) : "";
-  }
-
-  function k9Text(value) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toFixed(1) : "—";
   }
 
   function formatDay(iso) {

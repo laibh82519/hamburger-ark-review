@@ -650,9 +650,13 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn("./data/latest.json", js)
         self.assertNotIn("水上", page + js + nova)
         self.assertNotIn("水下", page + js + nova)
-        section6 = nova.split("6. 調節四問", 1)[1].split("7. 風控水位", 1)[0]
-        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section6))
-        self.assertIsNone(re.search(r"\(K9", section6))
+        for start, end in (("4. 各檔檢視", "5. 方舟位階排序"), ("6. 調節四問", "7. 風控水位")):
+            section = nova.split(start, 1)[1].split(end, 1)[0]
+            self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section), section[:240])
+            self.assertIsNone(re.search(r"\(K9", section))
+        section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
+        self.assertNotIn("K9", section4)
+        self.assertNotIn('data-key="k9"', page)
         self.assertIn("#57d6eb", css)
         self.assertIn(".neg", css)
         self.assertIn(".pos", css)

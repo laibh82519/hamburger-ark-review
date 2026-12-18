@@ -185,9 +185,8 @@ class ArkReviewTests(unittest.TestCase):
         self.assertNotIn(_chars(0x8ECD, 0x4E8B), summary)
         self.assertNotIn("水上", summary)
         self.assertNotIn("水下", summary)
-        section6 = summary.split("6. 調節四問", 1)[1].split("7. 風控水位", 1)[0]
-        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section6))
-        self.assertIsNone(re.search(r"\(K9", section6))
+        self.assert_no_numeric_k9(summary, "4. 各檔檢視", "5. 方舟位階排序")
+        self.assert_no_numeric_k9(summary, "6. 調節四問", "7. 風控水位")
 
     def test_plain_counts_sort_and_section_six_bands(self):
         review = ark.build_ark_review(
@@ -213,6 +212,10 @@ class ArkReviewTests(unittest.TestCase):
         self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", prose))
         self.assertIsNone(re.search(r"\(K9", prose))
         self.assertIn("中低位階", prose)
+        for row in review["holdings_review"]:
+            visible = "\n".join(row[key] or "" for key in ("level_band", "level_note", "logic_note", "size_note"))
+            self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", visible), visible)
+            self.assertIsNone(re.search(r"\(K9", visible), visible)
         ordered = [row["symbol"] for row in review["holdings_review"]]
         self.assertEqual(ordered, ["00631L", "2330", "AVGO", "MSFT", "NVDA", "XOM"])
         mixed = [
@@ -246,8 +249,18 @@ class ArkReviewTests(unittest.TestCase):
         self.assertIn("正報酬檔數", page)
         self.assertIn("負報酬檔數", page)
         self.assertIn('data-key="level"', page)
+        section4 = page.split('id="s4"', 1)[1].split('id="s5"', 1)[0]
+        self.assertNotIn("K9", section4)
+        self.assertNotIn('data-key="k9"', section4)
+        self.assertNotIn("k9Text", script)
+        self.assertNotIn('metricCell("K9"', script)
         for color in ("#22c55e", "#4ade80", "#84cc16", "#cddc39", "#eab308", "#f59e0b", "#f97316", "#ea580c", "#ef4444", "#4b5563"):
             self.assertIn(color, script)
+
+    def assert_no_numeric_k9(self, text, start, end):
+        section = text.split(start, 1)[1].split(end, 1)[0]
+        self.assertIsNone(re.search(r"K9\s*[=:：]?\s*\d", section), section[:240])
+        self.assertIsNone(re.search(r"\(K9", section))
 
 
 if __name__ == "__main__":

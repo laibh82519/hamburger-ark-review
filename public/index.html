@@ -119,7 +119,7 @@
 
   <section id="s4">
     <h2><span class="n">04</span>各檔檢視</h2>
-    <p id="s4Intro">每檔列出權重、未實現報酬、報酬貢獻、K9 與檢視重點。</p>
+    <p id="s4Intro">每檔列出權重、未實現報酬、報酬貢獻、位階與檢視重點。</p>
     <div class="filters">
       <input id="search" type="search" aria-label="搜尋持股" placeholder="搜尋代號、名稱或主題">
       <select id="market" aria-label="篩選市場"><option value="">全部市場</option><option>台股</option><option>美股</option></select>
@@ -129,11 +129,11 @@
     <p class="printnote">列印包含全部持股，不受螢幕篩選影響。</p>
     <details open>
       <summary id="twSummary">台股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="k9"><button type="button" class="sort" data-key="k9">K9</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
     </details>
     <details open>
       <summary id="usSummary">美股</summary>
-      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="k9"><button type="button" class="sort" data-key="k9">K9</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th data-sort="symbol" aria-sort="ascending"><button type="button" class="sort" data-key="symbol">標的</button></th><th data-sort="weight"><button type="button" class="sort" data-key="weight">權重</button></th><th data-sort="ret"><button type="button" class="sort" data-key="ret">未實現報酬</button></th><th data-sort="contrib"><button type="button" class="sort" data-key="contrib">報酬貢獻</button></th><th data-sort="level"><button type="button" class="sort" data-key="level">位階</button></th><th>邏輯與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
     </details>
     <p id="empty" class="empty">找不到符合條件的持股。</p>
   </section>

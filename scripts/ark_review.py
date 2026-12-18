@@ -190,7 +190,7 @@ def logic_view(ret: float, contrib: float, k9: float | None) -> tuple[str, str]:
     if ret > -8 and (k9 is None or k9 >= 40) and contrib > -0.15:
         note = f"回撤有限（{fmt_pct(ret)}），對整體的拖累也不重。"
         if k9 is not None:
-            note += f" K9 {k9:.1f} 還沒壞。"
+            note += f" 位階仍是{band_name(position_level(k9))}。"
         return "邏輯仍在", note
     note = f"報酬 {fmt_pct(ret)}、貢獻 {fmt_pct(contrib)}，還沒失控，但理由不夠強到可以加碼。"
     return "需重新確認", note
