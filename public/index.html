@@ -1,143 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>漢堡方舟復盤</title>
-    <meta
-      name="description"
-      content="漢堡方舟復盤（@ark_hamburger_lai）公開的持股比例、報酬率、報酬貢獻與 K9。只顯示百分比與指標。"
-    />
-    <meta property="og:title" content="漢堡方舟復盤" />
-    <meta
-      property="og:description"
-      content="公開的持股比例、報酬率、報酬貢獻與 K9。不含實際金額。"
-    />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#241c16" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241c16'/%3E%3Cpath d='M12 30c1-11 9-18 20-18s19 7 20 18H12z' fill='%23c4622d'/%3E%3Crect x='12' y='31' width='40' height='8' rx='2' fill='%23f6efe4'/%3E%3Cpath d='M12 40h40c-1 8-9 12-20 12S13 48 12 40z' fill='%238a3e16'/%3E%3C/svg%3E"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <a class="skip" href="#content">跳到內容</a>
-    <header class="mast">
-      <div class="mast-inner">
-        <div class="brand">
-          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#3a2d24" />
-            <path d="M12 30c1-11 9-18 20-18s19 7 20 18H12z" fill="#e07a3d" />
-            <circle cx="24" cy="20" r="1.3" fill="#f6efe4" />
-            <circle cx="32" cy="17" r="1.3" fill="#f6efe4" />
-            <circle cx="40" cy="21" r="1.3" fill="#f6efe4" />
-            <rect x="12" y="31" width="40" height="8" rx="2" fill="#f6efe4" />
-            <path d="M12 40h40c-1 8-9 12-20 12S13 48 12 40z" fill="#8a3e16" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230b1422%22%2F%3E%3Ctext%20x%3D%226%22%20y%3D%2249%22%20font-size%3D%2246%22%3E%F0%9F%8D%94%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>漢堡的方舟復盤｜科技版</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">漢堡的方舟復盤<small>HAMBURGER / PORTFOLIO INTELLIGENCE</small></div>
+  <nav>
+    <a href="#s1"><span>01</span>先講總結</a>
+    <a href="#s2"><span>02</span>庫存總覽</a>
+    <a href="#s3"><span>03</span>部位結構</a>
+    <a href="#s4"><span>04</span>各檔檢視</a>
+    <a href="#s5"><span>05</span>方舟位階排序</a>
+    <a href="#s6"><span>06</span>調節四問</a>
+    <a href="#s7"><span>07</span>風控水位</a>
+    <a href="#s8"><span>08</span>時事・總經・大盤</a>
+    <a href="#s9"><span>09</span>最後總結評估</a>
+    <a href="#s10"><span>10</span>一句操作結論</a>
+  </nav>
+  <div class="side-note" id="sideNote">先看結構，再看價格。<br>先有風險預算，再談加碼。</div>
+</aside>
+<main class="main">
+  <div class="topline"><span id="topline">讀取百分比快照…</span><button id="print" type="button">列印／儲存PDF</button></div>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">HAMBURGER INTELLIGENCE / ARK REVIEW</div>
+      <h1>漢堡的投資雷達<br>層層拆解，掌握風險。</h1>
+      <p id="heroLead">正在讀取持股比例。</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 250" role="img" aria-label="漢堡個人識別：電路與分層漢堡圖像">
+      <defs>
+        <linearGradient id="bun" x2="0" y2="1"><stop stop-color="#ffe2a1"/><stop offset="1" stop-color="#eda95c"/></linearGradient>
+        <linearGradient id="base"><stop stop-color="#21445c"/><stop offset="1" stop-color="#10283f"/></linearGradient>
+      </defs>
+      <g fill="none" stroke="#4acbdc" stroke-width="1" opacity=".4">
+        <path d="M16 96h34l18-18M12 155h38l18 17M264 96h-34l-18-18M268 155h-38l-18 17M140 10v32M140 213v28"/>
+        <circle cx="140" cy="125" r="105" stroke-dasharray="4 12"/>
+        <path d="M38 50v-9h30M242 50v-9h-30M38 201v9h30M242 201v9h-30"/>
+      </g>
+      <g fill="#6ddbe7"><circle cx="16" cy="96" r="3"/><circle cx="12" cy="155" r="3"/><circle cx="264" cy="96" r="3"/><circle cx="268" cy="155" r="3"/></g>
+      <path d="m61 191 79 38 79-38-79-34Z" fill="url(#base)" stroke="#3e879d"/>
+      <ellipse cx="140" cy="187" rx="83" ry="19" fill="#020b16" opacity=".65"/>
+      <path d="M66 167q74 18 148 0l-7 20q-68 26-134 0Z" fill="url(#bun)" stroke="#ffc77f" stroke-width="2"/>
+      <path d="M62 153q77-18 156 0v13q-79 20-156 0Z" fill="#985b40" stroke="#d89162" stroke-width="2"/>
+      <path d="m60 144 27-7 22 7 31-6 27 8 26-6 27 6-9 8-30-5-24 9-28-7-26 6-22-6-17 5Z" fill="#72d6a7" stroke="#a5e4bb"/>
+      <path d="M65 130q75-19 150 0l-14 13-35-3-15 17-23-16-50 0Z" fill="#ffc66e" stroke="#ffde9e"/>
+      <path d="M67 117q73-17 146 0v10q-73 21-146 0Z" fill="#da7072" stroke="#f79a94" stroke-width="2"/>
+      <path d="M65 106q4-56 75-62 71 6 75 62v8q-75 21-150 0Z" fill="url(#bun)" stroke="#ffdf9d" stroke-width="2"/>
+      <g stroke="#fff2cd" stroke-width="3" stroke-linecap="round"><path d="m100 75 6-4m28-10 6 2m31 10 6 5m-49 8 6 2m-45 6 6 2m87-4 5 3"/></g>
+      <g fill="#79dbea" font-family="monospace" font-size="8" letter-spacing="2"><text x="140" y="27" text-anchor="middle">HAMBURGER</text><text x="140" y="247" text-anchor="middle">LAYERED THINKING</text></g>
+    </svg>
+  </header>
+  <div class="note" id="scopeNote"><strong>讀數口徑：</strong>只顯示百分比、權重、報酬貢獻、K9 與公開指數。僅顯示比例與指標，不含實際金額與現金部位。</div>
+  <div class="kpis">
+    <div class="kpi"><label>台股權重</label><strong id="kpiTw">—</strong><small>持股部位分母，不含現金</small></div>
+    <div class="kpi"><label>整體未實現報酬率</label><strong id="kpiReturn">—</strong><small>未實現報酬，不是含息總績效</small></div>
+    <div class="kpi"><label>前五大權重集中度</label><strong id="kpiTop5">—</strong><small id="kpiTop1">第一大權重</small></div>
+    <div class="kpi"><label>風控水位</label><strong id="kpiRisk" style="font-size:23px">—</strong><small>只評估已投入的持股結構</small></div>
+  </div>
+
+  <section id="s1">
+    <h2><span class="n">01</span>先講總結</h2>
+    <p class="lead" id="s1Lead"></p>
+    <div id="s1Body"></div>
+    <div class="grid3" id="s1Cards"></div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">02</span>庫存總覽</h2>
+    <div id="s2Intro"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>股票配置地圖</h3>
+        <div class="donut">
+          <svg id="donut" viewBox="0 0 220 220" role="img" aria-label="台美股權重">
+            <circle cx="110" cy="110" r="78" fill="none" stroke="#efb86f" stroke-width="26"/>
+            <circle id="donutUs" cx="110" cy="110" r="78" fill="none" stroke="#52c9dd" stroke-width="26" transform="rotate(-90 110 110)"/>
+            <text id="donutPct" x="110" y="107" text-anchor="middle" fill="#e3edf7" font-size="31" font-weight="700">—</text>
+            <text x="110" y="132" text-anchor="middle" fill="#98acc2" font-size="12">美股權重</text>
           </svg>
-          <div>
-            <p class="eyebrow">公開比例</p>
-            <h1>漢堡方舟復盤</h1>
-          </div>
-        </div>
-        <div class="mast-side">
-          <a
-            class="ig"
-            href="https://www.instagram.com/ark_hamburger_lai"
-            target="_blank"
-            rel="noopener noreferrer"
-            >@ark_hamburger_lai</a
-          >
-          <p id="updated" class="updated">讀取更新時間…</p>
+          <div class="legend" id="donutLegend"></div>
         </div>
       </div>
-    </header>
+      <div class="card">
+        <h3>負貢獻前六名</h3>
+        <div class="bars" id="lossBars"></div>
+        <p class="subline">依報酬貢獻百分比排序。這是檢討優先度，不是賣出順序，也不是金額。</p>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th>市場</th><th>檔數</th><th>權重</th><th>水上檔數／權重</th><th>水下檔數／權重</th></tr></thead>
+        <tbody id="marketBody"></tbody>
+      </table>
+    </div>
+    <p class="subline">權重以持股部位為分母，不含現金。本表只有百分比。</p>
+  </section>
 
-    <main id="content">
-      <p id="load-state" class="load-state">正在讀取百分比資料…</p>
-      <noscript><p class="load-state">請啟用 JavaScript 以載入復盤資料。</p></noscript>
+  <section id="s3">
+    <h2><span class="n">03</span>部位結構</h2>
+    <p class="lead" id="s3Lead"></p>
+    <div class="grid2">
+      <div class="card">
+        <h3>主題權重</h3>
+        <div class="bars" id="themeBars"></div>
+        <p class="subline">依主要題材粗分，互不重複計入。不是官方產業分類，也沒有穿透 ETF。</p>
+      </div>
+      <div class="card" id="s3Side"></div>
+    </div>
+    <div id="s3Notes"></div>
+  </section>
 
-      <section id="kpis" class="kpis" hidden></section>
-      <aside id="conclusion-banner" class="callout" hidden></aside>
-      <nav id="page-nav" class="page-nav" hidden aria-label="頁面區塊">
-        <a href="#ark">方舟複盤</a>
-        <a href="#holdings">持股明細</a>
-      </nav>
+  <section id="s4">
+    <h2><span class="n">04</span>各檔檢視</h2>
+    <p id="s4Intro">每檔列出權重、未實現報酬、報酬貢獻、K9 與檢視重點。</p>
+    <div class="filters">
+      <input id="search" type="search" aria-label="搜尋持股" placeholder="搜尋代號、名稱或主題">
+      <select id="market" aria-label="篩選市場"><option value="">全部市場</option><option>台股</option><option>美股</option></select>
+      <span id="count" class="small muted">顯示0檔</span>
+      <button id="reset" type="button">重設篩選</button>
+    </div>
+    <p class="printnote">列印包含全部持股，不受螢幕篩選影響。</p>
+    <details open>
+      <summary id="twSummary">台股</summary>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th>標的</th><th>權重</th><th>未實現報酬</th><th>報酬貢獻</th><th>K9</th><th>位階／部位</th><th>邏輯與下一步</th></tr></thead><tbody id="twBody"></tbody></table></div>
+    </details>
+    <details open>
+      <summary id="usSummary">美股</summary>
+      <div class="tablewrap"><table class="holdings"><thead><tr><th>標的</th><th>權重</th><th>未實現報酬</th><th>報酬貢獻</th><th>K9</th><th>位階／部位</th><th>邏輯與下一步</th></tr></thead><tbody id="usBody"></tbody></table></div>
+    </details>
+    <p id="empty" class="empty">找不到符合條件的持股。</p>
+  </section>
 
-      <section id="ark" class="block" hidden>
-        <div class="section-head">
-          <h2>方舟複盤</h2>
-          <p>十段只談比例、位階、調節與公開行情，不含金額與現金。</p>
-        </div>
-        <nav id="section-nav" class="section-nav" aria-label="方舟複盤章節"></nav>
-        <div id="ark-sections"></div>
-      </section>
+  <section id="s5">
+    <h2><span class="n">05</span>方舟位階排序</h2>
+    <div class="grid2">
+      <div class="card"><h3>報酬不如預期，需運用調節四問</h3><div id="rankAdjust"></div></div>
+      <div class="card"><h3>高位階，留意調節</h3><div id="rankHigh"></div><h3 style="margin-top:18px">題材雖強但位階不具優勢</h3><div id="rankTheme"></div></div>
+    </div>
+    <p class="subline" id="s5Note"></p>
+  </section>
 
-      <section id="charts" class="block" hidden>
-        <div class="section-head">
-          <h2>配置與貢獻</h2>
-          <p>紅漲、綠跌，依台股慣例。權重與報酬貢獻都只以百分比呈現。</p>
-        </div>
-        <div class="chart-grid">
-          <article class="card" id="chart-mix"></article>
-          <article class="card" id="chart-weights"></article>
-        </div>
-        <article class="card" id="chart-contrib"></article>
-      </section>
+  <section id="s6">
+    <h2><span class="n">06</span>調節四問</h2>
+    <p>把「想等回本」改成「今天是否還值得持有」。以下是條件式檢視，不代表已經買賣。</p>
+    <div class="grid2" id="questions"></div>
+  </section>
 
-      <section id="review" class="block" hidden>
-        <div class="section-head">
-          <h2>每日復盤重點</h2>
-          <p>K9 是 9 日隨機指標的 %K。低於 20 為低檔，高於 80 為高檔。</p>
-        </div>
-        <div id="review-grid" class="review-grid"></div>
-      </section>
+  <section id="s7">
+    <h2><span class="n">07</span>風控水位</h2>
+    <p class="lead" id="s7Lead"></p>
+    <div id="s7Body"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>獨立情境</th><th>組合權重影響</th><th>假設與限制</th></tr></thead>
+        <tbody id="stressBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>可動用現金檢核｜只在這台瀏覽器試算</h3>
+      <p class="small calc-note">欄位要嘛填你自己的數字，確定沒有就填 0。輸入只存在目前頁面，不會傳送，也不會儲存。這裡不使用、也不顯示任何持股金額。</p>
+      <div class="calc">
+        <label>已確認現金總額<input id="cash" type="number" min="0" step="1" placeholder="尚未取得"></label>
+        <label>待付交割／近期必要支出<input id="due" type="number" min="0" step="1" placeholder="尚未取得"></label>
+        <label>生活緊急預備金<input id="reserve" type="number" min="0" step="1" placeholder="尚未取得"></label>
+        <label>近期需償還借款／保證金<input id="debt" type="number" min="0" step="1" placeholder="尚未取得"></label>
+      </div>
+      <div id="cashResult" class="result" role="status">尚未填齊。數字只留在這台瀏覽器，不會傳送、不會儲存。</div>
+    </div>
+  </section>
 
-      <section id="holdings" class="block" hidden>
-        <div class="section-head">
-          <h2>持股明細</h2>
-          <p id="holding-count-label"></p>
-        </div>
-        <div class="controls">
-          <div class="tabs" role="tablist" aria-label="市場篩選">
-            <button type="button" role="tab" data-market="ALL" aria-selected="true">全部</button>
-            <button type="button" role="tab" data-market="TW" aria-selected="false">台股</button>
-            <button type="button" role="tab" data-market="US" aria-selected="false">美股</button>
-          </div>
-          <label class="search">
-            <span>搜尋</span>
-            <input id="search" type="search" placeholder="代號或名稱" autocomplete="off" />
-          </label>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <caption class="sr-only">持股百分比明細，可依權重、報酬率、報酬貢獻與 K9 排序</caption>
-            <thead>
-              <tr>
-                <th scope="col">市場</th>
-                <th scope="col" aria-sort="none"><button type="button" data-sort="symbol">代號</button></th>
-                <th scope="col" aria-sort="none"><button type="button" data-sort="name">名稱</button></th>
-                <th scope="col" aria-sort="descending"><button type="button" data-sort="weight_pct">權重</button></th>
-                <th scope="col" aria-sort="none"><button type="button" data-sort="unrealized_return_pct">報酬率</button></th>
-                <th scope="col" aria-sort="none"><button type="button" data-sort="contribution_pct">報酬貢獻</button></th>
-                <th scope="col" aria-sort="none"><button type="button" data-sort="k9">K9</button></th>
-              </tr>
-            </thead>
-            <tbody id="rows"></tbody>
-          </table>
-        </div>
-        <p id="table-empty" class="empty" hidden>沒有符合的持股。</p>
-        <p class="scroll-hint">手機上可左右滑動查看所有欄位。</p>
-      </section>
-    </main>
+  <section id="s8">
+    <h2><span class="n">08</span>時事・總經・大盤</h2>
+    <div class="flow" id="macroFlow"></div>
+    <div class="grid2" id="macroGrid"></div>
+    <div id="macroNotes"></div>
+  </section>
 
-    <footer class="site-footer">
-      <p>僅顯示比例與指標，不含實際金額與現金部位。</p>
-      <p class="footer-links">
-        <a href="./data/nova-summary.txt">Nova 純文字摘要</a>
-        <a href="./data/latest.json">最新百分比 JSON</a>
-      </p>
-    </footer>
-    <script src="./app.js" defer></script>
-  </body>
+  <section id="s9">
+    <h2><span class="n">09</span>最後總結評估</h2>
+    <div class="grid3" id="finalGrid"></div>
+  </section>
+
+  <section id="s10">
+    <h2><span class="n">10</span>一句操作結論</h2>
+    <div class="conclusion"><small>THE NEXT MOVE · 一句操作結論</small><span id="conclusionText">—</span></div>
+  </section>
+
+  <div class="sources">
+    <h3>資料來源與計算說明</h3>
+    <p>百分比由持股快照在更新時換算，頁面只讀 <a href="./data/latest.json">latest.json</a> 與 <a href="./data/nova-summary.txt">nova-summary.txt</a>。公開指數來自 Yahoo 圖表：加權、S&amp;P 500、那斯達克、費城半導體、VIX、美國 10 年殖利率、美元兌台幣。抓不到就沿用上一筆或標成暫缺。</p>
+    <p>權重＝個股部位 ÷ 全部持股部位。報酬貢獻與未實現報酬都只以百分比呈現。K9 是 9 日隨機指標的 %K。快照不含現金，所以風控水位不能把閒錢算進去。</p>
+    <ul>
+      <li><a href="https://www.instagram.com/ark_hamburger_lai" target="_blank" rel="noopener noreferrer">Instagram｜@ark_hamburger_lai ↗</a></li>
+      <li><a href="./data/latest.json">最新百分比 JSON</a></li>
+      <li><a href="./data/nova-summary.txt">Nova 純文字摘要</a></li>
+    </ul>
+  </div>
+  <p class="foot" id="foot">僅顯示比例與指標，不含實際金額與現金部位。<br><a href="https://www.instagram.com/ark_hamburger_lai">@ark_hamburger_lai</a></p>
+</main>
+</div>
+<script src="./app.js" defer></script>
+</body>
 </html>

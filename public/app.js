@@ -1,896 +1,510 @@
 (function () {
-  const state = {
-    market: "ALL",
-    query: "",
-    sortKey: "weight_pct",
-    sortDir: "desc",
-    data: null,
-    bound: false,
-  };
+  const rows = [];
 
   document.addEventListener("DOMContentLoaded", init);
 
   async function init() {
-    const status = document.getElementById("load-state");
+    bindChrome();
     try {
       const response = await fetch("./data/latest.json", { cache: "no-store" });
       if (!response.ok) throw new Error("status");
       const data = await response.json();
       if (!data || !Array.isArray(data.holdings)) throw new Error("shape");
-      state.data = data;
-      bind();
-      render();
-      status.hidden = true;
+      render(data);
     } catch (_error) {
-      status.hidden = false;
-      status.textContent = "百分比資料暫時無法載入。";
+      document.getElementById("topline").textContent = "百分比資料暫時無法載入";
     }
   }
 
-  function bind() {
-    if (state.bound) return;
-    state.bound = true;
-    document.querySelectorAll("[data-market]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.market = button.dataset.market;
-        document.querySelectorAll("[data-market]").forEach((item) => {
-          item.setAttribute("aria-selected", item === button ? "true" : "false");
-        });
-        renderTable();
-      });
+  function bindChrome() {
+    document.getElementById("print").addEventListener("click", () => window.print());
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("details").forEach((item) => { item.open = true; });
     });
-    document.getElementById("search").addEventListener("input", (event) => {
-      state.query = event.target.value;
-      renderTable();
+    document.getElementById("search").addEventListener("input", filterRows);
+    document.getElementById("market").addEventListener("change", filterRows);
+    document.getElementById("reset").addEventListener("click", () => {
+      document.getElementById("search").value = "";
+      document.getElementById("market").value = "";
+      filterRows();
     });
-    const ark = document.getElementById("ark");
-    ark.addEventListener("click", onArkClick);
-    ark.addEventListener("input", (event) => {
-      if (event.target.id !== "ark-search") return;
-      arkState.query = event.target.value;
-      paintHoldingReview();
-    });
-    document.querySelectorAll("[data-sort]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const key = button.dataset.sort;
-        if (state.sortKey === key) {
-          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-        } else {
-          state.sortKey = key;
-          state.sortDir = key === "symbol" || key === "name" ? "asc" : "desc";
-        }
-        renderTable();
-      });
+    ["cash", "due", "reserve", "debt"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", cashCalc);
     });
   }
 
-  function render() {
-    const data = state.data;
-    document.getElementById("updated").textContent = formatAsOf(data.as_of);
-    renderKpis(data);
-    renderBanner(data);
-    renderArk(data);
-    renderCharts(data);
-    renderReview(data);
-    renderTable();
-    ["kpis", "conclusion-banner", "page-nav", "ark", "charts", "review", "holdings"].forEach((id) => {
-      document.getElementById(id).hidden = false;
-    });
-  }
-
-  function renderBanner(data) {
+  function render(data) {
     const review = data.ark_review || {};
-    const banner = document.getElementById("conclusion-banner");
-    banner.replaceChildren();
-    const kicker = document.createElement("p");
-    kicker.className = "kicker";
-    kicker.textContent = "一句操作結論";
-    const line = document.createElement("strong");
-    line.textContent = review.one_line || review.conclusion || "這次沒有操作結論。";
-    banner.append(kicker, line);
-  }
-
-  function renderKpis(data) {
     const weights = data.market_weights_pct || {};
-    const host = document.getElementById("kpis");
-    host.replaceChildren(
-      kpi("整體未實現報酬率", formatPct(data.portfolio_return_pct), signClass(data.portfolio_return_pct), "return"),
-      kpi("台股權重", formatWeight(weights.TW), "", "tw"),
-      kpi("美股權重", formatWeight(weights.US), "", "us"),
-      kpi("總持股檔數", String(data.holding_count ?? data.holdings.length), "", "count")
-    );
+    const when = formatDay(data.as_of);
+    document.title = "漢堡的方舟復盤｜" + when.dotted + "｜科技版";
+    document.getElementById("topline").textContent = when.dotted + " · 漢堡的投資筆記 · 百分比版";
+    document.getElementById("sideNote").innerHTML = "先看結構，再看價格。<br>先有風險預算，再談加碼。<br><br>股票快照 " + when.slash + "<br>Asia/Taipei<br><br>只顯示百分比與 K9<br>不含金額與現金";
+
+    const twCount = data.holdings.filter((item) => item.market === "TW").length;
+    const usCount = data.holdings.filter((item) => item.market === "US").length;
+    document.getElementById("heroLead").textContent = (review.summary && review.summary.paragraphs && review.summary.paragraphs[0]) || "";
+    const chips = document.getElementById("chips");
+    chips.replaceChildren(chip("台股" + twCount + "檔"), chip("美股" + usCount + "檔"), chip("10段完整架構"));
+
+    setMetric("kpiTw", pct(weights.TW, false), "");
+    setMetric("kpiReturn", pct(data.portfolio_return_pct, true), signClass(data.portfolio_return_pct));
+    const structure = review.structure || {};
+    setMetric("kpiTop5", pct(structure.top5_weight_pct, false), "");
+    document.getElementById("kpiTop1").textContent = "第一大 " + (structure.top1_symbol || "—") + " " + pct(structure.top1_weight_pct, false);
+    document.getElementById("kpiRisk").textContent = (review.risk && review.risk.level) || "—";
+
+    fillSummary(review);
+    fillInventory(data, review, twCount, usCount);
+    fillStructure(review);
+    fillHoldings(review, twCount, usCount);
+    fillRanks(review);
+    fillQuestions(review);
+    fillRisk(review);
+    fillMacro(review);
+    fillFinal(review);
+    document.getElementById("conclusionText").textContent = review.conclusion || review.one_line || "—";
+    document.getElementById("foot").innerHTML = "製作時間：" + when.full + "（Asia/Taipei）｜漢堡的方舟復盤。<br>僅顯示比例與指標，不含實際金額與現金部位。<br><a href=\"https://www.instagram.com/ark_hamburger_lai\">@ark_hamburger_lai</a>";
+    filterRows();
   }
 
-  function kpi(label, value, className, key) {
-    const card = document.createElement("article");
-    card.className = "kpi";
-    const name = document.createElement("p");
-    name.className = "kpi-label";
-    name.textContent = label;
-    const number = document.createElement("p");
-    number.className = "kpi-value" + (className ? " " + className : "");
-    number.dataset.kpi = key;
-    number.textContent = value;
-    card.append(name, number);
-    return card;
-  }
-
-  function renderCharts(data) {
-    renderMix(data);
-    renderWeights(data);
-    renderContrib(data);
-  }
-
-  function renderMix(data) {
-    const weights = data.market_weights_pct || {};
-    const tw = number(weights.TW) || 0;
-    const us = number(weights.US) || 0;
-    const total = tw + us || 1;
-    const host = document.getElementById("chart-mix");
-    host.replaceChildren();
-    host.append(heading("台美股權重"));
-    const wrap = document.createElement("div");
-    wrap.className = "mix";
-    wrap.append(donut(tw, us, total));
-    const legend = document.createElement("ul");
-    legend.className = "legend";
-    legend.append(legendItem("台股", tw, "tw"), legendItem("美股", us, "us"));
-    wrap.append(legend);
-    host.append(wrap);
-  }
-
-  function donut(tw, us, total) {
-    const svgNS = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("viewBox", "0 0 180 180");
-    svg.setAttribute("role", "img");
-    svg.setAttribute("aria-label", "台股權重 " + formatWeight(tw) + "，美股權重 " + formatWeight(us));
-    const radius = 62;
-    const circumference = 2 * Math.PI * radius;
-    const twShare = tw / total;
-    const gap = 0.012;
-    const twArc = Math.max(twShare - gap, 0);
-    const usArc = Math.max(1 - twShare - gap, 0);
-    svg.append(ring(svgNS, radius, circumference, "var(--paper-deep)", 1, 0));
-    svg.append(ring(svgNS, radius, circumference, "var(--bun)", twArc, 0));
-    svg.append(ring(svgNS, radius, circumference, "var(--us)", usArc, twShare));
-    return svg;
-  }
-
-  function ring(svgNS, radius, circumference, color, fraction, offset) {
-    const circle = document.createElementNS(svgNS, "circle");
-    circle.setAttribute("cx", "90");
-    circle.setAttribute("cy", "90");
-    circle.setAttribute("r", String(radius));
-    circle.setAttribute("fill", "none");
-    circle.style.stroke = color;
-    circle.setAttribute("stroke-width", "18");
-    circle.setAttribute("stroke-dasharray", circumference * fraction + " " + circumference);
-    circle.setAttribute("stroke-dashoffset", String(-circumference * offset));
-    circle.setAttribute("transform", "rotate(-90 90 90)");
-    return circle;
-  }
-
-  function legendItem(label, value, kind) {
-    const item = document.createElement("li");
-    const name = document.createElement("span");
-    const swatch = document.createElement("span");
-    swatch.className = "swatch " + kind;
-    name.append(swatch, document.createTextNode(label));
-    const metric = document.createElement("strong");
-    metric.textContent = formatWeight(value);
-    item.append(name, metric);
-    return item;
-  }
-
-  function renderWeights(data) {
-    const host = document.getElementById("chart-weights");
-    const rows = [...data.holdings].sort((a, b) => number(b.weight_pct) - number(a.weight_pct)).slice(0, 10);
-    const max = Math.max(...rows.map((row) => number(row.weight_pct)), 0.01);
-    host.replaceChildren(heading("前 10 大權重"));
-    rows.forEach((row) => host.append(barRow(row, max)));
-  }
-
-  function barRow(row, max) {
-    const line = document.createElement("div");
-    line.className = "bar-row";
-    const label = document.createElement("span");
-    label.className = "bar-label";
-    label.textContent = row.symbol || row.name;
-    label.title = (row.symbol ? row.symbol + " " : "") + (row.name || "");
-    const track = document.createElement("span");
-    track.className = "bar-track";
-    const fill = document.createElement("span");
-    fill.className = "bar-fill " + (row.market === "US" ? "us" : "tw");
-    fill.style.width = (number(row.weight_pct) / max) * 100 + "%";
-    track.append(fill);
-    const value = document.createElement("span");
-    value.className = "bar-value";
-    value.textContent = formatWeight(row.weight_pct);
-    line.append(label, track, value);
-    return line;
-  }
-
-  function renderContrib(data) {
-    const host = document.getElementById("chart-contrib");
-    const positive = ranked(data.holdings.filter((row) => number(row.contribution_pct) > 0), "contribution_pct", "desc", 5);
-    const negative = ranked(data.holdings.filter((row) => number(row.contribution_pct) < 0), "contribution_pct", "asc", 5);
-    const rows = [...positive, ...negative];
-    const max = Math.max(...rows.map((row) => Math.abs(number(row.contribution_pct))), 0.01);
-    host.replaceChildren(heading("前 5 正／負報酬貢獻"));
-    if (!rows.length) {
-      host.append(note("目前沒有非零的報酬貢獻。"));
-      return;
-    }
-    rows.forEach((row) => host.append(divergingRow(row, max)));
-  }
-
-  function divergingRow(row, max) {
-    const value = number(row.contribution_pct);
-    const line = document.createElement("div");
-    line.className = "div-row";
-    const label = document.createElement("span");
-    label.className = "div-label";
-    label.textContent = row.symbol || row.name;
-    label.title = (row.symbol ? row.symbol + " " : "") + (row.name || "");
-    const track = document.createElement("span");
-    track.className = "div-track";
-    const fill = document.createElement("span");
-    fill.className = "div-fill " + signClass(value);
-    fill.style.width = (Math.abs(value) / max) * 50 + "%";
-    track.append(fill);
-    const metric = document.createElement("span");
-    metric.className = "div-value " + signClass(value);
-    metric.textContent = formatPct(value);
-    line.append(label, track, metric);
-    return line;
-  }
-
-  function renderReview(data) {
-    const review = data.review || {};
-    const changes = review.changes || {};
-    const host = document.getElementById("review-grid");
-    host.replaceChildren(
-      metricCard("最強個股", review.top_gainers || [], "unrealized_return_pct", formatPct),
-      metricCard("最弱個股", review.top_losers || [], "unrealized_return_pct", formatPct),
-      metricCard("主要正貢獻", review.top_positive_contributors || [], "contribution_pct", formatPct),
-      metricCard("主要負貢獻", review.top_negative_contributors || [], "contribution_pct", formatPct),
-      metricCard("K9 低檔觀察", review.k9_oversold || [], "k9", formatK9),
-      metricCard("K9 高檔觀察", review.k9_overbought || [], "k9", formatK9),
-      changesCard(review, changes)
-    );
-  }
-
-  function metricCard(title, rows, field, formatter) {
-    const card = document.createElement("article");
-    card.className = "card review-card";
-    card.append(heading(title, "h3"));
-    if (!rows.length) {
-      card.append(note("無"));
-      return card;
-    }
-    const list = document.createElement("ol");
-    rows.forEach((item) => {
-      const li = document.createElement("li");
-      const symbol = document.createElement("span");
-      symbol.className = "sym";
-      symbol.textContent = item.symbol || "—";
-      const name = document.createElement("span");
-      name.className = "nm";
-      name.textContent = item.name || "";
-      const metric = document.createElement("span");
-      const value = number(item[field]);
-      metric.className = "metric " + (field === "k9" ? k9Class(value) : signClass(value));
-      metric.textContent = formatter(value);
-      li.append(symbol, name, metric);
-      list.append(li);
-    });
-    card.append(list);
-    return card;
-  }
-
-  function changesCard(review, changes) {
-    const card = document.createElement("article");
-    card.className = "card review-card span-2";
-    card.append(heading("持股變動", "h3"));
-    const added = changes.added || [];
-    const removed = changes.removed || [];
-    const shifts = changes.weight_shifts || [];
-    if (!review.has_previous) {
-      card.append(note("尚無前期快照可比較。"));
-      return card;
-    }
-    if (!added.length && !removed.length && !shifts.length) {
-      card.append(note("與前次快照相比，沒有新增、移除，也沒有達 0.30 個百分點的權重變動。"));
-      return card;
-    }
-    if (added.length) card.append(changeBlock("新增", added, (item) => "權重 " + formatWeight(item.weight_pct)));
-    if (removed.length) card.append(changeBlock("移除", removed, (item) => "前期權重 " + formatWeight(item.weight_pct)));
-    if (shifts.length) {
-      card.append(
-        changeBlock("權重變動", shifts, (item) => {
-          const delta = number(item.delta_weight_pct);
-          const sign = delta > 0 ? "+" : "";
-          return formatWeight(item.from_weight_pct) + " → " + formatWeight(item.to_weight_pct) + "（" + sign + delta.toFixed(2) + "）";
-        })
-      );
-    }
-    return card;
-  }
-
-  function changeBlock(title, rows, detail) {
-    const block = document.createElement("div");
-    block.className = "change-block";
-    const headingNode = document.createElement("h4");
-    headingNode.textContent = title;
-    block.append(headingNode);
-    rows.forEach((item) => {
-      const line = document.createElement("p");
-      line.className = "change-line";
-      const name = document.createElement("span");
-      name.textContent = [item.symbol, item.name].filter(Boolean).join(" ");
-      const value = document.createElement("span");
-      value.className = "num";
-      value.textContent = detail(item);
-      line.append(name, value);
-      block.append(line);
-    });
-    return block;
-  }
-
-  function renderTable() {
-    const data = state.data;
-    const counts = { ALL: data.holdings.length, TW: 0, US: 0 };
-    data.holdings.forEach((row) => {
-      if (counts[row.market] != null) counts[row.market] += 1;
-    });
-    document.querySelector('[data-market="ALL"]').textContent = "全部 " + counts.ALL;
-    document.querySelector('[data-market="TW"]').textContent = "台股 " + counts.TW;
-    document.querySelector('[data-market="US"]').textContent = "美股 " + counts.US;
-
-    const query = state.query.trim().toLowerCase();
-    let rows = data.holdings.filter((row) => state.market === "ALL" || row.market === state.market);
-    if (query) {
-      rows = rows.filter((row) => {
-        return (row.symbol || "").toLowerCase().includes(query) || (row.name || "").toLowerCase().includes(query);
-      });
-    }
-    rows.sort((a, b) => compareRows(a, b, state.sortKey, state.sortDir));
-
-    document.querySelectorAll("[data-sort]").forEach((button) => {
-      const cell = button.closest("th");
-      if (button.dataset.sort === state.sortKey) {
-        cell.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
-      } else {
-        cell.setAttribute("aria-sort", "none");
-      }
-    });
-
-    const body = document.getElementById("rows");
+  function fillSummary(review) {
+    const summary = review.summary || {};
+    const paragraphs = summary.paragraphs || [];
+    document.getElementById("s1Lead").textContent = paragraphs[0] || "";
+    const body = document.getElementById("s1Body");
     body.replaceChildren();
-    rows.forEach((row) => body.append(tableRow(row)));
-    document.getElementById("holding-count-label").textContent = "顯示 " + rows.length + " / " + data.holdings.length;
-    document.getElementById("table-empty").hidden = rows.length !== 0;
+    paragraphs.slice(1).forEach((text) => body.append(paragraph(text)));
+    if (summary.takeaway) {
+      const note = document.createElement("div");
+      note.className = "note";
+      const strong = document.createElement("strong");
+      strong.textContent = "這次最重要的一句：";
+      note.append(strong, document.createTextNode(summary.takeaway));
+      body.append(note);
+    }
+    const cards = document.getElementById("s1Cards");
+    const final = review.final || {};
+    cards.replaceChildren(
+      infoCard("第一順位｜先看拖累", (final.risks || [])[0] || "先看報酬貢獻最負的部位。"),
+      infoCard("第二順位｜看結構", (review.structure && review.structure.paragraphs || [])[2] || "先看集中度與主題重疊。"),
+      infoCard("第三順位｜再談加碼", (final.watch || [])[0] || "位階與邏輯都還在，才考慮加碼。")
+    );
   }
 
-  function tableRow(row) {
+  function fillInventory(data, review, twCount, usCount) {
+    const weights = data.market_weights_pct || {};
+    const intro = document.getElementById("s2Intro");
+    intro.replaceChildren();
+    ((review.inventory && review.inventory.paragraphs) || []).forEach((text) => intro.append(paragraph(text)));
+    drawDonut(Number(weights.US) || 0, Number(weights.TW) || 0);
+    const negatives = ((review.inventory && review.inventory.top_negative) || []).slice(0, 6);
+    const worst = Math.max(...negatives.map((item) => Math.abs(Number(item.contribution_pct) || 0)), 0.01);
+    const bars = document.getElementById("lossBars");
+    bars.replaceChildren();
+    negatives.forEach((item) => bars.append(barRow(item.symbol, Math.abs(item.contribution_pct) / worst * 100, pct(item.contribution_pct, true), "#52c9dd")));
+    const body = document.getElementById("marketBody");
+    body.replaceChildren(
+      marketRow("台股", twCount, weights.TW, data.holdings.filter((item) => item.market === "TW")),
+      marketRow("美股", usCount, weights.US, data.holdings.filter((item) => item.market === "US"))
+    );
+  }
+
+  function fillStructure(review) {
+    const structure = review.structure || {};
+    document.getElementById("s3Lead").textContent = (structure.paragraphs || [])[0] || "";
+    const themes = structure.themes || [];
+    const max = Math.max(...themes.map((item) => Number(item.weight_pct) || 0), 0.01);
+    const bars = document.getElementById("themeBars");
+    bars.replaceChildren();
+    themes.forEach((item) => bars.append(barRow(item.label, item.weight_pct / max * 100, pct(item.weight_pct, false), "#52c9dd")));
+    const side = document.getElementById("s3Side");
+    side.replaceChildren(heading("結構判定｜" + (structure.verdict_tag || "—")));
+    (structure.paragraphs || []).slice(1).forEach((text) => side.append(paragraph(text)));
+    const notes = document.getElementById("s3Notes");
+    notes.replaceChildren();
+    const risk = review.risk || {};
+    if ((risk.leveraged || []).length) {
+      const note = document.createElement("div");
+      note.className = "note";
+      const strong = document.createElement("strong");
+      strong.textContent = "槓桿部位要分開看：";
+      note.append(strong, document.createTextNode("權重合計 " + pct(risk.leveraged_weight_pct, false) + "。每日再平衡的槓桿，多日結果不會剛好是指數的兩倍。"));
+      notes.append(note);
+    }
+  }
+
+  function fillHoldings(review, twCount, usCount) {
+    rows.length = 0;
+    const list = review.holdings_review || [];
+    document.getElementById("twSummary").textContent = "台股｜" + twCount + "檔";
+    document.getElementById("usSummary").textContent = "美股｜" + usCount + "檔";
+    document.getElementById("twBody").replaceChildren();
+    document.getElementById("usBody").replaceChildren();
+    list.forEach((item) => {
+      const tr = holdingRow(item);
+      rows.push(tr);
+      document.getElementById(item.market === "US" ? "usBody" : "twBody").append(tr);
+    });
+  }
+
+  function holdingRow(item) {
     const tr = document.createElement("tr");
-    tr.dataset.symbol = row.symbol || "";
-    tr.dataset.market = row.market || "";
-    const market = document.createElement("td");
-    const badge = document.createElement("span");
-    badge.className = "badge " + (row.market === "US" ? "badge-us" : "badge-tw");
-    badge.textContent = row.market === "US" ? "美股" : "台股";
-    market.append(badge);
-    tr.append(market, textCell(row.symbol || "—"), textCell(row.name || "—"));
-    tr.append(numberCell(formatWeight(row.weight_pct), ""));
-    tr.append(numberCell(formatPct(row.unrealized_return_pct), signClass(row.unrealized_return_pct)));
-    tr.append(numberCell(formatPct(row.contribution_pct), signClass(row.contribution_pct)));
-    const k9 = number(row.k9);
-    tr.append(numberCell(formatK9(k9), k9Class(k9)));
+    tr.dataset.code = item.symbol || "";
+    tr.dataset.market = item.market === "US" ? "美股" : "台股";
+    tr.dataset.theme = item.theme_label || "";
+    tr.append(cell("標的", boldName(item.symbol, item.name)));
+    tr.append(metricCell("權重", pct(item.weight_pct, false), ""));
+    tr.append(metricCell("未實現報酬", pct(item.unrealized_return_pct, true), signClass(item.unrealized_return_pct)));
+    tr.append(metricCell("報酬貢獻", pct(item.contribution_pct, true), signClass(item.contribution_pct)));
+    tr.append(metricCell("K9", k9Text(item.k9), ""));
+    const judge = document.createElement("td");
+    judge.dataset.label = "位階／部位";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.level_band || "位階不足";
+    const size = document.createElement("small");
+    size.textContent = (item.size_tier || "") + "。" + (item.size_note || "");
+    judge.append(tag, size);
+    tr.append(judge);
+    const logic = document.createElement("td");
+    logic.dataset.label = "邏輯與下一步";
+    const title = document.createElement("b");
+    title.textContent = (item.theme_label || "持股") + "｜" + (item.logic_status || "");
+    const copy = document.createElement("p");
+    copy.textContent = item.logic_note || "";
+    logic.append(title, copy);
+    tr.append(logic);
     return tr;
   }
 
-  function textCell(value) {
-    const cell = document.createElement("td");
-    cell.textContent = value;
-    return cell;
+  function fillRanks(review) {
+    const ranks = review.ranks || {};
+    paintRanks("rankAdjust", ranks.adjust_four, "四問");
+    paintRanks("rankHigh", ranks.high_level, "留意");
+    paintRanks("rankTheme", ranks.theme_no_edge, "不追");
+    document.getElementById("s5Note").textContent = (ranks.paragraphs || []).join(" ");
   }
 
-  function numberCell(value, className) {
-    const cell = document.createElement("td");
-    cell.className = "num" + (className ? " " + className : "");
-    cell.textContent = value;
-    return cell;
-  }
-
-  function compareRows(a, b, key, dir) {
-    const left = sortValue(a, key);
-    const right = sortValue(b, key);
-    if (left == null && right == null) return 0;
-    if (left == null) return 1;
-    if (right == null) return -1;
-    let diff = 0;
-    if (typeof left === "number" && typeof right === "number") diff = left - right;
-    else diff = String(left).localeCompare(String(right), "zh-Hant");
-    return dir === "asc" ? diff : -diff;
-  }
-
-  function sortValue(row, key) {
-    if (key === "symbol" || key === "name") return row[key] || "";
-    return number(row[key]);
-  }
-
-  function ranked(rows, key, dir, limit) {
-    return [...rows]
-      .sort((a, b) => {
-        const diff = number(a[key]) - number(b[key]);
-        if (diff !== 0) return dir === "asc" ? diff : -diff;
-        return String(a.symbol || "").localeCompare(String(b.symbol || ""));
-      })
-      .slice(0, limit);
-  }
-
-  function heading(text, tag) {
-    const node = document.createElement(tag || "h3");
-    node.textContent = text;
-    return node;
-  }
-
-  function note(text) {
-    const node = document.createElement("p");
-    node.className = "muted";
-    node.textContent = text;
-    return node;
-  }
-
-  function number(value) {
-    if (value == null || value === "") return null;
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-
-  function signClass(value) {
-    const parsed = number(value);
-    if (parsed == null || parsed === 0) return "flat";
-    return parsed > 0 ? "up" : "down";
-  }
-
-  function k9Class(value) {
-    const parsed = number(value);
-    if (parsed == null) return "flat";
-    if (parsed < 20) return "k9-low";
-    if (parsed > 80) return "k9-high";
-    return "flat";
-  }
-
-  function formatPct(value) {
-    const parsed = number(value);
-    if (parsed == null) return "—";
-    let places = Math.abs(parsed) > 0 && Math.abs(parsed) < 0.005 ? 4 : 2;
-    let text = parsed.toFixed(places);
-    if (Number(text) === 0 && parsed !== 0) text = parsed.toFixed(6);
-    if (Number(text) === 0) return "0.00%";
-    return (parsed > 0 ? "+" : "") + text + "%";
-  }
-
-  function formatWeight(value) {
-    const parsed = number(value);
-    if (parsed == null) return "—";
-    return parsed.toFixed(2) + "%";
-  }
-
-  function formatK9(value) {
-    const parsed = number(value);
-    if (parsed == null) return "—";
-    return parsed.toFixed(1);
-  }
-
-  const arkState = { market: "ALL", status: "ALL", query: "", open: new Set() };
-
-  function onArkClick(event) {
-    const market = event.target.closest("[data-ark-market]");
-    if (market) {
-      arkState.market = market.dataset.arkMarket;
-      paintHoldingReview();
-      return;
-    }
-    const status = event.target.closest("[data-ark-status]");
-    if (status) {
-      arkState.status = status.dataset.arkStatus;
-      paintHoldingReview();
-      return;
-    }
-    const toggle = event.target.closest("[data-expand]");
-    if (!toggle) return;
-    const symbol = toggle.dataset.expand;
-    if (arkState.open.has(symbol)) arkState.open.delete(symbol);
-    else arkState.open.add(symbol);
-    paintHoldingReview();
-  }
-
-  function renderArk(data) {
-    const review = data.ark_review;
-    const nav = document.getElementById("section-nav");
-    const host = document.getElementById("ark-sections");
-    nav.replaceChildren();
+  function paintRanks(id, list, action) {
+    const host = document.getElementById(id);
     host.replaceChildren();
-    if (!review) {
-      host.append(note("這次還沒有方舟複盤。"));
+    (list || []).forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "rank";
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(index + 1);
+      const body = document.createElement("span");
+      const name = document.createElement("b");
+      name.textContent = item.symbol || "—";
+      body.append(name, document.createTextNode("｜權重 " + pct(item.weight_pct, false) + "，報酬 " + pct(item.unrealized_return_pct, true)));
+      const small = document.createElement("small");
+      small.textContent = item.reason || "";
+      body.append(document.createElement("br"), small);
+      const tag = document.createElement("span");
+      tag.textContent = action;
+      row.append(num, body, tag);
+      host.append(row);
+    });
+    if (!(list || []).length) host.append(paragraph("這次沒有符合的持股。"));
+  }
+
+  function fillQuestions(review) {
+    const host = document.getElementById("questions");
+    host.replaceChildren();
+    (review.four_questions || []).forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.append(heading(item.symbol + "｜" + (item.name || "") + "｜" + (item.action || "")));
+      const block = document.createElement("div");
+      block.className = "question";
+      [["1. 邏輯是否還在？", item.logic], ["2. 資金效率高不高？", item.efficiency], ["3. 是否有更適合的配置？", item.alternative], ["4. 續抱的風險與機會是否合理？", item.risk_reward]].forEach(([label, answer]) => {
+        const p = document.createElement("p");
+        const b = document.createElement("b");
+        b.textContent = label;
+        p.append(b, document.createElement("br"), document.createTextNode(answer || ""));
+        block.append(p);
+      });
+      card.append(block);
+      host.append(card);
+    });
+  }
+
+  function fillRisk(review) {
+    const risk = review.risk || {};
+    document.getElementById("s7Lead").textContent = "目前風險水位：" + (risk.level || "—") + "。這只看已投入的持股結構，快照沒有外部現金。";
+    const body = document.getElementById("s7Body");
+    body.replaceChildren();
+    (risk.paragraphs || []).forEach((text) => body.append(paragraph(text)));
+    const leveraged = Number(risk.leveraged_weight_pct) || 0;
+    const rest = Math.max(0, 100 - leveraged);
+    const mild = -(rest * 0.10 + leveraged * 0.20);
+    const hard = -(rest * 0.20 + leveraged * 0.40);
+    const stress = document.getElementById("stressBody");
+    stress.replaceChildren(
+      stressRow("一般部位 −10%；槓桿 −20%", pct(mild, true), "單期示意。槓桿用兩倍近似，不是多日路徑。"),
+      stressRow("一般部位 −20%；槓桿 −40%", pct(hard, true), "同步下跌的壓力測試，不是最壞情境。")
+    );
+  }
+
+  function fillMacro(review) {
+    const macro = review.macro || {};
+    const signals = macro.signals || [];
+    const plus = signals.filter((item) => item.score === "加分").map((item) => item.name).join("、") || "無";
+    const minus = signals.filter((item) => item.score === "扣分").map((item) => item.name).join("、") || "無";
+    const flow = document.getElementById("macroFlow");
+    flow.replaceChildren(flowBox("已讀到的環境", "加分：" + plus + "。扣分：" + minus + "。"), arrow(), flowBox("傳到這個組合", "美股與半導體權重高時，費半、那斯達克與 VIX 比單一則新聞更直接。"), arrow(), flowBox("操作上怎麼改", macro.operation_impact || "不因為單一指數改方向。"));
+    const grid = document.getElementById("macroGrid");
+    grid.replaceChildren();
+    signals.forEach((signal) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.append(heading(signal.name + "｜" + (signal.score || "中性")));
+      card.append(paragraph(signal.note || "公開行情暫缺，這項先不納入判斷。"));
+      if (signal.available) {
+        const small = document.createElement("p");
+        small.className = "small";
+        small.textContent = "1日 " + pct(signal.change_1d_pct, true) + "｜5日 " + pct(signal.change_5d_pct, true) + (signal.cached ? "｜沿用上次" : "");
+        card.append(small);
+      }
+      grid.append(card);
+    });
+    const notes = document.getElementById("macroNotes");
+    notes.replaceChildren();
+    (macro.notes || []).forEach((text) => {
+      const note = document.createElement("div");
+      note.className = "note";
+      note.textContent = text;
+      notes.append(note);
+    });
+  }
+
+  function fillFinal(review) {
+    const final = review.final || {};
+    document.getElementById("finalGrid").replaceChildren(
+      listCard("優勢", final.strengths),
+      listCard("主要風險", final.risks),
+      listCard("接下來最該看", final.watch)
+    );
+  }
+
+  function filterRows() {
+    const query = document.getElementById("search").value.trim().toLowerCase();
+    const market = document.getElementById("market").value;
+    let shown = 0;
+    rows.forEach((row) => {
+      const missMarket = market && row.dataset.market !== market;
+      const missQuery = query && !row.textContent.toLowerCase().includes(query);
+      row.hidden = Boolean(missMarket || missQuery);
+      if (!row.hidden) shown += 1;
+    });
+    document.getElementById("count").textContent = "顯示" + shown + "／" + rows.length + "檔";
+    document.getElementById("empty").style.display = shown ? "none" : "block";
+  }
+
+  function cashCalc() {
+    const el = document.getElementById("cashResult");
+    const values = ["cash", "due", "reserve", "debt"].map((id) => document.getElementById(id).value);
+    if (values.some((value) => value.trim() === "" || !Number.isFinite(Number(value)) || Number(value) < 0)) {
+      el.textContent = "尚未填齊或數值無效。數字只留在這台瀏覽器，不會傳送、不會儲存。";
       return;
     }
-    (review.sections || []).forEach((section, index) => {
-      const link = document.createElement("a");
-      link.href = "#sec-" + section.id;
-      link.textContent = index + 1 + " " + section.title;
-      nav.append(link);
-    });
-    host.append(
-      sectionBlock("summary", "1. 先講總結", (box) => {
-        paragraphs(box, review.summary && review.summary.paragraphs);
-        const take = document.createElement("p");
-        take.className = "ark-copy";
-        const label = document.createElement("strong");
-        label.textContent = "這次最重要的一句：";
-        take.append(label, document.createTextNode(review.summary.takeaway || review.one_line || ""));
-        box.append(take);
-      }),
-      sectionBlock("inventory", "2. 庫存總覽", (box) => {
-        paragraphs(box, review.inventory.paragraphs);
-        box.append(pairList("正貢獻前 5", review.inventory.top_positive, "contribution_pct"));
-        box.append(pairList("負貢獻前 5", review.inventory.top_negative, "contribution_pct"));
-      }),
-      sectionBlock("structure", "3. 部位結構", (box) => {
-        const tag = document.createElement("p");
-        tag.className = "verdict";
-        tag.textContent = "結構判定：" + (review.structure.verdict_tag || "—");
-        box.append(tag);
-        paragraphs(box, review.structure.paragraphs);
-        const themes = document.createElement("ul");
-        themes.className = "legend";
-        (review.structure.themes || []).forEach((theme) => {
-          const item = document.createElement("li");
-          const name = document.createElement("span");
-          name.textContent = theme.label + " · " + theme.count + " 檔";
-          const weight = document.createElement("strong");
-          weight.textContent = formatWeight(theme.weight_pct);
-          item.append(name, weight);
-          themes.append(item);
-        });
-        box.append(themes);
-      }),
-      sectionBlock("holdings", "4. 各檔檢視", (box) => {
-        box.append(arkTools());
-        const wrap = document.createElement("div");
-        wrap.className = "table-scroll";
-        wrap.append(reviewTable());
-        box.append(wrap);
-        const empty = document.createElement("p");
-        empty.id = "ark-empty";
-        empty.className = "empty";
-        empty.hidden = true;
-        empty.textContent = "沒有符合的持股。";
-        box.append(empty);
-      }),
-      sectionBlock("ranks", "5. 方舟位階排序", (box) => {
-        paragraphs(box, review.ranks.paragraphs);
-        box.append(rankCard("報酬不如預期，需運用調節四問", review.ranks.adjust_four));
-        box.append(rankCard("高位階，留意調節", review.ranks.high_level));
-        box.append(rankCard("題材雖強但位階不具優勢", review.ranks.theme_no_edge));
-      }),
-      sectionBlock("four_questions", "6. 調節四問", (box) => {
-        const list = document.createElement("div");
-        list.className = "qa";
-        (review.four_questions || []).forEach((item) => list.append(questionCard(item)));
-        if (!(review.four_questions || []).length) list.append(note("這次沒有需要優先四問的部位。"));
-        box.append(list);
-      }),
-      sectionBlock("risk", "7. 風控水位", (box) => {
-        const level = document.createElement("p");
-        level.className = "verdict";
-        level.textContent = "風險水位：" + (review.risk.level || "—");
-        box.append(level);
-        paragraphs(box, review.risk.paragraphs);
-      }),
-      sectionBlock("macro", "8. 搭配時事／總經／大盤", (box) => {
-        const impact = document.createElement("p");
-        impact.className = "ark-copy";
-        impact.textContent = review.macro.operation_impact || "";
-        box.append(impact);
-        const cards = document.createElement("div");
-        cards.className = "macro-list";
-        (review.macro.signals || []).forEach((signal) => cards.append(macroCard(signal)));
-        box.append(cards);
-        if ((review.macro.notes || []).length) {
-          const notes = document.createElement("ul");
-          review.macro.notes.forEach((item) => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            notes.append(li);
-          });
-          box.append(notes);
-        }
-      }),
-      sectionBlock("final", "9. 最後總結評估", (box) => {
-        const grid = document.createElement("div");
-        grid.className = "split";
-        grid.append(bulletCard("優勢", review.final.strengths));
-        grid.append(bulletCard("風險", review.final.risks));
-        grid.append(bulletCard("接下來最值得觀察", review.final.watch));
-        box.append(grid);
-      }),
-      sectionBlock("conclusion", "10. 一句操作結論", (box) => {
-        const line = document.createElement("p");
-        line.className = "ark-copy";
-        const strong = document.createElement("strong");
-        strong.textContent = review.conclusion || review.one_line || "";
-        line.append(strong);
-        box.append(line);
-      })
-    );
-    paintHoldingReview();
-  }
-
-  function sectionBlock(id, title, fill) {
-    const section = document.createElement("article");
-    section.className = "card ark-section";
-    section.id = "sec-" + id;
-    section.append(heading(title));
-    fill(section);
-    return section;
-  }
-
-  function paragraphs(box, rows) {
-    (rows || []).forEach((item) => {
-      const p = document.createElement("p");
-      p.className = "ark-copy";
-      p.textContent = item;
-      box.append(p);
-    });
-  }
-
-  function pairList(title, rows, field) {
-    const card = document.createElement("div");
-    card.className = "rank-card";
-    card.append(heading(title, "h4"));
-    const list = document.createElement("ol");
-    list.className = "review-card";
-    (rows || []).forEach((item) => {
-      const li = document.createElement("li");
-      const symbol = document.createElement("span");
-      symbol.className = "sym";
-      symbol.textContent = item.symbol || "—";
-      const name = document.createElement("span");
-      name.className = "nm";
-      name.textContent = item.name || "";
-      const metric = document.createElement("span");
-      metric.className = "metric " + signClass(item[field]);
-      metric.textContent = formatPct(item[field]);
-      li.append(symbol, name, metric);
-      list.append(li);
-    });
-    if (!(rows || []).length) card.append(note("無"));
-    else card.append(list);
-    return card;
-  }
-
-  function arkTools() {
-    const bar = document.createElement("div");
-    bar.className = "ark-tools";
-    [["ALL", "全部"], ["TW", "台股"], ["US", "美股"]].forEach(([id, label]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.arkMarket = id;
-      button.textContent = label;
-      button.setAttribute("aria-selected", arkState.market === id ? "true" : "false");
-      bar.append(button);
-    });
-    [["ALL", "全部狀態"], ["邏輯仍在", "邏輯仍在"], ["邏輯轉弱", "邏輯轉弱"], ["需重新確認", "需重新確認"]].forEach(([id, label]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.arkStatus = id;
-      button.textContent = label;
-      button.setAttribute("aria-selected", arkState.status === id ? "true" : "false");
-      bar.append(button);
-    });
-    const label = document.createElement("label");
-    label.className = "search";
-    const span = document.createElement("span");
-    span.textContent = "搜尋";
-    const input = document.createElement("input");
-    input.id = "ark-search";
-    input.type = "search";
-    input.placeholder = "代號或名稱";
-    input.value = arkState.query;
-    label.append(span, input);
-    bar.append(label);
-    return bar;
-  }
-
-  function reviewTable() {
-    const table = document.createElement("table");
-    table.className = "review-table";
-    table.innerHTML = "<caption class='sr-only'>各檔位階、部位與邏輯</caption><thead><tr><th>市場</th><th>代號</th><th>名稱</th><th>權重</th><th>報酬率</th><th>K9</th><th>位階</th><th>部位</th><th>邏輯</th></tr></thead>";
-    const body = document.createElement("tbody");
-    body.id = "ark-rows";
-    table.append(body);
-    return table;
-  }
-
-  function paintHoldingReview() {
-    const review = state.data && state.data.ark_review;
-    const body = document.getElementById("ark-rows");
-    if (!review || !body) return;
-    document.querySelectorAll("[data-ark-market]").forEach((button) => {
-      button.setAttribute("aria-selected", button.dataset.arkMarket === arkState.market ? "true" : "false");
-    });
-    document.querySelectorAll("[data-ark-status]").forEach((button) => {
-      button.setAttribute("aria-selected", button.dataset.arkStatus === arkState.status ? "true" : "false");
-    });
-    const query = arkState.query.trim().toLowerCase();
-    const rows = (review.holdings_review || []).filter((row) => {
-      if (arkState.market !== "ALL" && row.market !== arkState.market) return false;
-      if (arkState.status !== "ALL" && row.logic_status !== arkState.status) return false;
-      if (!query) return true;
-      return (row.symbol || "").toLowerCase().includes(query) || (row.name || "").toLowerCase().includes(query);
-    });
-    body.replaceChildren();
-    rows.forEach((row) => {
-      const tr = document.createElement("tr");
-      const market = document.createElement("td");
-      market.textContent = row.market === "US" ? "美股" : "台股";
-      const symbol = document.createElement("td");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.expand = row.symbol;
-      button.textContent = row.symbol || "—";
-      symbol.append(button);
-      const name = document.createElement("td");
-      name.textContent = row.name || "";
-      tr.append(market, symbol, name);
-      tr.append(numberCell(formatWeight(row.weight_pct), ""));
-      tr.append(numberCell(formatPct(row.unrealized_return_pct), signClass(row.unrealized_return_pct)));
-      tr.append(numberCell(formatK9(row.k9), k9Class(row.k9)));
-      const level = document.createElement("td");
-      level.textContent = row.level_band || "—";
-      const size = document.createElement("td");
-      size.textContent = row.size_tier || "—";
-      const logic = document.createElement("td");
-      logic.textContent = row.logic_status || "—";
-      logic.className = row.logic_status === "邏輯轉弱" ? "logic-weak" : row.logic_status === "邏輯仍在" ? "logic-ok" : "";
-      tr.append(level, size, logic);
-      body.append(tr);
-      if (arkState.open.has(row.symbol)) {
-        const detail = document.createElement("tr");
-        detail.className = "detail-row";
-        const cell = document.createElement("td");
-        cell.colSpan = 9;
-        [row.level_note, row.size_note, row.logic_note].forEach((item) => {
-          const p = document.createElement("p");
-          p.className = "ark-copy";
-          p.textContent = item || "";
-          cell.append(p);
-        });
-        detail.append(cell);
-        body.append(detail);
-      }
-    });
-    const empty = document.getElementById("ark-empty");
-    if (empty) empty.hidden = rows.length !== 0;
-  }
-
-  function rankCard(title, rows) {
-    const card = document.createElement("div");
-    card.className = "rank-card";
-    card.append(heading(title, "h4"));
-    if (!(rows || []).length) {
-      card.append(note("無"));
-      return card;
+    const [cash, due, reserve, debt] = values.map(Number);
+    const free = cash - due - reserve - debt;
+    const shown = Math.round(free).toLocaleString("zh-TW");
+    if (free < 0) {
+      el.textContent = "依你剛輸入的數字，還少 " + shown.replace("-", "") + "。先處理交割、必要支出與借款，再考慮加碼。此結果只存在目前頁面，不會傳送、不會儲存。";
+      return;
     }
-    const list = document.createElement("ol");
-    rows.forEach((item) => {
-      const li = document.createElement("li");
-      const name = document.createElement("strong");
-      name.textContent = (item.symbol || "—") + " " + (item.name || "");
-      const reason = document.createElement("p");
-      reason.className = "ark-copy";
-      reason.textContent = item.reason || "";
-      li.append(name, reason);
-      list.append(li);
+    el.textContent = "依你剛輸入的數字，扣除指定項目後剩下 " + shown + "。這只是本機試算，不會傳送、不會儲存，也不代表可以加碼的額度。";
+  }
+
+  function drawDonut(us, tw) {
+    const radius = 78;
+    const circ = 2 * Math.PI * radius;
+    const share = us / ((us + tw) || 1);
+    document.getElementById("donutUs").setAttribute("stroke-dasharray", (circ * share).toFixed(2) + " " + circ.toFixed(2));
+    document.getElementById("donutPct").textContent = pct(us, false);
+    document.getElementById("donut").setAttribute("aria-label", "美股權重 " + pct(us, false) + "，台股權重 " + pct(tw, false));
+    const legend = document.getElementById("donutLegend");
+    legend.replaceChildren();
+    legend.append(legendLine("#52c9dd", "美股 " + pct(us, false)));
+    legend.append(legendLine("#efb86f", "台股 " + pct(tw, false)));
+    const small = document.createElement("small");
+    small.textContent = "持股權重分母，不含現金。";
+    legend.append(small);
+  }
+
+  function marketRow(name, count, weight, list) {
+    const up = list.filter((item) => Number(item.unrealized_return_pct) > 0);
+    const down = list.filter((item) => Number(item.unrealized_return_pct) < 0);
+    const tr = document.createElement("tr");
+    [name, String(count), pct(weight, false), up.length + " 檔／" + pct(sum(up, "weight_pct"), false), down.length + " 檔／" + pct(sum(down, "weight_pct"), false)].forEach((text) => {
+      const td = document.createElement("td");
+      td.textContent = text;
+      tr.append(td);
     });
-    card.append(list);
-    return card;
+    return tr;
   }
 
-  function questionCard(item) {
-    const card = document.createElement("details");
-    card.className = "qa-card";
-    const summary = document.createElement("summary");
-    const title = document.createElement("h4");
-    title.textContent = (item.symbol || "—") + " " + (item.name || "");
-    const action = document.createElement("span");
-    action.className = "action" + (item.action === "優先檢討減碼" ? " cut" : "");
-    action.textContent = item.action || "";
-    const meta = document.createElement("span");
-    meta.className = "mini-metrics";
-    meta.textContent = "權重 " + formatWeight(item.weight_pct) + "　報酬 " + formatPct(item.unrealized_return_pct) + "　貢獻 " + formatPct(item.contribution_pct);
-    summary.append(title, action, meta);
-    card.append(summary);
-    [["邏輯是否還在？", item.logic], ["資金效率高不高？", item.efficiency], ["是否有更適合的配置？", item.alternative], ["續抱的風險與機會是否合理？", item.risk_reward]].forEach(([label, answer]) => {
-      const p = document.createElement("p");
-      p.className = "ark-copy";
-      const strong = document.createElement("strong");
-      strong.textContent = label;
-      p.append(strong, document.createTextNode(answer || ""));
-      card.append(p);
-    });
-    return card;
+  function stressRow(name, impact, limit) {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td");
+    a.textContent = name;
+    const b = document.createElement("td");
+    b.className = "neg";
+    b.textContent = impact;
+    const c = document.createElement("td");
+    c.textContent = limit;
+    tr.append(a, b, c);
+    return tr;
   }
 
-  function macroCard(signal) {
-    const card = document.createElement("article");
-    card.className = "macro-card";
-    const title = document.createElement("h4");
-    title.textContent = signal.name || signal.symbol || "";
-    const score = document.createElement("span");
-    score.className = "score " + (signal.score === "加分" ? "plus" : signal.score === "扣分" ? "minus" : "");
-    score.textContent = signal.score || "中性";
-    title.append(" ");
-    title.append(score);
-    card.append(title);
-    const metrics = document.createElement("p");
-    metrics.className = "mini-metrics";
-    if (!signal.available) {
-      metrics.textContent = "公開行情暫缺";
-    } else {
-      const bits = [
-        "水準 " + formatIndex(signal),
-        "1日 " + formatPct(signal.change_1d_pct),
-        "5日 " + formatPct(signal.change_5d_pct),
-        maText(signal.above_ma20, 20),
-        maText(signal.above_ma60, 60),
-      ];
-      if (signal.cached) bits.push("沿用上次");
-      metrics.textContent = bits.join("　");
-    }
-    const noteText = document.createElement("p");
-    noteText.className = "ark-copy";
-    noteText.textContent = signal.note || "";
-    card.append(metrics, noteText);
-    return card;
+  function barRow(label, width, value, color) {
+    const row = document.createElement("div");
+    row.className = "barrow";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const track = document.createElement("div");
+    track.className = "track";
+    const fill = document.createElement("i");
+    fill.style.width = Math.max(0, Math.min(100, width)) + "%";
+    fill.style.background = color;
+    track.append(fill);
+    const num = document.createElement("b");
+    num.textContent = value;
+    row.append(name, track, num);
+    return row;
   }
 
-  function formatIndex(signal) {
-    const value = number(signal.index_level);
-    if (value == null) return "—";
-    if (signal.id === "tnx") return value.toFixed(2) + "%";
-    if (signal.id === "vix" || signal.id === "usdtwd") return value.toFixed(2);
-    return new Intl.NumberFormat("zh-Hant", { maximumFractionDigits: 0 }).format(value) + " 點";
-  }
-
-  function maText(flag, days) {
-    if (flag == null) return days + "日線不足";
-    return days + "日線" + (flag ? "之上" : "之下");
-  }
-
-  function bulletCard(title, rows) {
+  function infoCard(title, text) {
     const card = document.createElement("div");
-    card.className = "rank-card";
-    card.append(heading(title, "h4"));
+    card.className = "card";
+    card.append(heading(title), paragraph(text));
+    return card;
+  }
+
+  function listCard(title, items) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.append(heading(title));
     const list = document.createElement("ul");
-    (rows || []).forEach((item) => {
+    (items || []).forEach((item) => {
       const li = document.createElement("li");
       li.textContent = item;
       list.append(li);
     });
-    if (!(rows || []).length) card.append(note("無"));
+    if (!(items || []).length) card.append(paragraph("這次沒有補充。"));
     else card.append(list);
     return card;
   }
 
-  function formatAsOf(iso) {
+  function flowBox(title, text) {
+    const box = document.createElement("div");
+    const b = document.createElement("b");
+    b.textContent = title;
+    box.append(b, document.createTextNode(text));
+    return box;
+  }
+
+  function arrow() {
+    const node = document.createElement("i");
+    node.textContent = "→";
+    return node;
+  }
+
+  function legendLine(color, text) {
+    const p = document.createElement("p");
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = color;
+    const strong = document.createElement("b");
+    strong.textContent = text;
+    p.append(dot, strong);
+    return p;
+  }
+
+  function boldName(symbol, name) {
+    const wrap = document.createDocumentFragment();
+    const b = document.createElement("b");
+    b.textContent = symbol || "—";
+    const small = document.createElement("small");
+    small.textContent = name || "";
+    wrap.append(b, small);
+    return wrap;
+  }
+
+  function cell(label, node) {
+    const td = document.createElement("td");
+    td.dataset.label = label;
+    td.append(node);
+    return td;
+  }
+
+  function metricCell(label, text, klass) {
+    const td = document.createElement("td");
+    td.dataset.label = label;
+    if (klass) td.className = klass;
+    td.textContent = text;
+    return td;
+  }
+
+  function heading(text) {
+    const node = document.createElement("h3");
+    node.textContent = text;
+    return node;
+  }
+
+  function paragraph(text) {
+    const node = document.createElement("p");
+    node.textContent = text;
+    return node;
+  }
+
+  function chip(text) {
+    const node = document.createElement("span");
+    node.className = "chip";
+    node.textContent = text;
+    return node;
+  }
+
+  function setMetric(id, text, klass) {
+    const node = document.getElementById(id);
+    node.textContent = text;
+    node.className = klass || "";
+  }
+
+  function pct(value, signed) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return "—";
+    const body = Math.abs(number) < 0.005 && number !== 0 ? number.toFixed(4) : number.toFixed(2);
+    if (!signed) return body + "%";
+    return (number > 0 ? "+" : "") + body + "%";
+  }
+
+  function signClass(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number) || number === 0) return "";
+    return number > 0 ? "pos" : "neg";
+  }
+
+  function k9Text(value) {
+    const number = Number(value);
+    return Number.isFinite(number) ? number.toFixed(1) : "—";
+  }
+
+  function sum(list, key) {
+    return list.reduce((total, item) => total + (Number(item[key]) || 0), 0);
+  }
+
+  function formatDay(iso) {
     const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
-    if (!match) return "更新時間未知";
-    return match[1] + "-" + match[2] + "-" + match[3] + " " + match[4] + ":" + match[5] + "（台北時間）";
+    if (!match) return { dotted: "日期未知", slash: "日期未知", full: "日期未知" };
+    return {
+      dotted: match[1] + "." + match[2] + "." + match[3],
+      slash: match[1] + "/" + match[2] + "/" + match[3],
+      full: match[1] + "-" + match[2] + "-" + match[3] + " " + match[4] + ":" + match[5],
+    };
   }
 })();
