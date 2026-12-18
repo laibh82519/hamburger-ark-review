@@ -1,45 +1,45 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-17T23:32:00+08:00",
+  "as_of": "2026-12-18T18:50:55+08:00",
   "timezone": "Asia/Taipei",
-  "portfolio_return_pct": -10.764809,
+  "portfolio_return_pct": -11.864629,
   "market_weights_pct": {
-    "TW": 34.570832,
-    "US": 65.429168
+    "TW": 34.914363,
+    "US": 65.085637
   },
   "holding_count": 64,
   "review": {
-    "has_previous": false,
+    "has_previous": true,
     "top_gainers": [
       {
         "market": "US",
         "symbol": "NVT",
         "name": "nVent Electric PLC",
-        "unrealized_return_pct": 17.171106
+        "unrealized_return_pct": 18.42526
       },
       {
         "market": "US",
         "symbol": "CIEN",
         "name": "Ciena Corp",
-        "unrealized_return_pct": 15.603998
-      },
-      {
-        "market": "US",
-        "symbol": "PLTR",
-        "name": "Palantir Technologies Inc",
-        "unrealized_return_pct": 5.230746
+        "unrealized_return_pct": 14.503397
       },
       {
         "market": "US",
         "symbol": "ASML",
         "name": "ASML Holding NV",
-        "unrealized_return_pct": 4.540965
+        "unrealized_return_pct": 4.454462
       },
       {
         "market": "TW",
         "symbol": "2330",
         "name": "台積電",
-        "unrealized_return_pct": 4.239401
+        "unrealized_return_pct": 3.838485
+      },
+      {
+        "market": "US",
+        "symbol": "META",
+        "name": "Meta Platforms Inc",
+        "unrealized_return_pct": 2.190802
       }
     ],
     "top_losers": [
@@ -47,31 +47,31 @@
         "market": "US",
         "symbol": "APLD",
         "name": "Applied Digital Corp",
-        "unrealized_return_pct": -62.780831
+        "unrealized_return_pct": -61.506321
       },
       {
         "market": "US",
         "symbol": "MUR",
         "name": "Murphy Oil Corp",
-        "unrealized_return_pct": -35.951466
-      },
-      {
-        "market": "TW",
-        "symbol": "00947",
-        "name": "台新臺灣IC設計",
-        "unrealized_return_pct": -30.53528
+        "unrealized_return_pct": -35.917932
       },
       {
         "market": "TW",
         "symbol": "00894",
         "name": "中信小資高價30",
-        "unrealized_return_pct": -29.866357
+        "unrealized_return_pct": -31.490385
+      },
+      {
+        "market": "TW",
+        "symbol": "00947",
+        "name": "台新臺灣IC設計",
+        "unrealized_return_pct": -31.476998
       },
       {
         "market": "TW",
         "symbol": "00631L",
         "name": "元大台灣50正2",
-        "unrealized_return_pct": -29.155476
+        "unrealized_return_pct": -29.429051
       }
     ],
     "top_positive_contributors": [
@@ -79,31 +79,31 @@
         "market": "US",
         "symbol": "ASML",
         "name": "ASML Holding NV",
-        "contribution_pct": 0.107812
+        "contribution_pct": 0.105668
       },
       {
         "market": "US",
         "symbol": "CIEN",
         "name": "Ciena Corp",
-        "contribution_pct": 0.082332
+        "contribution_pct": 0.07646
       },
       {
         "market": "US",
         "symbol": "NVT",
         "name": "nVent Electric PLC",
-        "contribution_pct": 0.0453
+        "contribution_pct": 0.048567
       },
       {
         "market": "US",
         "symbol": "META",
         "name": "Meta Platforms Inc",
-        "contribution_pct": 0.033239
+        "contribution_pct": 0.023099
       },
       {
         "market": "US",
         "symbol": "PLTR",
         "name": "Palantir Technologies Inc",
-        "contribution_pct": 0.027599
+        "contribution_pct": 0.011036
       }
     ],
     "top_negative_contributors": [
@@ -111,87 +111,63 @@
         "market": "US",
         "symbol": "NVDA",
         "name": "NVIDIA Corp",
-        "contribution_pct": -2.542165
+        "contribution_pct": -2.826211
       },
       {
         "market": "TW",
         "symbol": "00631L",
         "name": "元大台灣50正2",
-        "contribution_pct": -1.987548
-      },
-      {
-        "market": "TW",
-        "symbol": "00911",
-        "name": "兆豐洲際半導體",
-        "contribution_pct": -0.63802
+        "contribution_pct": -2.00895
       },
       {
         "market": "US",
         "symbol": "AMD",
         "name": "Advanced Micro Devices Inc",
-        "contribution_pct": -0.627709
-      },
-      {
-        "market": "US",
-        "symbol": "OXY",
-        "name": "Occidental Petroleum Corp",
-        "contribution_pct": -0.567986
-      }
-    ],
-    "k9_oversold": [
-      {
-        "market": "US",
-        "symbol": "MUR",
-        "name": "Murphy Oil Corp",
-        "k9": 11.010114575574915
-      },
-      {
-        "market": "US",
-        "symbol": "LLY",
-        "name": "Eli Lilly & Co",
-        "k9": 12.570128998303543
-      },
-      {
-        "market": "US",
-        "symbol": "OXY",
-        "name": "Occidental Petroleum Corp",
-        "k9": 13.21345119608088
-      },
-      {
-        "market": "US",
-        "symbol": "AAPL",
-        "name": "Apple Inc",
-        "k9": 13.537322665146007
-      },
-      {
-        "market": "US",
-        "symbol": "CVX",
-        "name": "Chevron Corp",
-        "k9": 15.047155419613793
+        "contribution_pct": -0.936952
       },
       {
         "market": "TW",
-        "symbol": "00956",
-        "name": "中信日經高股息",
-        "k9": 15.256316217705402
-      },
-      {
-        "market": "US",
-        "symbol": "XOM",
-        "name": "ExxonMobil Holdings Corp",
-        "k9": 15.500148730016553
-      },
-      {
-        "market": "US",
-        "symbol": "JNJ",
-        "name": "Johnson & Johnson",
-        "k9": 15.71152638867972
+        "symbol": "00911",
+        "name": "兆豐洲際半導體",
+        "contribution_pct": -0.646166
       },
       {
         "market": "US",
         "symbol": "MSFT",
         "name": "Microsoft Corp",
-        "k9": 16.13686790147674
+        "contribution_pct": -0.597928
+      }
+    ],
+    "k9_oversold": [
+      {
+        "market": "US",
+        "symbol": "LLY",
+        "name": "Eli Lilly & Co",
+        "k9": 7.1686
+      },
+      {
+        "market": "US",
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "k9": 14.3197
+      },
+      {
+        "market": "TW",
+        "symbol": "00918",
+        "name": "大華優利高填息30",
+        "k9": 15.1852
+      },
+      {
+        "market": "US",
+        "symbol": "AAPL",
+        "name": "Apple Inc",
+        "k9": 17.5556
+      },
+      {
+        "market": "US",
+        "symbol": "MUR",
+        "name": "Murphy Oil Corp",
+        "k9": 18.3811
       }
     ],
     "k9_overbought": [
@@ -199,13 +175,109 @@
         "market": "US",
         "symbol": "AVGO",
         "name": "Broadcom Inc",
-        "k9": 83.7530212619422
+        "k9": 99.3362
+      },
+      {
+        "market": "TW",
+        "symbol": "00886",
+        "name": "永豐美國科技",
+        "k9": 98.8141
+      },
+      {
+        "market": "US",
+        "symbol": "TSM",
+        "name": "Taiwan Semiconductor Manufactu",
+        "k9": 98.1491
+      },
+      {
+        "market": "US",
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices Inc",
+        "k9": 97.9379
+      },
+      {
+        "market": "US",
+        "symbol": "ASML",
+        "name": "ASML Holding NV",
+        "k9": 97.5219
+      },
+      {
+        "market": "US",
+        "symbol": "NVDA",
+        "name": "NVIDIA Corp",
+        "k9": 96.5858
+      },
+      {
+        "market": "US",
+        "symbol": "CIEN",
+        "name": "Ciena Corp",
+        "k9": 95.8939
+      },
+      {
+        "market": "US",
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc",
+        "k9": 94.965
       },
       {
         "market": "US",
         "symbol": "CSCO",
         "name": "Cisco Systems Inc",
-        "k9": 83.00106860914569
+        "k9": 94.7519
+      },
+      {
+        "market": "TW",
+        "symbol": "00911",
+        "name": "兆豐洲際半導體",
+        "k9": 93.8671
+      },
+      {
+        "market": "TW",
+        "symbol": "00861",
+        "name": "元大全球未來通訊",
+        "k9": 93.5484
+      },
+      {
+        "market": "US",
+        "symbol": "META",
+        "name": "Meta Platforms Inc",
+        "k9": 88.4866
+      },
+      {
+        "market": "US",
+        "symbol": "AMZN",
+        "name": "Amazon.com Inc",
+        "k9": 86.6875
+      },
+      {
+        "market": "TW",
+        "symbol": "00961",
+        "name": "FT臺灣永續高息",
+        "k9": 86.5979
+      },
+      {
+        "market": "TW",
+        "symbol": "00875",
+        "name": "國泰網路資安",
+        "k9": 84.0001
+      },
+      {
+        "market": "US",
+        "symbol": "ETN",
+        "name": "Eaton Corp PLC",
+        "k9": 83.4023
+      },
+      {
+        "market": "TW",
+        "symbol": "00938",
+        "name": "凱基優選30",
+        "k9": 83.1731
+      },
+      {
+        "market": "TW",
+        "symbol": "2330",
+        "name": "台積電",
+        "k9": 80.4878
       }
     ],
     "changes": {
@@ -219,583 +291,583 @@
       "market": "US",
       "symbol": "NVDA",
       "name": "NVIDIA Corp",
-      "weight_pct": 9.272448,
-      "unrealized_return_pct": -23.50276,
-      "contribution_pct": -2.542165,
-      "k9": 39.84779327714834
+      "weight_pct": 9.05545,
+      "unrealized_return_pct": -26.15103,
+      "contribution_pct": -2.826211,
+      "k9": 96.5858
     },
     {
       "market": "US",
       "symbol": "AMD",
       "name": "Advanced Micro Devices Inc",
-      "weight_pct": 8.165685,
-      "unrealized_return_pct": -7.931258,
-      "contribution_pct": -0.627709,
-      "k9": 59.25486348173384
+      "weight_pct": 7.909111,
+      "unrealized_return_pct": -11.84864,
+      "contribution_pct": -0.936952,
+      "k9": 97.9379
     },
     {
       "market": "US",
       "symbol": "GOOGL",
       "name": "Alphabet Inc",
-      "weight_pct": 7.58706,
-      "unrealized_return_pct": -1.295514,
-      "contribution_pct": -0.088862,
-      "k9": 33.31901604960564
+      "weight_pct": 7.575161,
+      "unrealized_return_pct": -2.582549,
+      "contribution_pct": -0.176992,
+      "k9": 63.8584
     },
     {
       "market": "US",
       "symbol": "MSFT",
       "name": "Microsoft Corp",
-      "weight_pct": 5.87747,
-      "unrealized_return_pct": -9.633906,
-      "contribution_pct": -0.559144,
-      "k9": 16.13686790147674
+      "weight_pct": 5.901225,
+      "unrealized_return_pct": -10.310889,
+      "contribution_pct": -0.597928,
+      "k9": 34.7025
     },
     {
       "market": "TW",
       "symbol": "00631L",
       "name": "元大台灣50正2",
-      "weight_pct": 5.412123,
-      "unrealized_return_pct": -29.155476,
-      "contribution_pct": -1.987548,
-      "k9": 29.609917923217022
+      "weight_pct": 5.465988,
+      "unrealized_return_pct": -29.429051,
+      "contribution_pct": -2.00895,
+      "k9": 71.1679
     },
     {
       "market": "US",
       "symbol": "TSM",
       "name": "Taiwan Semiconductor Manufactu",
-      "weight_pct": 4.876516,
-      "unrealized_return_pct": -2.971954,
-      "contribution_pct": -0.133288,
-      "k9": 45.13465554614812
+      "weight_pct": 4.842834,
+      "unrealized_return_pct": -4.749142,
+      "contribution_pct": -0.212812,
+      "k9": 98.1491
     },
     {
       "market": "US",
       "symbol": "LLY",
       "name": "Eli Lilly & Co",
-      "weight_pct": 3.956493,
-      "unrealized_return_pct": -4.403155,
-      "contribution_pct": -0.162617,
-      "k9": 12.570128998303543
+      "weight_pct": 3.982572,
+      "unrealized_return_pct": -4.878519,
+      "contribution_pct": -0.180021,
+      "k9": 7.1686
     },
     {
       "market": "US",
       "symbol": "AMZN",
       "name": "Amazon.com Inc",
-      "weight_pct": 3.565728,
-      "unrealized_return_pct": 0.508684,
-      "contribution_pct": 0.016104,
-      "k9": 46.428780361300824
+      "weight_pct": 3.588943,
+      "unrealized_return_pct": 0.000833,
+      "contribution_pct": 2.6e-05,
+      "k9": 86.6875
     },
     {
       "market": "US",
       "symbol": "ISRG",
       "name": "Intuitive Surgical Inc",
-      "weight_pct": 3.028183,
-      "unrealized_return_pct": -6.883731,
-      "contribution_pct": -0.199764,
-      "k9": 37.6327474188389
+      "weight_pct": 3.029252,
+      "unrealized_return_pct": -7.920936,
+      "contribution_pct": -0.229668,
+      "k9": 49.9683
     },
     {
       "market": "US",
       "symbol": "OXY",
       "name": "Occidental Petroleum Corp",
-      "weight_pct": 2.911155,
-      "unrealized_return_pct": -17.941539,
-      "contribution_pct": -0.567986,
-      "k9": 13.21345119608088
+      "weight_pct": 2.939003,
+      "unrealized_return_pct": -18.108846,
+      "contribution_pct": -0.572801,
+      "k9": 20.7078
     },
     {
       "market": "TW",
       "symbol": "00939",
       "name": "統一台灣高息動能",
-      "weight_pct": 2.851286,
-      "unrealized_return_pct": -5.972222,
-      "contribution_pct": -0.161606,
-      "k9": 31.21303142885401
+      "weight_pct": 2.880672,
+      "unrealized_return_pct": -6.30178,
+      "contribution_pct": -0.170756,
+      "k9": 65.1282
     },
     {
       "market": "US",
       "symbol": "ASML",
       "name": "ASML Holding NV",
-      "weight_pct": 2.781434,
-      "unrealized_return_pct": 4.540965,
-      "contribution_pct": 0.107812,
-      "k9": 62.27686727489466
+      "weight_pct": 2.811429,
+      "unrealized_return_pct": 4.454462,
+      "contribution_pct": 0.105668,
+      "k9": 97.5219
     },
     {
       "market": "TW",
       "symbol": "0052",
       "name": "富邦科技",
-      "weight_pct": 2.661446,
-      "unrealized_return_pct": -14.039409,
-      "contribution_pct": -0.387885,
-      "k9": 33.170867291583036
+      "weight_pct": 2.687561,
+      "unrealized_return_pct": -14.411046,
+      "contribution_pct": -0.398829,
+      "k9": 77.5641
     },
     {
       "market": "TW",
       "symbol": "0050",
       "name": "元大台灣50",
-      "weight_pct": 2.495098,
-      "unrealized_return_pct": -14.137075,
-      "contribution_pct": -0.366588,
-      "k9": 32.225836118561894
+      "weight_pct": 2.518567,
+      "unrealized_return_pct": -14.544897,
+      "contribution_pct": -0.377812,
+      "k9": 74.2991
     },
     {
       "market": "TW",
       "symbol": "00918",
       "name": "大華優利高填息30",
-      "weight_pct": 2.44619,
-      "unrealized_return_pct": -5.400982,
-      "contribution_pct": -0.124627,
-      "k9": 33.6208414027813
+      "weight_pct": 2.470877,
+      "unrealized_return_pct": -5.746968,
+      "contribution_pct": -0.132784,
+      "k9": 15.1852
     },
     {
       "market": "TW",
       "symbol": "00701",
       "name": "國泰股利精選30",
-      "weight_pct": 2.381165,
-      "unrealized_return_pct": -4.08575,
-      "contribution_pct": -0.090514,
-      "k9": 30.653409333761815
+      "weight_pct": 2.405844,
+      "unrealized_return_pct": -4.424271,
+      "contribution_pct": -0.098155,
+      "k9": 36.3015
     },
     {
       "market": "TW",
       "symbol": "00861",
       "name": "元大全球未來通訊",
-      "weight_pct": 2.288347,
-      "unrealized_return_pct": -14.874246,
-      "contribution_pct": -0.356806,
-      "k9": 44.760449141390986
+      "weight_pct": 2.313263,
+      "unrealized_return_pct": -15.094152,
+      "contribution_pct": -0.362448,
+      "k9": 93.5484
     },
     {
       "market": "TW",
       "symbol": "00911",
       "name": "兆豐洲際半導體",
-      "weight_pct": 2.233378,
-      "unrealized_return_pct": -24.250303,
-      "contribution_pct": -0.63802,
-      "k9": 49.74891027009783
+      "weight_pct": 2.255817,
+      "unrealized_return_pct": -24.528587,
+      "contribution_pct": -0.646166,
+      "k9": 93.8671
     },
     {
       "market": "TW",
       "symbol": "00960",
       "name": "野村全球航運龍頭",
-      "weight_pct": 2.162991,
-      "unrealized_return_pct": -4.178145,
-      "contribution_pct": -0.084161,
-      "k9": 28.252628002464476
+      "weight_pct": 2.184733,
+      "unrealized_return_pct": -4.572533,
+      "contribution_pct": -0.092264,
+      "k9": 51.1628
     },
     {
       "market": "US",
       "symbol": "MPC",
       "name": "Marathon Petroleum Corp",
-      "weight_pct": 1.556448,
-      "unrealized_return_pct": -24.790404,
-      "contribution_pct": -0.457806,
-      "k9": 29.59597792418938
+      "weight_pct": 1.560019,
+      "unrealized_return_pct": -25.483899,
+      "contribution_pct": -0.470214,
+      "k9": 48.6909
     },
     {
       "market": "US",
       "symbol": "META",
       "name": "Meta Platforms Inc",
-      "weight_pct": 1.219781,
-      "unrealized_return_pct": 3.149897,
-      "contribution_pct": 0.033239,
-      "k9": 75.3694915359453
+      "weight_pct": 1.222483,
+      "unrealized_return_pct": 2.190802,
+      "contribution_pct": 0.023099,
+      "k9": 88.4866
     },
     {
       "market": "TW",
       "symbol": "0055",
       "name": "元大MSCI金融",
-      "weight_pct": 1.186893,
-      "unrealized_return_pct": -17.36141,
-      "contribution_pct": -0.22251,
-      "k9": 27.347804301301636
+      "weight_pct": 1.196961,
+      "unrealized_return_pct": -17.883257,
+      "contribution_pct": -0.229744,
+      "k9": 55.361
     },
     {
       "market": "TW",
       "symbol": "00956",
       "name": "中信日經高股息",
-      "weight_pct": 1.08929,
-      "unrealized_return_pct": -2.639517,
-      "contribution_pct": -0.026352,
-      "k9": 15.256316217705402
+      "weight_pct": 1.100586,
+      "unrealized_return_pct": -2.93157,
+      "contribution_pct": -0.029295,
+      "k9": 41.2699
     },
     {
       "market": "TW",
       "symbol": "00972",
       "name": "野村日本動能高息",
-      "weight_pct": 1.040733,
-      "unrealized_return_pct": -3.03442,
-      "contribution_pct": -0.029063,
-      "k9": 20.385793002125578
+      "weight_pct": 1.05136,
+      "unrealized_return_pct": -3.386454,
+      "contribution_pct": -0.032479,
+      "k9": 32.4562
     },
     {
       "market": "US",
       "symbol": "ABBV",
       "name": "AbbVie Inc",
-      "weight_pct": 0.89082,
-      "unrealized_return_pct": 0.439653,
-      "contribution_pct": 0.00348,
-      "k9": 41.94277518234037
-    },
-    {
-      "market": "US",
-      "symbol": "BRK/B",
-      "name": "Berkshire Hathaway Inc",
-      "weight_pct": 0.872829,
-      "unrealized_return_pct": -1.588834,
-      "contribution_pct": -0.012575,
-      "k9": 25.434016658915557
+      "weight_pct": 0.894061,
+      "unrealized_return_pct": -0.353051,
+      "contribution_pct": -0.002792,
+      "k9": 46.8589
     },
     {
       "market": "US",
       "symbol": "JNJ",
       "name": "Johnson & Johnson",
-      "weight_pct": 0.872744,
-      "unrealized_return_pct": -1.598269,
-      "contribution_pct": -0.012649,
-      "k9": 15.71152638867972
+      "weight_pct": 0.875294,
+      "unrealized_return_pct": -2.444711,
+      "contribution_pct": -0.019332,
+      "k9": 14.3197
+    },
+    {
+      "market": "US",
+      "symbol": "BRK/B",
+      "name": "Berkshire Hathaway Inc",
+      "weight_pct": 0.871648,
+      "unrealized_return_pct": -2.851052,
+      "contribution_pct": -0.022545,
+      "k9": 44.4879
     },
     {
       "market": "US",
       "symbol": "ETN",
       "name": "Eaton Corp PLC",
-      "weight_pct": 0.852501,
-      "unrealized_return_pct": -3.880929,
-      "contribution_pct": -0.030715,
-      "k9": 37.66749189626707
+      "weight_pct": 0.863281,
+      "unrealized_return_pct": -3.78364,
+      "contribution_pct": -0.02992,
+      "k9": 83.4023
     },
     {
       "market": "TW",
       "symbol": "00919",
       "name": "群益台灣精選高息",
-      "weight_pct": 0.764015,
-      "unrealized_return_pct": -17.622423,
-      "contribution_pct": -0.145846,
-      "k9": 34.25434558095805
+      "weight_pct": 0.770907,
+      "unrealized_return_pct": -18.08235,
+      "contribution_pct": -0.149979,
+      "k9": 51.145
     },
     {
       "market": "TW",
       "symbol": "00878",
       "name": "國泰永續高股息",
-      "weight_pct": 0.746935,
-      "unrealized_return_pct": -16.926303,
-      "contribution_pct": -0.135806,
-      "k9": 29.921978020030206
+      "weight_pct": 0.754017,
+      "unrealized_return_pct": -17.313788,
+      "contribution_pct": -0.139152,
+      "k9": 62.8571
     },
     {
       "market": "TW",
       "symbol": "00949",
       "name": "復華日本龍頭",
-      "weight_pct": 0.740151,
-      "unrealized_return_pct": -1.359833,
-      "contribution_pct": -0.009105,
-      "k9": 23.106821579918392
+      "weight_pct": 0.748236,
+      "unrealized_return_pct": -1.615202,
+      "contribution_pct": -0.010826,
+      "k9": 65.1164
     },
     {
       "market": "TW",
       "symbol": "00886",
       "name": "永豐美國科技",
-      "weight_pct": 0.700364,
-      "unrealized_return_pct": 0.53775,
-      "contribution_pct": 0.003343,
-      "k9": 42.98815591660232
+      "weight_pct": 0.707681,
+      "unrealized_return_pct": 0.20463,
+      "contribution_pct": 0.001274,
+      "k9": 98.8141
     },
     {
       "market": "US",
       "symbol": "CIEN",
       "name": "Ciena Corp",
-      "weight_pct": 0.683545,
-      "unrealized_return_pct": 15.603998,
-      "contribution_pct": 0.082332,
-      "k9": 65.46251241070469
+      "weight_pct": 0.684905,
+      "unrealized_return_pct": 14.503397,
+      "contribution_pct": 0.07646,
+      "k9": 95.8939
     },
     {
       "market": "TW",
       "symbol": "00678",
       "name": "群益那斯達克生技",
-      "weight_pct": 0.661089,
-      "unrealized_return_pct": -1.027254,
-      "contribution_pct": -0.006123,
-      "k9": 25.774012608301746
+      "weight_pct": 0.667848,
+      "unrealized_return_pct": -1.373883,
+      "contribution_pct": -0.008199,
+      "k9": 60.7144
     },
     {
       "market": "US",
       "symbol": "PLTR",
       "name": "Palantir Technologies Inc",
-      "weight_pct": 0.622208,
-      "unrealized_return_pct": 5.230746,
-      "contribution_pct": 0.027599,
-      "k9": 61.26399717815038
+      "weight_pct": 0.610674,
+      "unrealized_return_pct": 2.093325,
+      "contribution_pct": 0.011036,
+      "k9": 94.965
     },
     {
       "market": "US",
       "symbol": "CSCO",
       "name": "Cisco Systems Inc",
-      "weight_pct": 0.609126,
-      "unrealized_return_pct": 3.018486,
-      "contribution_pct": 0.015926,
-      "k9": 83.00106860914569
+      "weight_pct": 0.609657,
+      "unrealized_return_pct": 1.923461,
+      "contribution_pct": 0.01014,
+      "k9": 94.7519
     },
     {
       "market": "US",
       "symbol": "PANW",
       "name": "Palo Alto Networks Inc",
-      "weight_pct": 0.602614,
-      "unrealized_return_pct": 1.916776,
-      "contribution_pct": 0.010113,
-      "k9": 60.884829893643456
+      "weight_pct": 0.598601,
+      "unrealized_return_pct": 0.07494,
+      "contribution_pct": 0.000395,
+      "k9": 74.8971
     },
     {
       "market": "US",
       "symbol": "XOM",
       "name": "ExxonMobil Holdings Corp",
-      "weight_pct": 0.587647,
-      "unrealized_return_pct": -0.614334,
-      "contribution_pct": -0.003241,
-      "k9": 15.500148730016553
+      "weight_pct": 0.592773,
+      "unrealized_return_pct": -0.899281,
+      "contribution_pct": -0.004741,
+      "k9": 23.153
     },
     {
       "market": "US",
       "symbol": "V",
       "name": "Visa Inc",
-      "weight_pct": 0.585291,
-      "unrealized_return_pct": -1.013141,
-      "contribution_pct": -0.005346,
-      "k9": 32.7902780686325
-    },
-    {
-      "market": "US",
-      "symbol": "AAPL",
-      "name": "Apple Inc",
-      "weight_pct": 0.581047,
-      "unrealized_return_pct": -1.730838,
-      "contribution_pct": -0.009132,
-      "k9": 13.537322665146007
+      "weight_pct": 0.588679,
+      "unrealized_return_pct": -1.583733,
+      "contribution_pct": -0.008349,
+      "k9": 38.2994
     },
     {
       "market": "TW",
       "symbol": "00731",
       "name": "復華富時高息低波",
-      "weight_pct": 0.58056,
-      "unrealized_return_pct": -7.779865,
-      "contribution_pct": -0.043705,
-      "k9": 35.29280693090439
+      "weight_pct": 0.585835,
+      "unrealized_return_pct": -8.286199,
+      "contribution_pct": -0.046649,
+      "k9": 69.5312
+    },
+    {
+      "market": "US",
+      "symbol": "AAPL",
+      "name": "Apple Inc",
+      "weight_pct": 0.584137,
+      "unrealized_return_pct": -2.343125,
+      "contribution_pct": -0.012353,
+      "k9": 17.5556
     },
     {
       "market": "TW",
       "symbol": "0056",
       "name": "元大高股息",
-      "weight_pct": 0.577905,
-      "unrealized_return_pct": -19.634622,
-      "contribution_pct": -0.125993,
-      "k9": 34.87754508197366
+      "weight_pct": 0.583306,
+      "unrealized_return_pct": -20.034671,
+      "contribution_pct": -0.128803,
+      "k9": 62.2575
     },
     {
       "market": "US",
       "symbol": "MUR",
       "name": "Murphy Oil Corp",
-      "weight_pct": 0.568058,
-      "unrealized_return_pct": -35.951466,
-      "contribution_pct": -0.284535,
-      "k9": 11.010114575574915
+      "weight_pct": 0.574963,
+      "unrealized_return_pct": -35.917932,
+      "contribution_pct": -0.28403,
+      "k9": 18.3811
     },
     {
       "market": "TW",
       "symbol": "00875",
       "name": "國泰網路資安",
-      "weight_pct": 0.517465,
-      "unrealized_return_pct": 2.103418,
-      "contribution_pct": 0.009513,
-      "k9": 50.188445037547886
+      "weight_pct": 0.522519,
+      "unrealized_return_pct": 1.651731,
+      "contribution_pct": 0.007483,
+      "k9": 84.0001
     },
     {
       "market": "US",
       "symbol": "PARR",
       "name": "Par Pacific Holdings Inc",
-      "weight_pct": 0.441715,
-      "unrealized_return_pct": -25.295074,
-      "contribution_pct": -0.133464,
-      "k9": 36.22318705566911
+      "weight_pct": 0.437677,
+      "unrealized_return_pct": -26.828537,
+      "contribution_pct": -0.141436,
+      "k9": 56.6695
     },
     {
       "market": "TW",
       "symbol": "00938",
       "name": "凱基優選30",
-      "weight_pct": 0.422222,
-      "unrealized_return_pct": -13.549618,
-      "contribution_pct": -0.059052,
-      "k9": 34.03266584926287
+      "weight_pct": 0.425873,
+      "unrealized_return_pct": -14.069619,
+      "contribution_pct": -0.061456,
+      "k9": 83.1731
     },
     {
       "market": "US",
       "symbol": "NVT",
       "name": "nVent Electric PLC",
-      "weight_pct": 0.346405,
-      "unrealized_return_pct": 17.171106,
-      "contribution_pct": 0.0453,
-      "k9": 58.75511438699857
+      "weight_pct": 0.354182,
+      "unrealized_return_pct": 18.42526,
+      "contribution_pct": 0.048567,
+      "k9": 79.8423
     },
     {
       "market": "US",
       "symbol": "AVGO",
       "name": "Broadcom Inc",
-      "weight_pct": 0.300603,
-      "unrealized_return_pct": 1.678658,
-      "contribution_pct": 0.004429,
-      "k9": 83.7530212619422
+      "weight_pct": 0.297462,
+      "unrealized_return_pct": -0.539568,
+      "contribution_pct": -0.001422,
+      "k9": 99.3362
     },
     {
       "market": "US",
       "symbol": "ABT",
       "name": "Abbott Laboratories",
-      "weight_pct": 0.29397,
-      "unrealized_return_pct": -0.564831,
-      "contribution_pct": -0.00149,
-      "k9": 34.29530316834601
+      "weight_pct": 0.297014,
+      "unrealized_return_pct": -0.689448,
+      "contribution_pct": -0.001817,
+      "k9": 21.7195
     },
     {
       "market": "US",
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co",
-      "weight_pct": 0.278474,
-      "unrealized_return_pct": -5.806266,
-      "contribution_pct": -0.015318,
-      "k9": 21.039368430398017
+      "weight_pct": 0.279293,
+      "unrealized_return_pct": -6.614708,
+      "contribution_pct": -0.017436,
+      "k9": 42.5864
     },
     {
       "market": "US",
       "symbol": "NOC",
       "name": "Northrop Grumman Corp",
-      "weight_pct": 0.274018,
-      "unrealized_return_pct": -7.313881,
-      "contribution_pct": -0.019295,
-      "k9": 33.19181207937319
+      "weight_pct": 0.279024,
+      "unrealized_return_pct": -6.704636,
+      "contribution_pct": -0.017673,
+      "k9": 36.5731
     },
     {
       "market": "US",
       "symbol": "CVX",
       "name": "Chevron Corp",
-      "weight_pct": 0.264529,
-      "unrealized_return_pct": -10.523515,
-      "contribution_pct": -0.027763,
-      "k9": 15.047155419613793
+      "weight_pct": 0.267489,
+      "unrealized_return_pct": -10.561551,
+      "contribution_pct": -0.027839,
+      "k9": 25.4039
     },
     {
       "market": "TW",
       "symbol": "2330",
       "name": "台積電",
-      "weight_pct": 0.186411,
-      "unrealized_return_pct": 4.239401,
-      "contribution_pct": 0.006765,
-      "k9": 24.940456160229814
+      "weight_pct": 0.188143,
+      "unrealized_return_pct": 3.838485,
+      "contribution_pct": 0.00613,
+      "k9": 80.4878
     },
     {
       "market": "TW",
       "symbol": "00713",
       "name": "元大台灣高息低波",
-      "weight_pct": 0.115281,
-      "unrealized_return_pct": 0.979718,
-      "contribution_pct": 0.000998,
-      "k9": 38.85617081300446
+      "weight_pct": 0.116517,
+      "unrealized_return_pct": 0.702576,
+      "contribution_pct": 0.000716,
+      "k9": 61.5384
     },
     {
       "market": "US",
       "symbol": "APLD",
       "name": "Applied Digital Corp",
-      "weight_pct": 0.102623,
-      "unrealized_return_pct": -62.780831,
-      "contribution_pct": -0.15447,
-      "k9": 20.682192555479947
+      "weight_pct": 0.107342,
+      "unrealized_return_pct": -61.506321,
+      "contribution_pct": -0.151207,
+      "k9": 37.2449
     },
     {
       "market": "TW",
       "symbol": "00913",
       "name": "兆豐台灣晶圓製造",
-      "weight_pct": 0.06934,
-      "unrealized_return_pct": -24.893488,
-      "contribution_pct": -0.020508,
-      "k9": 39.132101756686275
+      "weight_pct": 0.06991,
+      "unrealized_return_pct": -25.433526,
+      "contribution_pct": -0.021016,
+      "k9": 71.7703
     },
     {
       "market": "TW",
       "symbol": "00935",
       "name": "野村臺灣新科技50",
-      "weight_pct": 0.059536,
-      "unrealized_return_pct": -23.368349,
-      "contribution_pct": -0.016201,
-      "k9": 35.33630268687964
+      "weight_pct": 0.060065,
+      "unrealized_return_pct": -23.825888,
+      "contribution_pct": -0.016558,
+      "k9": 73.6842
     },
     {
       "market": "TW",
       "symbol": "00927",
       "name": "群益半導體收益",
-      "weight_pct": 0.048094,
-      "unrealized_return_pct": -25.72625,
-      "contribution_pct": -0.014865,
-      "k9": 40.612550739791395
+      "weight_pct": 0.048413,
+      "unrealized_return_pct": -26.373626,
+      "contribution_pct": -0.015284,
+      "k9": 76.6839
     },
     {
       "market": "TW",
       "symbol": "00961",
       "name": "FT臺灣永續高息",
-      "weight_pct": 0.045525,
-      "unrealized_return_pct": 0.084317,
-      "contribution_pct": 3.4e-05,
-      "k9": 49.41880395012615
+      "weight_pct": 0.045974,
+      "unrealized_return_pct": -0.391389,
+      "contribution_pct": -0.000159,
+      "k9": 86.5979
     },
     {
       "market": "TW",
       "symbol": "00894",
       "name": "中信小資高價30",
-      "weight_pct": 0.025837,
-      "unrealized_return_pct": -29.866357,
-      "contribution_pct": -0.009818,
-      "k9": 39.28308032358635
+      "weight_pct": 0.025742,
+      "unrealized_return_pct": -31.490385,
+      "contribution_pct": -0.010428,
+      "k9": 69.5238
     },
     {
       "market": "TW",
       "symbol": "00947",
       "name": "台新臺灣IC設計",
-      "weight_pct": 0.025464,
-      "unrealized_return_pct": -30.53528,
-      "contribution_pct": -0.009989,
-      "k9": 47.230395282445215
+      "weight_pct": 0.025561,
+      "unrealized_return_pct": -31.476998,
+      "contribution_pct": -0.010349,
+      "k9": 71.9852
     },
     {
       "market": "TW",
       "symbol": "00735",
       "name": "國泰臺韓科技",
-      "weight_pct": 0.014574,
-      "unrealized_return_pct": -26.063348,
-      "contribution_pct": -0.004584,
-      "k9": 35.819000711582994
+      "weight_pct": 0.014452,
+      "unrealized_return_pct": -28.251121,
+      "contribution_pct": -0.005015,
+      "k9": 70.0
     },
     {
       "market": "TW",
       "symbol": "00728",
       "name": "第一金工業30",
-      "weight_pct": 0.01386,
-      "unrealized_return_pct": -27.379784,
-      "contribution_pct": -0.004663,
-      "k9": 39.88152160633377
+      "weight_pct": 0.01391,
+      "unrealized_return_pct": -28.372093,
+      "contribution_pct": -0.004856,
+      "k9": 38.9147
     },
     {
       "market": "TW",
       "symbol": "00420A",
       "name": "主動野村亞洲科技",
-      "weight_pct": 0.007264,
-      "unrealized_return_pct": -7.454545,
-      "contribution_pct": -0.000522,
-      "k9": 39.95032938649991
+      "weight_pct": 0.007226,
+      "unrealized_return_pct": -10.11236,
+      "contribution_pct": -0.000716,
+      "k9": 39.9503
     }
   ],
-  "fx_usd_twd": 33.12,
-  "fx_as_of": "2026-12-17",
+  "fx_usd_twd": 33.085371,
+  "fx_as_of": "Fri, 18 Dec 2026 00:02:31 +0000",
   "ark_review": {
-    "one_line": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.4% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。",
+    "one_line": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.5% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。",
     "sections": [
       {
         "id": "summary",
@@ -840,56 +912,56 @@
     ],
     "summary": {
       "paragraphs": [
-        "整體未實現報酬 -10.76%。台股權重 34.57%，美股權重 65.43%。正報酬 15 檔、負報酬 49 檔。",
-        "最大的拖累是 NVDA NVIDIA Corp，權重 9.27%，報酬貢獻 -2.54%。 正貢獻最大的是 ASML，報酬貢獻 +0.11%，但還蓋不過整體的拖累。",
+        "整體未實現報酬 -11.86%。台股權重 34.91%，美股權重 65.09%。正報酬 12 檔、負報酬 52 檔。",
+        "最大的拖累是 NVDA NVIDIA Corp，權重 9.06%，報酬貢獻 -2.83%。 正貢獻最大的是 ASML，報酬貢獻 +0.11%，但還蓋不過整體的拖累。",
         "指數短線偏強，但不是每一項都順。順風只用來抱住邏輯還在的核心，不用來攤平拖累部位，高位階不加。"
       ],
-      "takeaway": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.4% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
+      "takeaway": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.5% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
     },
     "inventory": {
       "holding_count": 64,
-      "tw_weight_pct": 34.570832,
-      "us_weight_pct": 65.429168,
-      "profitable_count": 15,
-      "profitable_weight_pct": 13.18731,
-      "underwater_count": 49,
-      "underwater_weight_pct": 86.81269,
+      "tw_weight_pct": 34.914363,
+      "us_weight_pct": 65.085637,
+      "profitable_count": 12,
+      "profitable_weight_pct": 12.015734,
+      "underwater_count": 52,
+      "underwater_weight_pct": 87.984268,
       "flat_count": 0,
       "top_positive": [
         {
           "market": "US",
           "symbol": "ASML",
           "name": "ASML Holding NV",
-          "weight_pct": 2.781434,
-          "contribution_pct": 0.107812
+          "weight_pct": 2.811429,
+          "contribution_pct": 0.105668
         },
         {
           "market": "US",
           "symbol": "CIEN",
           "name": "Ciena Corp",
-          "weight_pct": 0.683545,
-          "contribution_pct": 0.082332
+          "weight_pct": 0.684905,
+          "contribution_pct": 0.07646
         },
         {
           "market": "US",
           "symbol": "NVT",
           "name": "nVent Electric PLC",
-          "weight_pct": 0.346405,
-          "contribution_pct": 0.0453
+          "weight_pct": 0.354182,
+          "contribution_pct": 0.048567
         },
         {
           "market": "US",
           "symbol": "META",
           "name": "Meta Platforms Inc",
-          "weight_pct": 1.219781,
-          "contribution_pct": 0.033239
+          "weight_pct": 1.222483,
+          "contribution_pct": 0.023099
         },
         {
           "market": "US",
           "symbol": "PLTR",
           "name": "Palantir Technologies Inc",
-          "weight_pct": 0.622208,
-          "contribution_pct": 0.027599
+          "weight_pct": 0.610674,
+          "contribution_pct": 0.011036
         }
       ],
       "top_negative": [
@@ -897,110 +969,110 @@
           "market": "US",
           "symbol": "NVDA",
           "name": "NVIDIA Corp",
-          "weight_pct": 9.272448,
-          "contribution_pct": -2.542165
+          "weight_pct": 9.05545,
+          "contribution_pct": -2.826211
         },
         {
           "market": "TW",
           "symbol": "00631L",
           "name": "元大台灣50正2",
-          "weight_pct": 5.412123,
-          "contribution_pct": -1.987548
-        },
-        {
-          "market": "TW",
-          "symbol": "00911",
-          "name": "兆豐洲際半導體",
-          "weight_pct": 2.233378,
-          "contribution_pct": -0.63802
+          "weight_pct": 5.465988,
+          "contribution_pct": -2.00895
         },
         {
           "market": "US",
           "symbol": "AMD",
           "name": "Advanced Micro Devices Inc",
-          "weight_pct": 8.165685,
-          "contribution_pct": -0.627709
+          "weight_pct": 7.909111,
+          "contribution_pct": -0.936952
+        },
+        {
+          "market": "TW",
+          "symbol": "00911",
+          "name": "兆豐洲際半導體",
+          "weight_pct": 2.255817,
+          "contribution_pct": -0.646166
         },
         {
           "market": "US",
-          "symbol": "OXY",
-          "name": "Occidental Petroleum Corp",
-          "weight_pct": 2.911155,
-          "contribution_pct": -0.567986
+          "symbol": "MSFT",
+          "name": "Microsoft Corp",
+          "weight_pct": 5.901225,
+          "contribution_pct": -0.597928
         }
       ],
       "paragraphs": [
-        "目前 64 檔。台股 34.57%，美股 65.43%，資金主要在美股。",
-        "正報酬 15 檔，負報酬 49 檔。",
-        "看貢獻而不是只看漲跌：最大的拖累是 NVDA NVIDIA Corp，權重 9.27%，報酬貢獻 -2.54%。"
+        "目前 64 檔。台股 34.91%，美股 65.09%，資金主要在美股。",
+        "正報酬 12 檔，負報酬 52 檔。",
+        "看貢獻而不是只看漲跌：最大的拖累是 NVDA NVIDIA Corp，權重 9.06%，報酬貢獻 -2.83%。"
       ]
     },
     "structure": {
-      "top1_weight_pct": 9.272448,
-      "top5_weight_pct": 36.314786,
-      "top10_weight_pct": 54.652861,
+      "top1_weight_pct": 9.05545,
+      "top5_weight_pct": 35.906935000000004,
+      "top10_weight_pct": 54.289539,
       "top1_symbol": "NVDA",
       "themes": [
         {
           "id": "semi",
           "label": "半導體",
-          "weight_pct": 28.018908999999997,
+          "weight_pct": 27.564195,
           "count": 11
         },
         {
           "id": "ai",
           "label": "AI 與科技",
-          "weight_pct": 27.057373000000002,
+          "weight_pct": 27.151915,
           "count": 16
         },
         {
           "id": "broad",
           "label": "廣域與高息",
-          "weight_pct": 15.556205,
+          "weight_pct": 15.710334999999999,
           "count": 13
         },
         {
           "id": "health",
           "label": "醫療",
-          "weight_pct": 9.703299000000001,
+          "weight_pct": 9.746041,
           "count": 6
         },
         {
           "id": "energy",
           "label": "能源",
-          "weight_pct": 6.329552,
+          "weight_pct": 6.371924,
           "count": 6
         },
         {
           "id": "leveraged",
           "label": "槓桿",
-          "weight_pct": 5.412123,
+          "weight_pct": 5.465988,
           "count": 1
         },
         {
           "id": "financial",
           "label": "金融",
-          "weight_pct": 2.9234869999999997,
+          "weight_pct": 2.936581,
           "count": 4
         },
         {
           "id": "other",
           "label": "其他",
-          "weight_pct": 2.836061,
+          "weight_pct": 2.86829,
           "count": 6
         },
         {
           "id": "cycle",
           "label": "景氣循環",
-          "weight_pct": 2.162991,
+          "weight_pct": 2.184733,
           "count": 1
         }
       ],
       "verdict_tag": "偏集中",
       "paragraphs": [
-        "第一大權重 NVDA 占 9.27%，前 5 大合計 36.3%，前 10 大合計 54.7%。",
-        "半導體、AI 與科技、槓桿這類攻擊型主題合計 60.5%；廣域高息、能源、醫療、金融這類較穩的部位合計 34.5%。單一最大主題是 半導體，權重 28.0%。",
-        "結論是偏集中。前 5 大已有 36.3%，攻擊型主題 60.5%。還持有得住，但已經不適合再往同一個方向加碼。"
+        "第一大權重 NVDA 占 9.06%，前 5 大合計 35.9%，前 10 大合計 54.3%。",
+        "半導體、AI 與科技、槓桿這類攻擊型主題合計 60.2%；廣域高息、能源、醫療、金融這類較穩的部位合計 34.8%。單一最大主題是 半導體，權重 27.6%。",
+        "結論是偏集中。前 5 大已有 35.9%，攻擊型主題 60.2%。還持有得住，但已經不適合再往同一個方向加碼。"
       ]
     },
     "holdings_review": [
@@ -1008,10 +1080,10 @@
         "market": "TW",
         "symbol": "00420A",
         "name": "主動野村亞洲科技",
-        "weight_pct": 0.007264,
-        "unrealized_return_pct": -7.454545,
-        "contribution_pct": -0.000522,
-        "k9": 39.95032938649991,
+        "weight_pct": 0.007226,
+        "unrealized_return_pct": -10.11236,
+        "contribution_pct": -0.000716,
+        "k9": 39.9503,
         "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1020,160 +1092,160 @@
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.01%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -7.45%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -10.11%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "0050",
         "name": "元大台灣50",
-        "weight_pct": 2.495098,
-        "unrealized_return_pct": -14.137075,
-        "contribution_pct": -0.366588,
-        "k9": 32.225836118561894,
-        "position_level": 3,
+        "weight_pct": 2.518567,
+        "unrealized_return_pct": -14.544897,
+        "contribution_pct": -0.377812,
+        "k9": 74.2991,
+        "position_level": 7,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.50%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.52%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -14.14%、貢獻 -0.37%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -14.54%、貢獻 -0.38%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "0052",
         "name": "富邦科技",
-        "weight_pct": 2.661446,
-        "unrealized_return_pct": -14.039409,
-        "contribution_pct": -0.387885,
-        "k9": 33.170867291583036,
-        "position_level": 3,
+        "weight_pct": 2.687561,
+        "unrealized_return_pct": -14.411046,
+        "contribution_pct": -0.398829,
+        "k9": 77.5641,
+        "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.66%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.69%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -14.04%、貢獻 -0.39%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -14.41%、貢獻 -0.40%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "0055",
         "name": "元大MSCI金融",
-        "weight_pct": 1.186893,
-        "unrealized_return_pct": -17.36141,
-        "contribution_pct": -0.22251,
-        "k9": 27.347804301301636,
-        "position_level": 3,
+        "weight_pct": 1.196961,
+        "unrealized_return_pct": -17.883257,
+        "contribution_pct": -0.229744,
+        "k9": 55.361,
+        "position_level": 5,
         "theme_id": "financial",
         "theme_label": "金融",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 1.19%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 1.20%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -17.36%、貢獻 -0.22%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -17.88%、貢獻 -0.23%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "0056",
         "name": "元大高股息",
-        "weight_pct": 0.577905,
-        "unrealized_return_pct": -19.634622,
-        "contribution_pct": -0.125993,
-        "k9": 34.87754508197366,
-        "position_level": 4,
+        "weight_pct": 0.583306,
+        "unrealized_return_pct": -20.034671,
+        "contribution_pct": -0.128803,
+        "k9": 62.2575,
+        "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.58%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -19.63%、貢獻 -0.13%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_status": "邏輯轉弱",
+        "logic_note": "未實現報酬 -20.03%，報酬貢獻 -0.13%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00631L",
         "name": "元大台灣50正2",
-        "weight_pct": 5.412123,
-        "unrealized_return_pct": -29.155476,
-        "contribution_pct": -1.987548,
-        "k9": 29.609917923217022,
-        "position_level": 3,
+        "weight_pct": 5.465988,
+        "unrealized_return_pct": -29.429051,
+        "contribution_pct": -2.00895,
+        "k9": 71.1679,
+        "position_level": 7,
         "theme_id": "leveraged",
         "theme_label": "槓桿",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "核心重倉",
-        "size_note": "核心重倉 權重 5.41% 仍是負報酬，部位偏大。",
+        "size_note": "核心重倉 權重 5.47% 仍是負報酬，部位偏大。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -29.16%，報酬貢獻 -1.99%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -29.43%，報酬貢獻 -2.01%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00678",
         "name": "群益那斯達克生技",
-        "weight_pct": 0.661089,
-        "unrealized_return_pct": -1.027254,
-        "contribution_pct": -0.006123,
-        "k9": 25.774012608301746,
-        "position_level": 3,
+        "weight_pct": 0.667848,
+        "unrealized_return_pct": -1.373883,
+        "contribution_pct": -0.008199,
+        "k9": 60.7144,
+        "position_level": 6,
         "theme_id": "health",
         "theme_label": "醫療",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.66%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.03%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "size_note": "一般部位，權重 0.67%，和這個角色大致相符。",
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-1.37%），對整體的拖累也不重。 K9 60.7 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00701",
         "name": "國泰股利精選30",
-        "weight_pct": 2.381165,
-        "unrealized_return_pct": -4.08575,
-        "contribution_pct": -0.090514,
-        "k9": 30.653409333761815,
-        "position_level": 3,
+        "weight_pct": 2.405844,
+        "unrealized_return_pct": -4.424271,
+        "contribution_pct": -0.098155,
+        "k9": 36.3015,
+        "position_level": 4,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
         "level_band": "中低位階",
         "level_note": "中低位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.38%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.41%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -4.09%、貢獻 -0.09%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -4.42%、貢獻 -0.10%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00713",
         "name": "元大台灣高息低波",
-        "weight_pct": 0.115281,
-        "unrealized_return_pct": 0.979718,
-        "contribution_pct": 0.000998,
-        "k9": 38.85617081300446,
-        "position_level": 4,
+        "weight_pct": 0.116517,
+        "unrealized_return_pct": 0.702576,
+        "contribution_pct": 0.000716,
+        "k9": 61.5384,
+        "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.12%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 +0.98%、貢獻 +0.00%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（+0.70%），對整體的拖累也不重。 K9 61.5 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00728",
         "name": "第一金工業30",
-        "weight_pct": 0.01386,
-        "unrealized_return_pct": -27.379784,
-        "contribution_pct": -0.004663,
-        "k9": 39.88152160633377,
+        "weight_pct": 0.01391,
+        "unrealized_return_pct": -28.372093,
+        "contribution_pct": -0.004856,
+        "k9": 38.9147,
         "position_level": 4,
         "theme_id": "other",
         "theme_label": "其他",
@@ -1182,412 +1254,412 @@
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.01%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -27.38%，報酬貢獻 -0.00%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -28.37%，報酬貢獻 -0.00%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00731",
         "name": "復華富時高息低波",
-        "weight_pct": 0.58056,
-        "unrealized_return_pct": -7.779865,
-        "contribution_pct": -0.043705,
-        "k9": 35.29280693090439,
-        "position_level": 4,
+        "weight_pct": 0.585835,
+        "unrealized_return_pct": -8.286199,
+        "contribution_pct": -0.046649,
+        "k9": 69.5312,
+        "position_level": 7,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.58%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 0.59%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -7.78%、貢獻 -0.04%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -8.29%、貢獻 -0.05%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00735",
         "name": "國泰臺韓科技",
-        "weight_pct": 0.014574,
-        "unrealized_return_pct": -26.063348,
-        "contribution_pct": -0.004584,
-        "k9": 35.819000711582994,
-        "position_level": 4,
+        "weight_pct": 0.014452,
+        "unrealized_return_pct": -28.251121,
+        "contribution_pct": -0.005015,
+        "k9": 70.0,
+        "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.01%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -26.06%，報酬貢獻 -0.00%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -28.25%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00861",
         "name": "元大全球未來通訊",
-        "weight_pct": 2.288347,
-        "unrealized_return_pct": -14.874246,
-        "contribution_pct": -0.356806,
-        "k9": 44.760449141390986,
-        "position_level": 5,
+        "weight_pct": 2.313263,
+        "unrealized_return_pct": -15.094152,
+        "contribution_pct": -0.362448,
+        "k9": 93.5484,
+        "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.29%，和這個角色大致相符。",
+        "size_note": "主力部位 權重 2.31% 跌幅已深，權重和虧損不對稱。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -14.87%、貢獻 -0.36%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -15.09%、貢獻 -0.36%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00875",
         "name": "國泰網路資安",
-        "weight_pct": 0.517465,
-        "unrealized_return_pct": 2.103418,
-        "contribution_pct": 0.009513,
-        "k9": 50.188445037547886,
-        "position_level": 5,
+        "weight_pct": 0.522519,
+        "unrealized_return_pct": 1.651731,
+        "contribution_pct": 0.007483,
+        "k9": 84.0001,
+        "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.52%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+2.10%），對整體的拖累也不重。 K9 50.2 還沒壞。"
+        "logic_note": "回撤有限（+1.65%），對整體的拖累也不重。 K9 84.0 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00878",
         "name": "國泰永續高股息",
-        "weight_pct": 0.746935,
-        "unrealized_return_pct": -16.926303,
-        "contribution_pct": -0.135806,
-        "k9": 29.921978020030206,
-        "position_level": 3,
+        "weight_pct": 0.754017,
+        "unrealized_return_pct": -17.313788,
+        "contribution_pct": -0.139152,
+        "k9": 62.8571,
+        "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.75%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -16.93%、貢獻 -0.14%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -17.31%、貢獻 -0.14%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00886",
         "name": "永豐美國科技",
-        "weight_pct": 0.700364,
-        "unrealized_return_pct": 0.53775,
-        "contribution_pct": 0.003343,
-        "k9": 42.98815591660232,
-        "position_level": 4,
+        "weight_pct": 0.707681,
+        "unrealized_return_pct": 0.20463,
+        "contribution_pct": 0.001274,
+        "k9": 98.8141,
+        "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.70%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 0.71%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+0.54%），對整體的拖累也不重。 K9 43.0 還沒壞。"
+        "logic_note": "回撤有限（+0.20%），對整體的拖累也不重。 K9 98.8 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00894",
         "name": "中信小資高價30",
-        "weight_pct": 0.025837,
-        "unrealized_return_pct": -29.866357,
-        "contribution_pct": -0.009818,
-        "k9": 39.28308032358635,
-        "position_level": 4,
+        "weight_pct": 0.025742,
+        "unrealized_return_pct": -31.490385,
+        "contribution_pct": -0.010428,
+        "k9": 69.5238,
+        "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.03%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -29.87%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -31.49%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00911",
         "name": "兆豐洲際半導體",
-        "weight_pct": 2.233378,
-        "unrealized_return_pct": -24.250303,
-        "contribution_pct": -0.63802,
-        "k9": 49.74891027009783,
-        "position_level": 5,
+        "weight_pct": 2.255817,
+        "unrealized_return_pct": -24.528587,
+        "contribution_pct": -0.646166,
+        "k9": 93.8671,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位 權重 2.23% 跌幅已深，權重和虧損不對稱。",
+        "size_note": "主力部位 權重 2.26% 跌幅已深，權重和虧損不對稱。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -24.25%，報酬貢獻 -0.64%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -24.53%，報酬貢獻 -0.65%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00913",
         "name": "兆豐台灣晶圓製造",
-        "weight_pct": 0.06934,
-        "unrealized_return_pct": -24.893488,
-        "contribution_pct": -0.020508,
-        "k9": 39.132101756686275,
-        "position_level": 4,
+        "weight_pct": 0.06991,
+        "unrealized_return_pct": -25.433526,
+        "contribution_pct": -0.021016,
+        "k9": 71.7703,
+        "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.07%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -24.89%，報酬貢獻 -0.02%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -25.43%，報酬貢獻 -0.02%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00918",
         "name": "大華優利高填息30",
-        "weight_pct": 2.44619,
-        "unrealized_return_pct": -5.400982,
-        "contribution_pct": -0.124627,
-        "k9": 33.6208414027813,
-        "position_level": 4,
+        "weight_pct": 2.470877,
+        "unrealized_return_pct": -5.746968,
+        "contribution_pct": -0.132784,
+        "k9": 15.1852,
+        "position_level": 2,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "低位階",
+        "level_note": "低位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.45%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.47%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -5.40%、貢獻 -0.12%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -5.75%、貢獻 -0.13%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00919",
         "name": "群益台灣精選高息",
-        "weight_pct": 0.764015,
-        "unrealized_return_pct": -17.622423,
-        "contribution_pct": -0.145846,
-        "k9": 34.25434558095805,
-        "position_level": 4,
+        "weight_pct": 0.770907,
+        "unrealized_return_pct": -18.08235,
+        "contribution_pct": -0.149979,
+        "k9": 51.145,
+        "position_level": 5,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.76%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 0.77%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -17.62%、貢獻 -0.15%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -18.08%、貢獻 -0.15%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00927",
         "name": "群益半導體收益",
-        "weight_pct": 0.048094,
-        "unrealized_return_pct": -25.72625,
-        "contribution_pct": -0.014865,
-        "k9": 40.612550739791395,
-        "position_level": 4,
+        "weight_pct": 0.048413,
+        "unrealized_return_pct": -26.373626,
+        "contribution_pct": -0.015284,
+        "k9": 76.6839,
+        "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.05%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -25.73%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -26.37%，報酬貢獻 -0.02%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00935",
         "name": "野村臺灣新科技50",
-        "weight_pct": 0.059536,
-        "unrealized_return_pct": -23.368349,
-        "contribution_pct": -0.016201,
-        "k9": 35.33630268687964,
-        "position_level": 4,
+        "weight_pct": 0.060065,
+        "unrealized_return_pct": -23.825888,
+        "contribution_pct": -0.016558,
+        "k9": 73.6842,
+        "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.06%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -23.37%，報酬貢獻 -0.02%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -23.83%，報酬貢獻 -0.02%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00938",
         "name": "凱基優選30",
-        "weight_pct": 0.422222,
-        "unrealized_return_pct": -13.549618,
-        "contribution_pct": -0.059052,
-        "k9": 34.03266584926287,
-        "position_level": 4,
+        "weight_pct": 0.425873,
+        "unrealized_return_pct": -14.069619,
+        "contribution_pct": -0.061456,
+        "k9": 83.1731,
+        "position_level": 8,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "衛星小倉",
-        "size_note": "衛星小倉，權重 0.42%，和這個角色大致相符。",
+        "size_note": "衛星小倉，權重 0.43%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -13.55%、貢獻 -0.06%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -14.07%、貢獻 -0.06%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00939",
         "name": "統一台灣高息動能",
-        "weight_pct": 2.851286,
-        "unrealized_return_pct": -5.972222,
-        "contribution_pct": -0.161606,
-        "k9": 31.21303142885401,
-        "position_level": 3,
+        "weight_pct": 2.880672,
+        "unrealized_return_pct": -6.30178,
+        "contribution_pct": -0.170756,
+        "k9": 65.1282,
+        "position_level": 6,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.85%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.88%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -5.97%、貢獻 -0.16%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -6.30%、貢獻 -0.17%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "00947",
         "name": "台新臺灣IC設計",
-        "weight_pct": 0.025464,
-        "unrealized_return_pct": -30.53528,
-        "contribution_pct": -0.009989,
-        "k9": 47.230395282445215,
-        "position_level": 5,
+        "weight_pct": 0.025561,
+        "unrealized_return_pct": -31.476998,
+        "contribution_pct": -0.010349,
+        "k9": 71.9852,
+        "position_level": 7,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.03%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -30.54%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -31.48%，報酬貢獻 -0.01%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "TW",
         "symbol": "00949",
         "name": "復華日本龍頭",
-        "weight_pct": 0.740151,
-        "unrealized_return_pct": -1.359833,
-        "contribution_pct": -0.009105,
-        "k9": 23.106821579918392,
-        "position_level": 3,
+        "weight_pct": 0.748236,
+        "unrealized_return_pct": -1.615202,
+        "contribution_pct": -0.010826,
+        "k9": 65.1164,
+        "position_level": 6,
         "theme_id": "other",
         "theme_label": "其他",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.74%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.36%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "size_note": "一般部位，權重 0.75%，和這個角色大致相符。",
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-1.62%），對整體的拖累也不重。 K9 65.1 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00956",
         "name": "中信日經高股息",
-        "weight_pct": 1.08929,
-        "unrealized_return_pct": -2.639517,
-        "contribution_pct": -0.026352,
-        "k9": 15.256316217705402,
-        "position_level": 2,
+        "weight_pct": 1.100586,
+        "unrealized_return_pct": -2.93157,
+        "contribution_pct": -0.029295,
+        "k9": 41.2699,
+        "position_level": 4,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 1.09%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -2.64%、貢獻 -0.03%，還沒失控，但理由不夠強到可以加碼。"
+        "size_note": "一般部位，權重 1.10%，和這個角色大致相符。",
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-2.93%），對整體的拖累也不重。 K9 41.3 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00960",
         "name": "野村全球航運龍頭",
-        "weight_pct": 2.162991,
-        "unrealized_return_pct": -4.178145,
-        "contribution_pct": -0.084161,
-        "k9": 28.252628002464476,
-        "position_level": 3,
+        "weight_pct": 2.184733,
+        "unrealized_return_pct": -4.572533,
+        "contribution_pct": -0.092264,
+        "k9": 51.1628,
+        "position_level": 5,
         "theme_id": "cycle",
         "theme_label": "景氣循環",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.16%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -4.18%、貢獻 -0.08%，還沒失控，但理由不夠強到可以加碼。"
+        "size_note": "主力部位，權重 2.18%，和這個角色大致相符。",
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-4.57%），對整體的拖累也不重。 K9 51.2 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00961",
         "name": "FT臺灣永續高息",
-        "weight_pct": 0.045525,
-        "unrealized_return_pct": 0.084317,
-        "contribution_pct": 3.4e-05,
-        "k9": 49.41880395012615,
-        "position_level": 5,
+        "weight_pct": 0.045974,
+        "unrealized_return_pct": -0.391389,
+        "contribution_pct": -0.000159,
+        "k9": 86.5979,
+        "position_level": 8,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.05%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+0.08%），對整體的拖累也不重。 K9 49.4 還沒壞。"
+        "logic_note": "回撤有限（-0.39%），對整體的拖累也不重。 K9 86.6 還沒壞。"
       },
       {
         "market": "TW",
         "symbol": "00972",
         "name": "野村日本動能高息",
-        "weight_pct": 1.040733,
-        "unrealized_return_pct": -3.03442,
-        "contribution_pct": -0.029063,
-        "k9": 20.385793002125578,
-        "position_level": 2,
+        "weight_pct": 1.05136,
+        "unrealized_return_pct": -3.386454,
+        "contribution_pct": -0.032479,
+        "k9": 32.4562,
+        "position_level": 3,
         "theme_id": "broad",
         "theme_label": "廣域與高息",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 1.04%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 1.05%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -3.03%、貢獻 -0.03%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -3.39%、貢獻 -0.03%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "TW",
         "symbol": "2330",
         "name": "台積電",
-        "weight_pct": 0.186411,
-        "unrealized_return_pct": 4.239401,
-        "contribution_pct": 0.006765,
-        "k9": 24.940456160229814,
-        "position_level": 3,
+        "weight_pct": 0.188143,
+        "unrealized_return_pct": 3.838485,
+        "contribution_pct": 0.00613,
+        "k9": 80.4878,
+        "position_level": 8,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.19%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 +4.24%、貢獻 +0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（+3.84%），對整體的拖累也不重。 K9 80.5 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "AAPL",
         "name": "Apple Inc",
-        "weight_pct": 0.581047,
-        "unrealized_return_pct": -1.730838,
-        "contribution_pct": -0.009132,
-        "k9": 13.537322665146007,
+        "weight_pct": 0.584137,
+        "unrealized_return_pct": -2.343125,
+        "contribution_pct": -0.012353,
+        "k9": 17.5556,
         "position_level": 2,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
@@ -1596,125 +1668,125 @@
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.58%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.73%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -2.34%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "ABBV",
         "name": "AbbVie Inc",
-        "weight_pct": 0.89082,
-        "unrealized_return_pct": 0.439653,
-        "contribution_pct": 0.00348,
-        "k9": 41.94277518234037,
-        "position_level": 4,
+        "weight_pct": 0.894061,
+        "unrealized_return_pct": -0.353051,
+        "contribution_pct": -0.002792,
+        "k9": 46.8589,
+        "position_level": 5,
         "theme_id": "health",
         "theme_label": "醫療",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.89%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+0.44%），對整體的拖累也不重。 K9 41.9 還沒壞。"
+        "logic_note": "回撤有限（-0.35%），對整體的拖累也不重。 K9 46.9 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "ABT",
         "name": "Abbott Laboratories",
-        "weight_pct": 0.29397,
-        "unrealized_return_pct": -0.564831,
-        "contribution_pct": -0.00149,
-        "k9": 34.29530316834601,
-        "position_level": 4,
+        "weight_pct": 0.297014,
+        "unrealized_return_pct": -0.689448,
+        "contribution_pct": -0.001817,
+        "k9": 21.7195,
+        "position_level": 2,
         "theme_id": "health",
         "theme_label": "醫療",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "低位階",
+        "level_note": "低位階",
         "size_tier": "衛星小倉",
-        "size_note": "衛星小倉，權重 0.29%，和這個角色大致相符。",
+        "size_note": "衛星小倉，權重 0.30%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -0.56%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -0.69%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "AMD",
         "name": "Advanced Micro Devices Inc",
-        "weight_pct": 8.165685,
-        "unrealized_return_pct": -7.931258,
-        "contribution_pct": -0.627709,
-        "k9": 59.25486348173384,
-        "position_level": 6,
+        "weight_pct": 7.909111,
+        "unrealized_return_pct": -11.84864,
+        "contribution_pct": -0.936952,
+        "k9": 97.9379,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "核心重倉",
-        "size_note": "核心重倉，權重 8.17%，和這個角色大致相符。",
+        "size_note": "核心重倉 權重 7.91% 仍是負報酬，部位偏大。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -7.93%，報酬貢獻 -0.63%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -11.85%，報酬貢獻 -0.94%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "AMZN",
         "name": "Amazon.com Inc",
-        "weight_pct": 3.565728,
-        "unrealized_return_pct": 0.508684,
-        "contribution_pct": 0.016104,
-        "k9": 46.428780361300824,
-        "position_level": 5,
+        "weight_pct": 3.588943,
+        "unrealized_return_pct": 0.000833,
+        "contribution_pct": 2.6e-05,
+        "k9": 86.6875,
+        "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 3.57%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 3.59%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+0.51%），對整體的拖累也不重。 K9 46.4 還沒壞。"
+        "logic_note": "回撤有限（+0.00%），對整體的拖累也不重。 K9 86.7 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "APLD",
         "name": "Applied Digital Corp",
-        "weight_pct": 0.102623,
-        "unrealized_return_pct": -62.780831,
-        "contribution_pct": -0.15447,
-        "k9": 20.682192555479947,
-        "position_level": 2,
+        "weight_pct": 0.107342,
+        "unrealized_return_pct": -61.506321,
+        "contribution_pct": -0.151207,
+        "k9": 37.2449,
+        "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "衛星小倉",
-        "size_note": "衛星小倉，權重 0.10%，和這個角色大致相符。",
+        "size_note": "衛星小倉，權重 0.11%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -62.78%，報酬貢獻 -0.15%。短線位階也偏弱，原來的持有理由要重新對過。"
+        "logic_note": "未實現報酬 -61.51%，報酬貢獻 -0.15%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "ASML",
         "name": "ASML Holding NV",
-        "weight_pct": 2.781434,
-        "unrealized_return_pct": 4.540965,
-        "contribution_pct": 0.107812,
-        "k9": 62.27686727489466,
-        "position_level": 6,
+        "weight_pct": 2.811429,
+        "unrealized_return_pct": 4.454462,
+        "contribution_pct": 0.105668,
+        "k9": 97.5219,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 2.78%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 2.81%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+4.54%），對整體的拖累也不重。 K9 62.3 還沒壞。"
+        "logic_note": "回撤有限（+4.45%），對整體的拖累也不重。 K9 97.5 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "AVGO",
         "name": "Broadcom Inc",
-        "weight_pct": 0.300603,
-        "unrealized_return_pct": 1.678658,
-        "contribution_pct": 0.004429,
-        "k9": 83.7530212619422,
-        "position_level": 8,
+        "weight_pct": 0.297462,
+        "unrealized_return_pct": -0.539568,
+        "contribution_pct": -0.001422,
+        "k9": 99.3362,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
         "level_band": "高位階",
@@ -1722,53 +1794,53 @@
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.30%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+1.68%），對整體的拖累也不重。 K9 83.8 還沒壞。"
+        "logic_note": "回撤有限（-0.54%），對整體的拖累也不重。 K9 99.3 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "BRK/B",
         "name": "Berkshire Hathaway Inc",
-        "weight_pct": 0.872829,
-        "unrealized_return_pct": -1.588834,
-        "contribution_pct": -0.012575,
-        "k9": 25.434016658915557,
-        "position_level": 3,
+        "weight_pct": 0.871648,
+        "unrealized_return_pct": -2.851052,
+        "contribution_pct": -0.022545,
+        "k9": 44.4879,
+        "position_level": 5,
         "theme_id": "financial",
         "theme_label": "金融",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.87%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.59%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-2.85%），對整體的拖累也不重。 K9 44.5 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "CIEN",
         "name": "Ciena Corp",
-        "weight_pct": 0.683545,
-        "unrealized_return_pct": 15.603998,
-        "contribution_pct": 0.082332,
-        "k9": 65.46251241070469,
-        "position_level": 6,
+        "weight_pct": 0.684905,
+        "unrealized_return_pct": 14.503397,
+        "contribution_pct": 0.07646,
+        "k9": 95.8939,
+        "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.68%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+15.60%），對整體的拖累也不重。 K9 65.5 還沒壞。"
+        "logic_note": "回撤有限（+14.50%），對整體的拖累也不重。 K9 95.9 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "CSCO",
         "name": "Cisco Systems Inc",
-        "weight_pct": 0.609126,
-        "unrealized_return_pct": 3.018486,
-        "contribution_pct": 0.015926,
-        "k9": 83.00106860914569,
-        "position_level": 8,
+        "weight_pct": 0.609657,
+        "unrealized_return_pct": 1.923461,
+        "contribution_pct": 0.01014,
+        "k9": 94.7519,
+        "position_level": 9,
         "theme_id": "other",
         "theme_label": "其他",
         "level_band": "高位階",
@@ -1776,197 +1848,197 @@
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.61%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+3.02%），對整體的拖累也不重。 K9 83.0 還沒壞。"
+        "logic_note": "回撤有限（+1.92%），對整體的拖累也不重。 K9 94.8 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "CVX",
         "name": "Chevron Corp",
-        "weight_pct": 0.264529,
-        "unrealized_return_pct": -10.523515,
-        "contribution_pct": -0.027763,
-        "k9": 15.047155419613793,
-        "position_level": 2,
+        "weight_pct": 0.267489,
+        "unrealized_return_pct": -10.561551,
+        "contribution_pct": -0.027839,
+        "k9": 25.4039,
+        "position_level": 3,
         "theme_id": "energy",
         "theme_label": "能源",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "衛星小倉",
-        "size_note": "衛星小倉，權重 0.26%，和這個角色大致相符。",
-        "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -10.52%，報酬貢獻 -0.03%。短線位階也偏弱，原來的持有理由要重新對過。"
+        "size_note": "衛星小倉，權重 0.27%，和這個角色大致相符。",
+        "logic_status": "需重新確認",
+        "logic_note": "報酬 -10.56%、貢獻 -0.03%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "ETN",
         "name": "Eaton Corp PLC",
-        "weight_pct": 0.852501,
-        "unrealized_return_pct": -3.880929,
-        "contribution_pct": -0.030715,
-        "k9": 37.66749189626707,
-        "position_level": 4,
+        "weight_pct": 0.863281,
+        "unrealized_return_pct": -3.78364,
+        "contribution_pct": -0.02992,
+        "k9": 83.4023,
+        "position_level": 8,
         "theme_id": "other",
         "theme_label": "其他",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.85%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -3.88%、貢獻 -0.03%，還沒失控，但理由不夠強到可以加碼。"
+        "size_note": "一般部位，權重 0.86%，和這個角色大致相符。",
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-3.78%），對整體的拖累也不重。 K9 83.4 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "GOOGL",
         "name": "Alphabet Inc",
-        "weight_pct": 7.58706,
-        "unrealized_return_pct": -1.295514,
-        "contribution_pct": -0.088862,
-        "k9": 33.31901604960564,
-        "position_level": 3,
+        "weight_pct": 7.575161,
+        "unrealized_return_pct": -2.582549,
+        "contribution_pct": -0.176992,
+        "k9": 63.8584,
+        "position_level": 6,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "核心重倉",
-        "size_note": "核心重倉，權重 7.59%，和這個角色大致相符。",
+        "size_note": "核心重倉，權重 7.58%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.30%、貢獻 -0.09%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -2.58%、貢獻 -0.18%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "ISRG",
         "name": "Intuitive Surgical Inc",
-        "weight_pct": 3.028183,
-        "unrealized_return_pct": -6.883731,
-        "contribution_pct": -0.199764,
-        "k9": 37.6327474188389,
-        "position_level": 4,
+        "weight_pct": 3.029252,
+        "unrealized_return_pct": -7.920936,
+        "contribution_pct": -0.229668,
+        "k9": 49.9683,
+        "position_level": 5,
         "theme_id": "health",
         "theme_label": "醫療",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "主力部位",
         "size_note": "主力部位，權重 3.03%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -6.88%、貢獻 -0.20%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -7.92%、貢獻 -0.23%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "JNJ",
         "name": "Johnson & Johnson",
-        "weight_pct": 0.872744,
-        "unrealized_return_pct": -1.598269,
-        "contribution_pct": -0.012649,
-        "k9": 15.71152638867972,
+        "weight_pct": 0.875294,
+        "unrealized_return_pct": -2.444711,
+        "contribution_pct": -0.019332,
+        "k9": 14.3197,
         "position_level": 2,
         "theme_id": "health",
         "theme_label": "醫療",
         "level_band": "低位階",
         "level_note": "低位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.87%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 0.88%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.60%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -2.44%、貢獻 -0.02%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "JPM",
         "name": "JPMorgan Chase & Co",
-        "weight_pct": 0.278474,
-        "unrealized_return_pct": -5.806266,
-        "contribution_pct": -0.015318,
-        "k9": 21.039368430398017,
-        "position_level": 2,
+        "weight_pct": 0.279293,
+        "unrealized_return_pct": -6.614708,
+        "contribution_pct": -0.017436,
+        "k9": 42.5864,
+        "position_level": 4,
         "theme_id": "financial",
         "theme_label": "金融",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.28%，和這個角色大致相符。",
-        "logic_status": "需重新確認",
-        "logic_note": "報酬 -5.81%、貢獻 -0.02%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_status": "邏輯仍在",
+        "logic_note": "回撤有限（-6.61%），對整體的拖累也不重。 K9 42.6 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "LLY",
         "name": "Eli Lilly & Co",
-        "weight_pct": 3.956493,
-        "unrealized_return_pct": -4.403155,
-        "contribution_pct": -0.162617,
-        "k9": 12.570128998303543,
-        "position_level": 2,
+        "weight_pct": 3.982572,
+        "unrealized_return_pct": -4.878519,
+        "contribution_pct": -0.180021,
+        "k9": 7.1686,
+        "position_level": 1,
         "theme_id": "health",
         "theme_label": "醫療",
         "level_band": "低位階",
         "level_note": "低位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 3.96%，和這個角色大致相符。",
+        "size_note": "主力部位，權重 3.98%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -4.40%、貢獻 -0.16%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -4.88%、貢獻 -0.18%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "META",
         "name": "Meta Platforms Inc",
-        "weight_pct": 1.219781,
-        "unrealized_return_pct": 3.149897,
-        "contribution_pct": 0.033239,
-        "k9": 75.3694915359453,
-        "position_level": 7,
+        "weight_pct": 1.222483,
+        "unrealized_return_pct": 2.190802,
+        "contribution_pct": 0.023099,
+        "k9": 88.4866,
+        "position_level": 8,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 1.22%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+3.15%），對整體的拖累也不重。 K9 75.4 還沒壞。"
+        "logic_note": "回撤有限（+2.19%），對整體的拖累也不重。 K9 88.5 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "MPC",
         "name": "Marathon Petroleum Corp",
-        "weight_pct": 1.556448,
-        "unrealized_return_pct": -24.790404,
-        "contribution_pct": -0.457806,
-        "k9": 29.59597792418938,
-        "position_level": 3,
+        "weight_pct": 1.560019,
+        "unrealized_return_pct": -25.483899,
+        "contribution_pct": -0.470214,
+        "k9": 48.6909,
+        "position_level": 5,
         "theme_id": "energy",
         "theme_label": "能源",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中位階",
+        "level_note": "中位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 1.56%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -24.79%，報酬貢獻 -0.46%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -25.48%，報酬貢獻 -0.47%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "MSFT",
         "name": "Microsoft Corp",
-        "weight_pct": 5.87747,
-        "unrealized_return_pct": -9.633906,
-        "contribution_pct": -0.559144,
-        "k9": 16.13686790147674,
-        "position_level": 2,
+        "weight_pct": 5.901225,
+        "unrealized_return_pct": -10.310889,
+        "contribution_pct": -0.597928,
+        "k9": 34.7025,
+        "position_level": 4,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "核心重倉",
-        "size_note": "核心重倉，權重 5.88%，和這個角色大致相符。",
+        "size_note": "核心重倉 權重 5.90% 仍是負報酬，部位偏大。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -9.63%，報酬貢獻 -0.56%。短線位階也偏弱，原來的持有理由要重新對過。"
+        "logic_note": "未實現報酬 -10.31%，報酬貢獻 -0.60%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "MUR",
         "name": "Murphy Oil Corp",
-        "weight_pct": 0.568058,
-        "unrealized_return_pct": -35.951466,
-        "contribution_pct": -0.284535,
-        "k9": 11.010114575574915,
-        "position_level": 1,
+        "weight_pct": 0.574963,
+        "unrealized_return_pct": -35.917932,
+        "contribution_pct": -0.28403,
+        "k9": 18.3811,
+        "position_level": 2,
         "theme_id": "energy",
         "theme_label": "能源",
         "level_band": "低位階",
@@ -1974,89 +2046,89 @@
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.57%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -35.95%，報酬貢獻 -0.28%。短線位階也偏弱，原來的持有理由要重新對過。"
+        "logic_note": "未實現報酬 -35.92%，報酬貢獻 -0.28%。短線位階也偏弱，原來的持有理由要重新對過。"
       },
       {
         "market": "US",
         "symbol": "NOC",
         "name": "Northrop Grumman Corp",
-        "weight_pct": 0.274018,
-        "unrealized_return_pct": -7.313881,
-        "contribution_pct": -0.019295,
-        "k9": 33.19181207937319,
-        "position_level": 3,
+        "weight_pct": 0.279024,
+        "unrealized_return_pct": -6.704636,
+        "contribution_pct": -0.017673,
+        "k9": 36.5731,
+        "position_level": 4,
         "theme_id": "other",
         "theme_label": "其他",
         "level_band": "中低位階",
         "level_note": "中低位階",
         "size_tier": "衛星小倉",
-        "size_note": "衛星小倉，權重 0.27%，和這個角色大致相符。",
+        "size_note": "衛星小倉，權重 0.28%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -7.31%、貢獻 -0.02%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -6.70%、貢獻 -0.02%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "NVDA",
         "name": "NVIDIA Corp",
-        "weight_pct": 9.272448,
-        "unrealized_return_pct": -23.50276,
-        "contribution_pct": -2.542165,
-        "k9": 39.84779327714834,
-        "position_level": 4,
+        "weight_pct": 9.05545,
+        "unrealized_return_pct": -26.15103,
+        "contribution_pct": -2.826211,
+        "k9": 96.5858,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "核心重倉",
-        "size_note": "核心重倉 權重 9.27% 仍是負報酬，部位偏大。",
+        "size_note": "核心重倉 權重 9.06% 仍是負報酬，部位偏大。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -23.50%，報酬貢獻 -2.54%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -26.15%，報酬貢獻 -2.83%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "NVT",
         "name": "nVent Electric PLC",
-        "weight_pct": 0.346405,
-        "unrealized_return_pct": 17.171106,
-        "contribution_pct": 0.0453,
-        "k9": 58.75511438699857,
-        "position_level": 6,
+        "weight_pct": 0.354182,
+        "unrealized_return_pct": 18.42526,
+        "contribution_pct": 0.048567,
+        "k9": 79.8423,
+        "position_level": 8,
         "theme_id": "other",
         "theme_label": "其他",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.35%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+17.17%），對整體的拖累也不重。 K9 58.8 還沒壞。"
+        "logic_note": "回撤有限（+18.43%），對整體的拖累也不重。 K9 79.8 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "OXY",
         "name": "Occidental Petroleum Corp",
-        "weight_pct": 2.911155,
-        "unrealized_return_pct": -17.941539,
-        "contribution_pct": -0.567986,
-        "k9": 13.21345119608088,
+        "weight_pct": 2.939003,
+        "unrealized_return_pct": -18.108846,
+        "contribution_pct": -0.572801,
+        "k9": 20.7078,
         "position_level": 2,
         "theme_id": "energy",
         "theme_label": "能源",
         "level_band": "低位階",
         "level_note": "低位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位 權重 2.91% 跌幅已深，權重和虧損不對稱。",
+        "size_note": "主力部位 權重 2.94% 跌幅已深，權重和虧損不對稱。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -17.94%，報酬貢獻 -0.57%。短線位階也偏弱，原來的持有理由要重新對過。"
+        "logic_note": "未實現報酬 -18.11%，報酬貢獻 -0.57%。短線位階也偏弱，原來的持有理由要重新對過。"
       },
       {
         "market": "US",
         "symbol": "PANW",
         "name": "Palo Alto Networks Inc",
-        "weight_pct": 0.602614,
-        "unrealized_return_pct": 1.916776,
-        "contribution_pct": 0.010113,
-        "k9": 60.884829893643456,
-        "position_level": 6,
+        "weight_pct": 0.598601,
+        "unrealized_return_pct": 0.07494,
+        "contribution_pct": 0.000395,
+        "k9": 74.8971,
+        "position_level": 7,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
         "level_band": "中高位階",
@@ -2064,71 +2136,71 @@
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.60%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+1.92%），對整體的拖累也不重。 K9 60.9 還沒壞。"
+        "logic_note": "回撤有限（+0.07%），對整體的拖累也不重。 K9 74.9 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "PARR",
         "name": "Par Pacific Holdings Inc",
-        "weight_pct": 0.441715,
-        "unrealized_return_pct": -25.295074,
-        "contribution_pct": -0.133464,
-        "k9": 36.22318705566911,
-        "position_level": 4,
+        "weight_pct": 0.437677,
+        "unrealized_return_pct": -26.828537,
+        "contribution_pct": -0.141436,
+        "k9": 56.6695,
+        "position_level": 6,
         "theme_id": "energy",
         "theme_label": "能源",
-        "level_band": "中低位階",
-        "level_note": "中低位階",
+        "level_band": "中高位階",
+        "level_note": "中高位階",
         "size_tier": "衛星小倉",
         "size_note": "衛星小倉，權重 0.44%，和這個角色大致相符。",
         "logic_status": "邏輯轉弱",
-        "logic_note": "未實現報酬 -25.30%，報酬貢獻 -0.13%。拖累已經不小，不能只用長線故事帶過。"
+        "logic_note": "未實現報酬 -26.83%，報酬貢獻 -0.14%。拖累已經不小，不能只用長線故事帶過。"
       },
       {
         "market": "US",
         "symbol": "PLTR",
         "name": "Palantir Technologies Inc",
-        "weight_pct": 0.622208,
-        "unrealized_return_pct": 5.230746,
-        "contribution_pct": 0.027599,
-        "k9": 61.26399717815038,
-        "position_level": 6,
+        "weight_pct": 0.610674,
+        "unrealized_return_pct": 2.093325,
+        "contribution_pct": 0.011036,
+        "k9": 94.965,
+        "position_level": 9,
         "theme_id": "ai",
         "theme_label": "AI 與科技",
-        "level_band": "中高位階",
-        "level_note": "中高位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "一般部位",
-        "size_note": "一般部位，權重 0.62%，和這個角色大致相符。",
+        "size_note": "一般部位，權重 0.61%，和這個角色大致相符。",
         "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（+5.23%），對整體的拖累也不重。 K9 61.3 還沒壞。"
+        "logic_note": "回撤有限（+2.09%），對整體的拖累也不重。 K9 95.0 還沒壞。"
       },
       {
         "market": "US",
         "symbol": "TSM",
         "name": "Taiwan Semiconductor Manufactu",
-        "weight_pct": 4.876516,
-        "unrealized_return_pct": -2.971954,
-        "contribution_pct": -0.133288,
-        "k9": 45.13465554614812,
-        "position_level": 5,
+        "weight_pct": 4.842834,
+        "unrealized_return_pct": -4.749142,
+        "contribution_pct": -0.212812,
+        "k9": 98.1491,
+        "position_level": 9,
         "theme_id": "semi",
         "theme_label": "半導體",
-        "level_band": "中位階",
-        "level_note": "中位階",
+        "level_band": "高位階",
+        "level_note": "高位階",
         "size_tier": "主力部位",
-        "size_note": "主力部位，權重 4.88%，和這個角色大致相符。",
-        "logic_status": "邏輯仍在",
-        "logic_note": "回撤有限（-2.97%），對整體的拖累也不重。 K9 45.1 還沒壞。"
+        "size_note": "主力部位，權重 4.84%，和這個角色大致相符。",
+        "logic_status": "需重新確認",
+        "logic_note": "報酬 -4.75%、貢獻 -0.21%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "V",
         "name": "Visa Inc",
-        "weight_pct": 0.585291,
-        "unrealized_return_pct": -1.013141,
-        "contribution_pct": -0.005346,
-        "k9": 32.7902780686325,
-        "position_level": 3,
+        "weight_pct": 0.588679,
+        "unrealized_return_pct": -1.583733,
+        "contribution_pct": -0.008349,
+        "k9": 38.2994,
+        "position_level": 4,
         "theme_id": "financial",
         "theme_label": "金融",
         "level_band": "中低位階",
@@ -2136,25 +2208,25 @@
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.59%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -1.01%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -1.58%、貢獻 -0.01%，還沒失控，但理由不夠強到可以加碼。"
       },
       {
         "market": "US",
         "symbol": "XOM",
         "name": "ExxonMobil Holdings Corp",
-        "weight_pct": 0.587647,
-        "unrealized_return_pct": -0.614334,
-        "contribution_pct": -0.003241,
-        "k9": 15.500148730016553,
-        "position_level": 2,
+        "weight_pct": 0.592773,
+        "unrealized_return_pct": -0.899281,
+        "contribution_pct": -0.004741,
+        "k9": 23.153,
+        "position_level": 3,
         "theme_id": "energy",
         "theme_label": "能源",
-        "level_band": "低位階",
-        "level_note": "低位階",
+        "level_band": "中低位階",
+        "level_note": "中低位階",
         "size_tier": "一般部位",
         "size_note": "一般部位，權重 0.59%，和這個角色大致相符。",
         "logic_status": "需重新確認",
-        "logic_note": "報酬 -0.61%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
+        "logic_note": "報酬 -0.90%、貢獻 -0.00%，還沒失控，但理由不夠強到可以加碼。"
       }
     ],
     "ranks": {
@@ -2163,241 +2235,241 @@
           "market": "US",
           "symbol": "NVDA",
           "name": "NVIDIA Corp",
-          "weight_pct": 9.272448,
-          "unrealized_return_pct": -23.50276,
-          "contribution_pct": -2.542165,
-          "k9": 39.84779327714834,
-          "reason": "未實現報酬 -23.50%，報酬貢獻 -2.54%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 9.05545,
+          "unrealized_return_pct": -26.15103,
+          "contribution_pct": -2.826211,
+          "k9": 96.5858,
+          "reason": "未實現報酬 -26.15%，報酬貢獻 -2.83%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00631L",
           "name": "元大台灣50正2",
-          "weight_pct": 5.412123,
-          "unrealized_return_pct": -29.155476,
-          "contribution_pct": -1.987548,
-          "k9": 29.609917923217022,
-          "reason": "未實現報酬 -29.16%，報酬貢獻 -1.99%，已到要拿出來做調節四問的門檻。"
-        },
-        {
-          "market": "TW",
-          "symbol": "00911",
-          "name": "兆豐洲際半導體",
-          "weight_pct": 2.233378,
-          "unrealized_return_pct": -24.250303,
-          "contribution_pct": -0.63802,
-          "k9": 49.74891027009783,
-          "reason": "未實現報酬 -24.25%，報酬貢獻 -0.64%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 5.465988,
+          "unrealized_return_pct": -29.429051,
+          "contribution_pct": -2.00895,
+          "k9": 71.1679,
+          "reason": "未實現報酬 -29.43%，報酬貢獻 -2.01%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "AMD",
           "name": "Advanced Micro Devices Inc",
-          "weight_pct": 8.165685,
-          "unrealized_return_pct": -7.931258,
-          "contribution_pct": -0.627709,
-          "k9": 59.25486348173384,
-          "reason": "未實現報酬 -7.93%，報酬貢獻 -0.63%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 7.909111,
+          "unrealized_return_pct": -11.84864,
+          "contribution_pct": -0.936952,
+          "k9": 97.9379,
+          "reason": "未實現報酬 -11.85%，報酬貢獻 -0.94%，已到要拿出來做調節四問的門檻。"
         },
         {
-          "market": "US",
-          "symbol": "OXY",
-          "name": "Occidental Petroleum Corp",
-          "weight_pct": 2.911155,
-          "unrealized_return_pct": -17.941539,
-          "contribution_pct": -0.567986,
-          "k9": 13.21345119608088,
-          "reason": "未實現報酬 -17.94%，報酬貢獻 -0.57%，已到要拿出來做調節四問的門檻。"
+          "market": "TW",
+          "symbol": "00911",
+          "name": "兆豐洲際半導體",
+          "weight_pct": 2.255817,
+          "unrealized_return_pct": -24.528587,
+          "contribution_pct": -0.646166,
+          "k9": 93.8671,
+          "reason": "未實現報酬 -24.53%，報酬貢獻 -0.65%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "MSFT",
           "name": "Microsoft Corp",
-          "weight_pct": 5.87747,
-          "unrealized_return_pct": -9.633906,
-          "contribution_pct": -0.559144,
-          "k9": 16.13686790147674,
-          "reason": "未實現報酬 -9.63%，報酬貢獻 -0.56%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 5.901225,
+          "unrealized_return_pct": -10.310889,
+          "contribution_pct": -0.597928,
+          "k9": 34.7025,
+          "reason": "未實現報酬 -10.31%，報酬貢獻 -0.60%，已到要拿出來做調節四問的門檻。"
+        },
+        {
+          "market": "US",
+          "symbol": "OXY",
+          "name": "Occidental Petroleum Corp",
+          "weight_pct": 2.939003,
+          "unrealized_return_pct": -18.108846,
+          "contribution_pct": -0.572801,
+          "k9": 20.7078,
+          "reason": "未實現報酬 -18.11%，報酬貢獻 -0.57%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "MPC",
           "name": "Marathon Petroleum Corp",
-          "weight_pct": 1.556448,
-          "unrealized_return_pct": -24.790404,
-          "contribution_pct": -0.457806,
-          "k9": 29.59597792418938,
-          "reason": "未實現報酬 -24.79%，報酬貢獻 -0.46%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 1.560019,
+          "unrealized_return_pct": -25.483899,
+          "contribution_pct": -0.470214,
+          "k9": 48.6909,
+          "reason": "未實現報酬 -25.48%，報酬貢獻 -0.47%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "0052",
           "name": "富邦科技",
-          "weight_pct": 2.661446,
-          "unrealized_return_pct": -14.039409,
-          "contribution_pct": -0.387885,
-          "k9": 33.170867291583036,
-          "reason": "未實現報酬 -14.04%，報酬貢獻 -0.39%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 2.687561,
+          "unrealized_return_pct": -14.411046,
+          "contribution_pct": -0.398829,
+          "k9": 77.5641,
+          "reason": "未實現報酬 -14.41%，報酬貢獻 -0.40%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "0050",
           "name": "元大台灣50",
-          "weight_pct": 2.495098,
-          "unrealized_return_pct": -14.137075,
-          "contribution_pct": -0.366588,
-          "k9": 32.225836118561894,
-          "reason": "未實現報酬 -14.14%，報酬貢獻 -0.37%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 2.518567,
+          "unrealized_return_pct": -14.544897,
+          "contribution_pct": -0.377812,
+          "k9": 74.2991,
+          "reason": "未實現報酬 -14.54%，報酬貢獻 -0.38%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00861",
           "name": "元大全球未來通訊",
-          "weight_pct": 2.288347,
-          "unrealized_return_pct": -14.874246,
-          "contribution_pct": -0.356806,
-          "k9": 44.760449141390986,
-          "reason": "未實現報酬 -14.87%，報酬貢獻 -0.36%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 2.313263,
+          "unrealized_return_pct": -15.094152,
+          "contribution_pct": -0.362448,
+          "k9": 93.5484,
+          "reason": "未實現報酬 -15.09%，報酬貢獻 -0.36%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "MUR",
           "name": "Murphy Oil Corp",
-          "weight_pct": 0.568058,
-          "unrealized_return_pct": -35.951466,
-          "contribution_pct": -0.284535,
-          "k9": 11.010114575574915,
-          "reason": "未實現報酬 -35.95%，報酬貢獻 -0.28%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.574963,
+          "unrealized_return_pct": -35.917932,
+          "contribution_pct": -0.28403,
+          "k9": 18.3811,
+          "reason": "未實現報酬 -35.92%，報酬貢獻 -0.28%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "0055",
           "name": "元大MSCI金融",
-          "weight_pct": 1.186893,
-          "unrealized_return_pct": -17.36141,
-          "contribution_pct": -0.22251,
-          "k9": 27.347804301301636,
-          "reason": "未實現報酬 -17.36%，報酬貢獻 -0.22%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 1.196961,
+          "unrealized_return_pct": -17.883257,
+          "contribution_pct": -0.229744,
+          "k9": 55.361,
+          "reason": "未實現報酬 -17.88%，報酬貢獻 -0.23%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "APLD",
           "name": "Applied Digital Corp",
-          "weight_pct": 0.102623,
-          "unrealized_return_pct": -62.780831,
-          "contribution_pct": -0.15447,
-          "k9": 20.682192555479947,
-          "reason": "未實現報酬 -62.78%，報酬貢獻 -0.15%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.107342,
+          "unrealized_return_pct": -61.506321,
+          "contribution_pct": -0.151207,
+          "k9": 37.2449,
+          "reason": "未實現報酬 -61.51%，報酬貢獻 -0.15%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00919",
           "name": "群益台灣精選高息",
-          "weight_pct": 0.764015,
-          "unrealized_return_pct": -17.622423,
-          "contribution_pct": -0.145846,
-          "k9": 34.25434558095805,
-          "reason": "未實現報酬 -17.62%，報酬貢獻 -0.15%，已到要拿出來做調節四問的門檻。"
-        },
-        {
-          "market": "TW",
-          "symbol": "00878",
-          "name": "國泰永續高股息",
-          "weight_pct": 0.746935,
-          "unrealized_return_pct": -16.926303,
-          "contribution_pct": -0.135806,
-          "k9": 29.921978020030206,
-          "reason": "未實現報酬 -16.93%，報酬貢獻 -0.14%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.770907,
+          "unrealized_return_pct": -18.08235,
+          "contribution_pct": -0.149979,
+          "k9": 51.145,
+          "reason": "未實現報酬 -18.08%，報酬貢獻 -0.15%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "US",
           "symbol": "PARR",
           "name": "Par Pacific Holdings Inc",
-          "weight_pct": 0.441715,
-          "unrealized_return_pct": -25.295074,
-          "contribution_pct": -0.133464,
-          "k9": 36.22318705566911,
-          "reason": "未實現報酬 -25.30%，報酬貢獻 -0.13%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.437677,
+          "unrealized_return_pct": -26.828537,
+          "contribution_pct": -0.141436,
+          "k9": 56.6695,
+          "reason": "未實現報酬 -26.83%，報酬貢獻 -0.14%，已到要拿出來做調節四問的門檻。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00878",
+          "name": "國泰永續高股息",
+          "weight_pct": 0.754017,
+          "unrealized_return_pct": -17.313788,
+          "contribution_pct": -0.139152,
+          "k9": 62.8571,
+          "reason": "未實現報酬 -17.31%，報酬貢獻 -0.14%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "0056",
           "name": "元大高股息",
-          "weight_pct": 0.577905,
-          "unrealized_return_pct": -19.634622,
-          "contribution_pct": -0.125993,
-          "k9": 34.87754508197366,
-          "reason": "未實現報酬 -19.63%，報酬貢獻 -0.13%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.583306,
+          "unrealized_return_pct": -20.034671,
+          "contribution_pct": -0.128803,
+          "k9": 62.2575,
+          "reason": "未實現報酬 -20.03%，報酬貢獻 -0.13%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00913",
           "name": "兆豐台灣晶圓製造",
-          "weight_pct": 0.06934,
-          "unrealized_return_pct": -24.893488,
-          "contribution_pct": -0.020508,
-          "k9": 39.132101756686275,
-          "reason": "未實現報酬 -24.89%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.06991,
+          "unrealized_return_pct": -25.433526,
+          "contribution_pct": -0.021016,
+          "k9": 71.7703,
+          "reason": "未實現報酬 -25.43%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00935",
           "name": "野村臺灣新科技50",
-          "weight_pct": 0.059536,
-          "unrealized_return_pct": -23.368349,
-          "contribution_pct": -0.016201,
-          "k9": 35.33630268687964,
-          "reason": "未實現報酬 -23.37%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.060065,
+          "unrealized_return_pct": -23.825888,
+          "contribution_pct": -0.016558,
+          "k9": 73.6842,
+          "reason": "未實現報酬 -23.83%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00927",
           "name": "群益半導體收益",
-          "weight_pct": 0.048094,
-          "unrealized_return_pct": -25.72625,
-          "contribution_pct": -0.014865,
-          "k9": 40.612550739791395,
-          "reason": "未實現報酬 -25.73%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
-        },
-        {
-          "market": "TW",
-          "symbol": "00947",
-          "name": "台新臺灣IC設計",
-          "weight_pct": 0.025464,
-          "unrealized_return_pct": -30.53528,
-          "contribution_pct": -0.009989,
-          "k9": 47.230395282445215,
-          "reason": "未實現報酬 -30.54%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.048413,
+          "unrealized_return_pct": -26.373626,
+          "contribution_pct": -0.015284,
+          "k9": 76.6839,
+          "reason": "未實現報酬 -26.37%，報酬貢獻 -0.02%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00894",
           "name": "中信小資高價30",
-          "weight_pct": 0.025837,
-          "unrealized_return_pct": -29.866357,
-          "contribution_pct": -0.009818,
-          "k9": 39.28308032358635,
-          "reason": "未實現報酬 -29.87%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.025742,
+          "unrealized_return_pct": -31.490385,
+          "contribution_pct": -0.010428,
+          "k9": 69.5238,
+          "reason": "未實現報酬 -31.49%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
-          "symbol": "00728",
-          "name": "第一金工業30",
-          "weight_pct": 0.01386,
-          "unrealized_return_pct": -27.379784,
-          "contribution_pct": -0.004663,
-          "k9": 39.88152160633377,
-          "reason": "未實現報酬 -27.38%，報酬貢獻 -0.00%，已到要拿出來做調節四問的門檻。"
+          "symbol": "00947",
+          "name": "台新臺灣IC設計",
+          "weight_pct": 0.025561,
+          "unrealized_return_pct": -31.476998,
+          "contribution_pct": -0.010349,
+          "k9": 71.9852,
+          "reason": "未實現報酬 -31.48%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
         },
         {
           "market": "TW",
           "symbol": "00735",
           "name": "國泰臺韓科技",
-          "weight_pct": 0.014574,
-          "unrealized_return_pct": -26.063348,
-          "contribution_pct": -0.004584,
-          "k9": 35.819000711582994,
-          "reason": "未實現報酬 -26.06%，報酬貢獻 -0.00%，已到要拿出來做調節四問的門檻。"
+          "weight_pct": 0.014452,
+          "unrealized_return_pct": -28.251121,
+          "contribution_pct": -0.005015,
+          "k9": 70.0,
+          "reason": "未實現報酬 -28.25%，報酬貢獻 -0.01%，已到要拿出來做調節四問的門檻。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00728",
+          "name": "第一金工業30",
+          "weight_pct": 0.01391,
+          "unrealized_return_pct": -28.372093,
+          "contribution_pct": -0.004856,
+          "k9": 38.9147,
+          "reason": "未實現報酬 -28.37%，報酬貢獻 -0.00%，已到要拿出來做調節四問的門檻。"
         }
       ],
       "high_level": [
@@ -2405,119 +2477,529 @@
           "market": "US",
           "symbol": "AVGO",
           "name": "Broadcom Inc",
-          "weight_pct": 0.300603,
-          "unrealized_return_pct": 1.678658,
-          "contribution_pct": 0.004429,
-          "k9": 83.7530212619422,
-          "reason": "K9 83.8，未實現報酬 +1.68%，位階偏高，加碼不划算。"
+          "weight_pct": 0.297462,
+          "unrealized_return_pct": -0.539568,
+          "contribution_pct": -0.001422,
+          "k9": 99.3362,
+          "reason": "K9 99.3，未實現報酬 -0.54%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00886",
+          "name": "永豐美國科技",
+          "weight_pct": 0.707681,
+          "unrealized_return_pct": 0.20463,
+          "contribution_pct": 0.001274,
+          "k9": 98.8141,
+          "reason": "K9 98.8，未實現報酬 +0.20%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
-          "symbol": "CSCO",
-          "name": "Cisco Systems Inc",
-          "weight_pct": 0.609126,
-          "unrealized_return_pct": 3.018486,
-          "contribution_pct": 0.015926,
-          "k9": 83.00106860914569,
-          "reason": "K9 83.0，未實現報酬 +3.02%，位階偏高，加碼不划算。"
+          "symbol": "TSM",
+          "name": "Taiwan Semiconductor Manufactu",
+          "weight_pct": 4.842834,
+          "unrealized_return_pct": -4.749142,
+          "contribution_pct": -0.212812,
+          "k9": 98.1491,
+          "reason": "K9 98.1，未實現報酬 -4.75%，位階偏高，加碼不划算。"
         },
-        {
-          "market": "US",
-          "symbol": "META",
-          "name": "Meta Platforms Inc",
-          "weight_pct": 1.219781,
-          "unrealized_return_pct": 3.149897,
-          "contribution_pct": 0.033239,
-          "k9": 75.3694915359453,
-          "reason": "K9 75.4，未實現報酬 +3.15%，位階偏高，加碼不划算。"
-        },
-        {
-          "market": "US",
-          "symbol": "CIEN",
-          "name": "Ciena Corp",
-          "weight_pct": 0.683545,
-          "unrealized_return_pct": 15.603998,
-          "contribution_pct": 0.082332,
-          "k9": 65.46251241070469,
-          "reason": "K9 65.5，未實現報酬 +15.60%，位階偏高，加碼不划算。"
-        }
-      ],
-      "theme_no_edge": [
         {
           "market": "US",
           "symbol": "AMD",
           "name": "Advanced Micro Devices Inc",
-          "weight_pct": 8.165685,
-          "unrealized_return_pct": -7.931258,
-          "contribution_pct": -0.627709,
-          "k9": 59.25486348173384,
-          "reason": "題材是半導體，K9 59.3 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 7.909111,
+          "unrealized_return_pct": -11.84864,
+          "contribution_pct": -0.936952,
+          "k9": 97.9379,
+          "reason": "K9 97.9，未實現報酬 -11.85%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
           "symbol": "ASML",
           "name": "ASML Holding NV",
-          "weight_pct": 2.781434,
-          "unrealized_return_pct": 4.540965,
-          "contribution_pct": 0.107812,
-          "k9": 62.27686727489466,
-          "reason": "題材是半導體，K9 62.3 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 2.811429,
+          "unrealized_return_pct": 4.454462,
+          "contribution_pct": 0.105668,
+          "k9": 97.5219,
+          "reason": "K9 97.5，未實現報酬 +4.45%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
-          "symbol": "META",
-          "name": "Meta Platforms Inc",
-          "weight_pct": 1.219781,
-          "unrealized_return_pct": 3.149897,
-          "contribution_pct": 0.033239,
-          "k9": 75.3694915359453,
-          "reason": "題材是AI 與科技，K9 75.4 已離開低檔，現在的風險報酬不佔便宜。"
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight_pct": 9.05545,
+          "unrealized_return_pct": -26.15103,
+          "contribution_pct": -2.826211,
+          "k9": 96.5858,
+          "reason": "K9 96.6，未實現報酬 -26.15%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
           "symbol": "CIEN",
           "name": "Ciena Corp",
-          "weight_pct": 0.683545,
-          "unrealized_return_pct": 15.603998,
-          "contribution_pct": 0.082332,
-          "k9": 65.46251241070469,
-          "reason": "題材是AI 與科技，K9 65.5 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 0.684905,
+          "unrealized_return_pct": 14.503397,
+          "contribution_pct": 0.07646,
+          "k9": 95.8939,
+          "reason": "K9 95.9，未實現報酬 +14.50%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
           "symbol": "PLTR",
           "name": "Palantir Technologies Inc",
-          "weight_pct": 0.622208,
-          "unrealized_return_pct": 5.230746,
-          "contribution_pct": 0.027599,
-          "k9": 61.26399717815038,
-          "reason": "題材是AI 與科技，K9 61.3 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 0.610674,
+          "unrealized_return_pct": 2.093325,
+          "contribution_pct": 0.011036,
+          "k9": 94.965,
+          "reason": "K9 95.0，未實現報酬 +2.09%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "US",
+          "symbol": "CSCO",
+          "name": "Cisco Systems Inc",
+          "weight_pct": 0.609657,
+          "unrealized_return_pct": 1.923461,
+          "contribution_pct": 0.01014,
+          "k9": 94.7519,
+          "reason": "K9 94.8，未實現報酬 +1.92%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00911",
+          "name": "兆豐洲際半導體",
+          "weight_pct": 2.255817,
+          "unrealized_return_pct": -24.528587,
+          "contribution_pct": -0.646166,
+          "k9": 93.8671,
+          "reason": "K9 93.9，未實現報酬 -24.53%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00861",
+          "name": "元大全球未來通訊",
+          "weight_pct": 2.313263,
+          "unrealized_return_pct": -15.094152,
+          "contribution_pct": -0.362448,
+          "k9": 93.5484,
+          "reason": "K9 93.5，未實現報酬 -15.09%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "US",
+          "symbol": "META",
+          "name": "Meta Platforms Inc",
+          "weight_pct": 1.222483,
+          "unrealized_return_pct": 2.190802,
+          "contribution_pct": 0.023099,
+          "k9": 88.4866,
+          "reason": "K9 88.5，未實現報酬 +2.19%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "US",
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight_pct": 3.588943,
+          "unrealized_return_pct": 0.000833,
+          "contribution_pct": 2.6e-05,
+          "k9": 86.6875,
+          "reason": "K9 86.7，未實現報酬 +0.00%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00961",
+          "name": "FT臺灣永續高息",
+          "weight_pct": 0.045974,
+          "unrealized_return_pct": -0.391389,
+          "contribution_pct": -0.000159,
+          "k9": 86.5979,
+          "reason": "K9 86.6，未實現報酬 -0.39%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00875",
+          "name": "國泰網路資安",
+          "weight_pct": 0.522519,
+          "unrealized_return_pct": 1.651731,
+          "contribution_pct": 0.007483,
+          "k9": 84.0001,
+          "reason": "K9 84.0，未實現報酬 +1.65%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "US",
+          "symbol": "ETN",
+          "name": "Eaton Corp PLC",
+          "weight_pct": 0.863281,
+          "unrealized_return_pct": -3.78364,
+          "contribution_pct": -0.02992,
+          "k9": 83.4023,
+          "reason": "K9 83.4，未實現報酬 -3.78%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00938",
+          "name": "凱基優選30",
+          "weight_pct": 0.425873,
+          "unrealized_return_pct": -14.069619,
+          "contribution_pct": -0.061456,
+          "k9": 83.1731,
+          "reason": "K9 83.2，未實現報酬 -14.07%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "2330",
+          "name": "台積電",
+          "weight_pct": 0.188143,
+          "unrealized_return_pct": 3.838485,
+          "contribution_pct": 0.00613,
+          "k9": 80.4878,
+          "reason": "K9 80.5，未實現報酬 +3.84%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "US",
+          "symbol": "NVT",
+          "name": "nVent Electric PLC",
+          "weight_pct": 0.354182,
+          "unrealized_return_pct": 18.42526,
+          "contribution_pct": 0.048567,
+          "k9": 79.8423,
+          "reason": "K9 79.8，未實現報酬 +18.43%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "0052",
+          "name": "富邦科技",
+          "weight_pct": 2.687561,
+          "unrealized_return_pct": -14.411046,
+          "contribution_pct": -0.398829,
+          "k9": 77.5641,
+          "reason": "K9 77.6，未實現報酬 -14.41%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00927",
+          "name": "群益半導體收益",
+          "weight_pct": 0.048413,
+          "unrealized_return_pct": -26.373626,
+          "contribution_pct": -0.015284,
+          "k9": 76.6839,
+          "reason": "K9 76.7，未實現報酬 -26.37%，位階偏高，加碼不划算。"
         },
         {
           "market": "US",
           "symbol": "PANW",
           "name": "Palo Alto Networks Inc",
-          "weight_pct": 0.602614,
-          "unrealized_return_pct": 1.916776,
-          "contribution_pct": 0.010113,
-          "k9": 60.884829893643456,
-          "reason": "題材是AI 與科技，K9 60.9 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 0.598601,
+          "unrealized_return_pct": 0.07494,
+          "contribution_pct": 0.000395,
+          "k9": 74.8971,
+          "reason": "K9 74.9，未實現報酬 +0.07%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "0050",
+          "name": "元大台灣50",
+          "weight_pct": 2.518567,
+          "unrealized_return_pct": -14.544897,
+          "contribution_pct": -0.377812,
+          "k9": 74.2991,
+          "reason": "K9 74.3，未實現報酬 -14.54%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00935",
+          "name": "野村臺灣新科技50",
+          "weight_pct": 0.060065,
+          "unrealized_return_pct": -23.825888,
+          "contribution_pct": -0.016558,
+          "k9": 73.6842,
+          "reason": "K9 73.7，未實現報酬 -23.83%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00947",
+          "name": "台新臺灣IC設計",
+          "weight_pct": 0.025561,
+          "unrealized_return_pct": -31.476998,
+          "contribution_pct": -0.010349,
+          "k9": 71.9852,
+          "reason": "K9 72.0，未實現報酬 -31.48%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00913",
+          "name": "兆豐台灣晶圓製造",
+          "weight_pct": 0.06991,
+          "unrealized_return_pct": -25.433526,
+          "contribution_pct": -0.021016,
+          "k9": 71.7703,
+          "reason": "K9 71.8，未實現報酬 -25.43%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00631L",
+          "name": "元大台灣50正2",
+          "weight_pct": 5.465988,
+          "unrealized_return_pct": -29.429051,
+          "contribution_pct": -2.00895,
+          "k9": 71.1679,
+          "reason": "K9 71.2，未實現報酬 -29.43%，位階偏高，加碼不划算。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00735",
+          "name": "國泰臺韓科技",
+          "weight_pct": 0.014452,
+          "unrealized_return_pct": -28.251121,
+          "contribution_pct": -0.005015,
+          "k9": 70.0,
+          "reason": "K9 70.0，未實現報酬 -28.25%，位階偏高，加碼不划算。"
+        }
+      ],
+      "theme_no_edge": [
+        {
+          "market": "US",
+          "symbol": "NVDA",
+          "name": "NVIDIA Corp",
+          "weight_pct": 9.05545,
+          "unrealized_return_pct": -26.15103,
+          "contribution_pct": -2.826211,
+          "k9": 96.5858,
+          "reason": "題材是半導體，K9 96.6 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "AMD",
+          "name": "Advanced Micro Devices Inc",
+          "weight_pct": 7.909111,
+          "unrealized_return_pct": -11.84864,
+          "contribution_pct": -0.936952,
+          "k9": 97.9379,
+          "reason": "題材是半導體，K9 97.9 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "GOOGL",
+          "name": "Alphabet Inc",
+          "weight_pct": 7.575161,
+          "unrealized_return_pct": -2.582549,
+          "contribution_pct": -0.176992,
+          "k9": 63.8584,
+          "reason": "題材是AI 與科技，K9 63.9 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00631L",
+          "name": "元大台灣50正2",
+          "weight_pct": 5.465988,
+          "unrealized_return_pct": -29.429051,
+          "contribution_pct": -2.00895,
+          "k9": 71.1679,
+          "reason": "題材是槓桿，K9 71.2 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "TSM",
+          "name": "Taiwan Semiconductor Manufactu",
+          "weight_pct": 4.842834,
+          "unrealized_return_pct": -4.749142,
+          "contribution_pct": -0.212812,
+          "k9": 98.1491,
+          "reason": "題材是半導體，K9 98.1 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "AMZN",
+          "name": "Amazon.com Inc",
+          "weight_pct": 3.588943,
+          "unrealized_return_pct": 0.000833,
+          "contribution_pct": 2.6e-05,
+          "k9": 86.6875,
+          "reason": "題材是AI 與科技，K9 86.7 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "ASML",
+          "name": "ASML Holding NV",
+          "weight_pct": 2.811429,
+          "unrealized_return_pct": 4.454462,
+          "contribution_pct": 0.105668,
+          "k9": 97.5219,
+          "reason": "題材是半導體，K9 97.5 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "0052",
+          "name": "富邦科技",
+          "weight_pct": 2.687561,
+          "unrealized_return_pct": -14.411046,
+          "contribution_pct": -0.398829,
+          "k9": 77.5641,
+          "reason": "題材是AI 與科技，K9 77.6 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00861",
+          "name": "元大全球未來通訊",
+          "weight_pct": 2.313263,
+          "unrealized_return_pct": -15.094152,
+          "contribution_pct": -0.362448,
+          "k9": 93.5484,
+          "reason": "題材是AI 與科技，K9 93.5 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00911",
+          "name": "兆豐洲際半導體",
+          "weight_pct": 2.255817,
+          "unrealized_return_pct": -24.528587,
+          "contribution_pct": -0.646166,
+          "k9": 93.8671,
+          "reason": "題材是半導體，K9 93.9 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "META",
+          "name": "Meta Platforms Inc",
+          "weight_pct": 1.222483,
+          "unrealized_return_pct": 2.190802,
+          "contribution_pct": 0.023099,
+          "k9": 88.4866,
+          "reason": "題材是AI 與科技，K9 88.5 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00886",
+          "name": "永豐美國科技",
+          "weight_pct": 0.707681,
+          "unrealized_return_pct": 0.20463,
+          "contribution_pct": 0.001274,
+          "k9": 98.8141,
+          "reason": "題材是AI 與科技，K9 98.8 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "CIEN",
+          "name": "Ciena Corp",
+          "weight_pct": 0.684905,
+          "unrealized_return_pct": 14.503397,
+          "contribution_pct": 0.07646,
+          "k9": 95.8939,
+          "reason": "題材是AI 與科技，K9 95.9 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "PLTR",
+          "name": "Palantir Technologies Inc",
+          "weight_pct": 0.610674,
+          "unrealized_return_pct": 2.093325,
+          "contribution_pct": 0.011036,
+          "k9": 94.965,
+          "reason": "題材是AI 與科技，K9 95.0 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "US",
+          "symbol": "PANW",
+          "name": "Palo Alto Networks Inc",
+          "weight_pct": 0.598601,
+          "unrealized_return_pct": 0.07494,
+          "contribution_pct": 0.000395,
+          "k9": 74.8971,
+          "reason": "題材是AI 與科技，K9 74.9 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00875",
+          "name": "國泰網路資安",
+          "weight_pct": 0.522519,
+          "unrealized_return_pct": 1.651731,
+          "contribution_pct": 0.007483,
+          "k9": 84.0001,
+          "reason": "題材是AI 與科技，K9 84.0 已離開低檔，現在的風險報酬不佔便宜。"
         },
         {
           "market": "US",
           "symbol": "AVGO",
           "name": "Broadcom Inc",
-          "weight_pct": 0.300603,
-          "unrealized_return_pct": 1.678658,
-          "contribution_pct": 0.004429,
-          "k9": 83.7530212619422,
-          "reason": "題材是半導體，K9 83.8 已離開低檔，現在的風險報酬不佔便宜。"
+          "weight_pct": 0.297462,
+          "unrealized_return_pct": -0.539568,
+          "contribution_pct": -0.001422,
+          "k9": 99.3362,
+          "reason": "題材是半導體，K9 99.3 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "2330",
+          "name": "台積電",
+          "weight_pct": 0.188143,
+          "unrealized_return_pct": 3.838485,
+          "contribution_pct": 0.00613,
+          "k9": 80.4878,
+          "reason": "題材是半導體，K9 80.5 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00913",
+          "name": "兆豐台灣晶圓製造",
+          "weight_pct": 0.06991,
+          "unrealized_return_pct": -25.433526,
+          "contribution_pct": -0.021016,
+          "k9": 71.7703,
+          "reason": "題材是半導體，K9 71.8 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00935",
+          "name": "野村臺灣新科技50",
+          "weight_pct": 0.060065,
+          "unrealized_return_pct": -23.825888,
+          "contribution_pct": -0.016558,
+          "k9": 73.6842,
+          "reason": "題材是半導體，K9 73.7 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00927",
+          "name": "群益半導體收益",
+          "weight_pct": 0.048413,
+          "unrealized_return_pct": -26.373626,
+          "contribution_pct": -0.015284,
+          "k9": 76.6839,
+          "reason": "題材是半導體，K9 76.7 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00894",
+          "name": "中信小資高價30",
+          "weight_pct": 0.025742,
+          "unrealized_return_pct": -31.490385,
+          "contribution_pct": -0.010428,
+          "k9": 69.5238,
+          "reason": "題材是AI 與科技，K9 69.5 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00947",
+          "name": "台新臺灣IC設計",
+          "weight_pct": 0.025561,
+          "unrealized_return_pct": -31.476998,
+          "contribution_pct": -0.010349,
+          "k9": 71.9852,
+          "reason": "題材是半導體，K9 72.0 已離開低檔，現在的風險報酬不佔便宜。"
+        },
+        {
+          "market": "TW",
+          "symbol": "00735",
+          "name": "國泰臺韓科技",
+          "weight_pct": 0.014452,
+          "unrealized_return_pct": -28.251121,
+          "contribution_pct": -0.005015,
+          "k9": 70.0,
+          "reason": "題材是AI 與科技，K9 70.0 已離開低檔，現在的風險報酬不佔便宜。"
         }
       ],
       "paragraphs": [
         "報酬不如預期、要做調節四問的有 24 檔，門檻是未實現報酬不到 -15%，或報酬貢獻不到 -0.35%。",
-        "高位階要留意調節的有 4 檔。這裡的高位階是 K9 達到 70，或報酬已超過 +10% 且 K9 仍在 60 以上。",
-        "題材屬半導體、AI 與科技或槓桿，但 K9 已到 55 以上、不再是低檔優勢的有 7 檔。"
+        "高位階要留意調節的有 28 檔。這裡的高位階是 K9 達到 70，或報酬已超過 +10% 且 K9 仍在 60 以上。",
+        "題材屬半導體、AI 與科技或槓桿，但 K9 已到 55 以上、不再是低檔優勢的有 24 檔。"
       ]
     },
     "four_questions": [
@@ -2525,132 +3007,132 @@
         "market": "US",
         "symbol": "NVDA",
         "name": "NVIDIA Corp",
-        "weight_pct": 9.272448,
-        "unrealized_return_pct": -23.50276,
-        "contribution_pct": -2.542165,
-        "k9": 39.84779327714834,
-        "logic": "邏輯轉弱。NVDA 未實現報酬 -23.50%、報酬貢獻 -2.54%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 9.27% 卻貢獻了 -2.54%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。NVDA 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是中低位階，報酬 -23.50%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
+        "weight_pct": 9.05545,
+        "unrealized_return_pct": -26.15103,
+        "contribution_pct": -2.826211,
+        "k9": 96.5858,
+        "logic": "邏輯轉弱。NVDA 未實現報酬 -26.15%、報酬貢獻 -2.83%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 9.06% 卻貢獻了 -2.83%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。NVDA 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "優先檢討減碼"
       },
       {
         "market": "TW",
         "symbol": "00631L",
         "name": "元大台灣50正2",
-        "weight_pct": 5.412123,
-        "unrealized_return_pct": -29.155476,
-        "contribution_pct": -1.987548,
-        "k9": 29.609917923217022,
-        "logic": "邏輯轉弱。00631L 未實現報酬 -29.16%、報酬貢獻 -1.99%，已經不是小回檔。槓桿的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 5.41% 卻貢獻了 -1.99%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。00631L 又是槓桿且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是中低位階，未實現報酬 -29.16%。續抱的機會是止跌後的反彈；風險是趨勢還沒走完，權重會繼續把整體往下拉。",
+        "weight_pct": 5.465988,
+        "unrealized_return_pct": -29.429051,
+        "contribution_pct": -2.00895,
+        "k9": 71.1679,
+        "logic": "邏輯轉弱。00631L 未實現報酬 -29.43%、報酬貢獻 -2.01%，已經不是小回檔。槓桿的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 5.47% 卻貢獻了 -2.01%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。00631L 又是槓桿且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是中高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
+        "action": "優先檢討減碼"
+      },
+      {
+        "market": "US",
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices Inc",
+        "weight_pct": 7.909111,
+        "unrealized_return_pct": -11.84864,
+        "contribution_pct": -0.936952,
+        "k9": 97.9379,
+        "logic": "邏輯轉弱。AMD 未實現報酬 -11.85%、報酬貢獻 -0.94%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 7.91% 卻貢獻了 -0.94%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。AMD 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "優先檢討減碼"
       },
       {
         "market": "TW",
         "symbol": "00911",
         "name": "兆豐洲際半導體",
-        "weight_pct": 2.233378,
-        "unrealized_return_pct": -24.250303,
-        "contribution_pct": -0.63802,
-        "k9": 49.74891027009783,
-        "logic": "邏輯轉弱。00911 未實現報酬 -24.25%、報酬貢獻 -0.64%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 2.23% 卻貢獻了 -0.64%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。00911 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是中位階，報酬 -24.25%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
-        "action": "暫維持觀察"
-      },
-      {
-        "market": "US",
-        "symbol": "AMD",
-        "name": "Advanced Micro Devices Inc",
-        "weight_pct": 8.165685,
-        "unrealized_return_pct": -7.931258,
-        "contribution_pct": -0.627709,
-        "k9": 59.25486348173384,
-        "logic": "邏輯轉弱。AMD 未實現報酬 -7.93%、報酬貢獻 -0.63%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 8.17% 卻貢獻了 -0.63%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。AMD 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是中高位階，報酬 -7.93%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
-        "action": "暫維持觀察"
-      },
-      {
-        "market": "US",
-        "symbol": "OXY",
-        "name": "Occidental Petroleum Corp",
-        "weight_pct": 2.911155,
-        "unrealized_return_pct": -17.941539,
-        "contribution_pct": -0.567986,
-        "k9": 13.21345119608088,
-        "logic": "邏輯轉弱。OXY 未實現報酬 -17.94%、報酬貢獻 -0.57%，已經不是小回檔。能源的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 2.91% 卻貢獻了 -0.57%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "OXY 不是目前最擁擠的主題。若要換，換成同市場裡邏輯仍在、權重還沒過重的標的，不要再加一檔同方向的弱勢股。",
-        "risk_reward": "位階是低位階，未實現報酬 -17.94%。續抱的機會是止跌後的反彈；風險是趨勢還沒走完，權重會繼續把整體往下拉。",
+        "weight_pct": 2.255817,
+        "unrealized_return_pct": -24.528587,
+        "contribution_pct": -0.646166,
+        "k9": 93.8671,
+        "logic": "邏輯轉弱。00911 未實現報酬 -24.53%、報酬貢獻 -0.65%，已經不是小回檔。半導體的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 2.26% 卻貢獻了 -0.65%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。00911 又是半導體且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "暫維持觀察"
       },
       {
         "market": "US",
         "symbol": "MSFT",
         "name": "Microsoft Corp",
-        "weight_pct": 5.87747,
-        "unrealized_return_pct": -9.633906,
-        "contribution_pct": -0.559144,
-        "k9": 16.13686790147674,
-        "logic": "邏輯轉弱。MSFT 未實現報酬 -9.63%、報酬貢獻 -0.56%，已經不是小回檔。AI 與科技的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 5.88% 卻貢獻了 -0.56%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。MSFT 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是低位階，報酬 -9.63%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
+        "weight_pct": 5.901225,
+        "unrealized_return_pct": -10.310889,
+        "contribution_pct": -0.597928,
+        "k9": 34.7025,
+        "logic": "邏輯轉弱。MSFT 未實現報酬 -10.31%、報酬貢獻 -0.60%，已經不是小回檔。AI 與科技的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 5.90% 卻貢獻了 -0.60%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。MSFT 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是中低位階，報酬 -10.31%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
+        "action": "暫維持觀察"
+      },
+      {
+        "market": "US",
+        "symbol": "OXY",
+        "name": "Occidental Petroleum Corp",
+        "weight_pct": 2.939003,
+        "unrealized_return_pct": -18.108846,
+        "contribution_pct": -0.572801,
+        "k9": 20.7078,
+        "logic": "邏輯轉弱。OXY 未實現報酬 -18.11%、報酬貢獻 -0.57%，已經不是小回檔。能源的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 2.94% 卻貢獻了 -0.57%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "OXY 不是目前最擁擠的主題。若要換，換成同市場裡邏輯仍在、權重還沒過重的標的，不要再加一檔同方向的弱勢股。",
+        "risk_reward": "位階是低位階，未實現報酬 -18.11%。續抱的機會是止跌後的反彈；風險是趨勢還沒走完，權重會繼續把整體往下拉。",
         "action": "暫維持觀察"
       },
       {
         "market": "US",
         "symbol": "MPC",
         "name": "Marathon Petroleum Corp",
-        "weight_pct": 1.556448,
-        "unrealized_return_pct": -24.790404,
-        "contribution_pct": -0.457806,
-        "k9": 29.59597792418938,
-        "logic": "邏輯轉弱。MPC 未實現報酬 -24.79%、報酬貢獻 -0.46%，已經不是小回檔。能源的故事若還在，也要先承認部位正在拖累組合。",
-        "efficiency": "資金效率偏低。權重 1.56% 卻貢獻了 -0.46%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "weight_pct": 1.560019,
+        "unrealized_return_pct": -25.483899,
+        "contribution_pct": -0.470214,
+        "k9": 48.6909,
+        "logic": "邏輯轉弱。MPC 未實現報酬 -25.48%、報酬貢獻 -0.47%，已經不是小回檔。能源的故事若還在，也要先承認部位正在拖累組合。",
+        "efficiency": "資金效率偏低。權重 1.56% 卻貢獻了 -0.47%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
         "alternative": "MPC 不是目前最擁擠的主題。若要換，換成同市場裡邏輯仍在、權重還沒過重的標的，不要再加一檔同方向的弱勢股。",
-        "risk_reward": "位階是中低位階，未實現報酬 -24.79%。續抱的機會是止跌後的反彈；風險是趨勢還沒走完，權重會繼續把整體往下拉。",
+        "risk_reward": "位階是中位階，報酬 -25.48%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
         "action": "暫維持觀察"
       },
       {
         "market": "TW",
         "symbol": "0052",
         "name": "富邦科技",
-        "weight_pct": 2.661446,
-        "unrealized_return_pct": -14.039409,
-        "contribution_pct": -0.387885,
-        "k9": 33.170867291583036,
-        "logic": "要重新確認。0052 報酬 -14.04%、貢獻 -0.39%，理由沒有強到可以再加碼。",
-        "efficiency": "資金效率偏低。權重 2.66% 卻貢獻了 -0.39%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
-        "alternative": "半導體相關權重合計已有 28.0%。0052 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
-        "risk_reward": "位階是中低位階，報酬 -14.04%。續抱可以，但要設清楚觀察點：止跌才留，繼續破位就縮小。",
+        "weight_pct": 2.687561,
+        "unrealized_return_pct": -14.411046,
+        "contribution_pct": -0.398829,
+        "k9": 77.5641,
+        "logic": "要重新確認。0052 報酬 -14.41%、貢獻 -0.40%，理由沒有強到可以再加碼。",
+        "efficiency": "資金效率偏低。權重 2.69% 卻貢獻了 -0.40%，同樣的比重若沒有這段拖累，整體報酬會少掉這一截。",
+        "alternative": "半導體相關權重合計已有 27.6%。0052 又是AI 與科技且為負報酬，與其攤平，不如縮小同主題裡較弱的檔，把核心留在相對強的那幾檔。",
+        "risk_reward": "位階是中高位階，續抱的風險是位階不便宜，機會只剩趨勢再延伸。這裡更適合調節，不適合加碼。",
         "action": "暫維持觀察"
       }
     ],
     "risk": {
-      "leveraged_weight_pct": 5.412123,
-      "semi_weight_pct": 28.018909,
-      "aggressive_weight_pct": 60.488405,
-      "underwater_heavy_weight_pct": 70.607034,
+      "leveraged_weight_pct": 5.465988,
+      "semi_weight_pct": 27.564195,
+      "aggressive_weight_pct": 60.182098,
+      "underwater_heavy_weight_pct": 70.41793,
       "level": "偏高",
-      "posture": "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.4% 不再加。",
+      "posture": "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.5% 不再加。",
       "paragraphs": [
-        "槓桿部位權重 5.4%，主要是 00631L。",
-        "半導體權重 28.0%，攻擊型主題合計 60.5%。權重至少 2% 且為負報酬的部位，合計 70.6%。",
-        "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.4% 不再加。 這段只看已投入的持股結構。CSV 沒有外部現金，不能把帳戶裡的閒錢算進來。"
+        "槓桿部位權重 5.5%，主要是 00631L。",
+        "半導體權重 27.6%，攻擊型主題合計 60.2%。權重至少 2% 且為負報酬的部位，合計 70.4%。",
+        "風控姿勢是先縮小，不是逢低攤平。優先看 NVDA、00631L，槓桿權重 5.5% 不再加。 這段只看已投入的持股結構。CSV 沒有外部現金，不能把帳戶裡的閒錢算進來。"
       ],
       "leveraged": [
         {
           "symbol": "00631L",
           "name": "元大台灣50正2",
-          "weight_pct": 5.412123
+          "weight_pct": 5.465988
         }
       ]
     },
@@ -2720,13 +3202,13 @@
           "symbol": "^VIX",
           "available": true,
           "cached": false,
-          "index_level": 20.82,
-          "change_1d_pct": 2.159,
-          "change_5d_pct": -10.4516,
+          "index_level": 20.84,
+          "change_1d_pct": 2.2571,
+          "change_5d_pct": -10.3656,
           "above_ma20": false,
           "above_ma60": true,
           "score": "加分",
-          "note": "VIX 20.82，1日 +2.16%，5日 -10.45%，20日線之下、60日線之上。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
+          "note": "VIX 20.84，1日 +2.26%，5日 -10.37%，20日線之下、60日線之上。判定加分。對目前偏美股、半導體權重不低的組合是順風，但仍不追已經離開低檔的個股。"
         },
         {
           "id": "tnx",
@@ -2748,33 +3230,33 @@
           "symbol": "TWD=X",
           "available": true,
           "cached": false,
-          "index_level": 33.119,
-          "change_1d_pct": 0.1573,
-          "change_5d_pct": 0.2494,
+          "index_level": 33.123,
+          "change_1d_pct": 0.1694,
+          "change_5d_pct": 0.2615,
           "above_ma20": true,
           "above_ma60": true,
           "score": "中性",
-          "note": "美元兌台幣 33.12，1日 +0.16%，5日 +0.25%，20日線之上、60日線之上。判定中性。匯率波動不大，不改變近端動作。"
+          "note": "美元兌台幣 33.12，1日 +0.17%，5日 +0.26%，20日線之上、60日線之上。判定中性。匯率波動不大，不改變近端動作。"
         }
       ],
       "notes": []
     },
     "final": {
       "strengths": [
-        "約 34.5% 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。",
-        "單一檔最大權重 9.3%，還沒有到押注單一公司的程度。"
+        "約 34.8% 放在廣域、高息、能源、醫療或金融，不完全押在同一個主題。",
+        "單一檔最大權重 9.1%，還沒有到押注單一公司的程度。"
       ],
       "risks": [
-        "最大的拖累是 NVDA NVIDIA Corp，權重 9.27%，報酬貢獻 -2.54%。",
-        "槓桿權重 5.4%，波動會比現貨部位更大。",
-        "攻擊型主題權重 60.5%，指數轉弱時組合會一起承壓。",
-        "負報酬的主力部位權重達 70.6%，拖累不是小倉造成的。"
+        "最大的拖累是 NVDA NVIDIA Corp，權重 9.06%，報酬貢獻 -2.83%。",
+        "槓桿權重 5.5%，波動會比現貨部位更大。",
+        "攻擊型主題權重 60.2%，指數轉弱時組合會一起承壓。",
+        "負報酬的主力部位權重達 70.4%，拖累不是小倉造成的。"
       ],
       "watch": [
-        "先看 NVDA、00631L、00911 的調節四問，這是近端最影響整體的幾檔。",
-        "高位階的 AVGO、CSCO、META 不再加碼，反彈只適合減輕。"
+        "先看 NVDA、00631L、AMD 的調節四問，這是近端最影響整體的幾檔。",
+        "高位階的 AVGO、00886、TSM 不再加碼，反彈只適合減輕。"
       ]
     },
-    "conclusion": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.4% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
+    "conclusion": "先處理 NVDA、00631L：這些部位又重又弱，槓桿權重 5.5% 不再加，半導體和 AI 只留邏輯還在的核心，其餘等止跌再決定。"
   }
 }

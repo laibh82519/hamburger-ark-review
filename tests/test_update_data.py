@@ -573,17 +573,17 @@ class SeedAndSiteContractTests(unittest.TestCase):
     def test_committed_site_is_percentage_only(self):
         latest_path = ROOT / "public" / "data" / "latest.json"
         nova_path = ROOT / "public" / "data" / "nova-summary.txt"
-        history_path = ROOT / "public" / "data" / "history" / "2026-12-17.json"
+        history_path = ROOT / "public" / "data" / "history" / "2026-12-18.json"
         symbol_path = ROOT / "scripts" / "tw_symbol_map.json"
         self.assertTrue(latest_path.exists())
         document = json.loads(latest_path.read_text(encoding="utf-8"))
         self.assertEqual(document["holding_count"], 64)
         self.assertEqual(len(document["holdings"]), 64)
-        self.assertAlmostEqual(document["portfolio_return_pct"], -10.764809, places=6)
-        self.assertAlmostEqual(document["market_weights_pct"]["TW"], 34.570832, places=6)
-        self.assertAlmostEqual(document["market_weights_pct"]["US"], 65.429168, places=6)
+        self.assertAlmostEqual(document["portfolio_return_pct"], -11.864629, places=6)
+        self.assertAlmostEqual(document["market_weights_pct"]["TW"], 34.914363, places=6)
+        self.assertAlmostEqual(document["market_weights_pct"]["US"], 65.085637, places=6)
         self.assertTrue(document["as_of"].endswith("+08:00"))
-        self.assertFalse(document["review"]["has_previous"])
+        self.assertTrue(document["review"]["has_previous"])
         self.assertEqual(document["review"]["top_gainers"][0]["symbol"], "NVT")
         self.assertEqual(document["review"]["top_losers"][0]["symbol"], "APLD")
         self.assertEqual(document["review"]["k9_overbought"][0]["symbol"], "AVGO")
@@ -611,9 +611,10 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertEqual(history_path.read_text(encoding="utf-8"), blob)
         nova = nova_path.read_text(encoding="utf-8")
         self.assertIn("漢堡方舟復盤", nova)
-        self.assertIn("2026-12-17 23:32", nova)
-        self.assertIn("-10.76%", nova)
-        self.assertIn("尚無前期快照可比較", nova)
+        self.assertIn("2026-12-18 18:50", nova)
+        self.assertIn("-11.86%", nova)
+        self.assertIn("與前次快照相比，沒有新增、移除，也沒有達 0.30 個百分點的權重變動。", nova)
+        self.assertIn("正報酬 12 檔，負報酬 52 檔。", nova)
         self.assertIn("1. 先講總結", nova)
         self.assertIn("10. 一句操作結論", nova)
         self.assertNotIn("$", nova)
