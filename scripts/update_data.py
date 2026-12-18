@@ -34,6 +34,10 @@ SYMBOL_MAP_PATH = Path(__file__).resolve().parent / "tw_symbol_map.json"
 
 DEFAULT_TW_FILE_ID = "1RC2b7ilf17mItHpeTcMVp6C3emJTAx2z"
 DEFAULT_US_FILE_ID = "1HC6aNX85uyAPLZGuueHn5zp7eWWIxbz_"
+DEFAULT_FOLDER_ID = "1wTHr5ai6CKqHBZb-7K_8hzoFcEvDrBQJ"
+TW_CSV_FILENAME = "台股原始庫存.csv"
+US_CSV_FILENAME = "美股原始庫存.csv"
+FOLDER_LOOKUP_OFF = {"-", "none", "off"}
 
 TAIPEI = timezone(timedelta(hours=8))
 USER_AGENT = (
@@ -961,6 +965,89 @@ def clean_file_id(value: str | None, default: str) -> str:
     return file_id
 
 
+def drive_query_literal(value: str) -> str:
+    escaped = value.replace("\\", "\\\\").replace("'", "\\'")
+    return "'" + escaped + "'"
+
+
+def configured_folder_id() -> str | None:
+    """Return the folder to search, or None when folder lookup is turned off.
+
+    A missing or blank ``GOOGLE_DRIVE_FOLDER_ID`` keeps the built-in folder.
+    ``-``, ``none``, or ``off`` skips the folder and allows the built-in file ids.
+    """
+    raw = os.environ.get("GOOGLE_DRIVE_FOLDER_ID")
+    if raw is None or not raw.strip():
+        return DEFAULT_FOLDER_ID
+    text = raw.strip()
+    if text.lower() in FOLDER_LOOKUP_OFF:
+        return None
+    if not FILE_ID_RE.fullmatch(text):
+        raise UpdateError("Drive folder id is not valid")
+    return text
+
+
+def select_latest_named_file(files: list, filename: str) -> str | None:
+    ranked: list[tuple[str, str]] = []
+    for item in files or []:
+        if not isinstance(item, dict) or item.get("trashed") is True:
+            continue
+        if clean_text(item.get("name")) != filename:
+            continue
+        file_id = clean_text(item.get("id"))
+        if not FILE_ID_RE.fullmatch(file_id):
+            continue
+        ranked.append((clean_text(item.get("modifiedTime")), file_id))
+    if not ranked:
+        return None
+    ranked.sort(key=lambda pair: pair[0], reverse=True)
+    return ranked[0][1]
+
+
+def find_latest_file_id(session, folder_id: str, filename: str) -> str | None:
+    query = (
+        f"{drive_query_literal(folder_id)} in parents and "
+        f"name = {drive_query_literal(filename)} and trashed = false"
+    )
+    response = session.get(
+        "https://www.googleapis.com/drive/v3/files",
+        params={
+            "q": query,
+            "orderBy": "modifiedTime desc",
+            "pageSize": 10,
+            "fields": "files(id,name,modifiedTime,trashed)",
+            "supportsAllDrives": "true",
+            "includeItemsFromAllDrives": "true",
+        },
+        timeout=30,
+    )
+    if getattr(response, "status_code", 200) >= 400:
+        raise UpdateError("Drive folder lookup failed")
+    try:
+        payload = response.json() or {}
+    except Exception as exc:
+        raise UpdateError("Drive folder lookup failed") from exc
+    return select_latest_named_file(payload.get("files") or [], filename)
+
+
+def resolve_csv_file_id(session, *, env_name: str, filename: str, fallback_id: str) -> str:
+    """Pick a CSV id: explicit env id, else newest file in the folder, else built-in id."""
+    explicit = (os.environ.get(env_name) or "").strip()
+    if explicit:
+        file_id = clean_file_id(explicit, explicit)
+        logging.info("Using explicit Drive file id for %s", filename)
+        return file_id
+    folder_id = configured_folder_id()
+    if folder_id is None:
+        logging.info("Folder lookup is off; using the built-in file id for %s", filename)
+        return fallback_id
+    found = find_latest_file_id(session, folder_id, filename)
+    if not found:
+        raise UpdateError(f"Drive folder has no current file named {filename}")
+    logging.info("Using the latest %s from the Drive folder", filename)
+    return found
+
+
 def download_csv(session, file_id: str) -> str:
     meta = session.get(
         f"https://www.googleapis.com/drive/v3/files/{file_id}",
@@ -1067,8 +1154,18 @@ def perform_update(info: dict, data_dir: Path = DATA_DIR, opener=None, now: date
     previous = load_previous(data_dir / "latest.json")
     fx_rate, fx_as_of, _source = resolve_fx(previous, opener=opener)
     session = build_drive_session(info)
-    tw_id = clean_file_id(os.environ.get("GOOGLE_DRIVE_TW_FILE_ID"), DEFAULT_TW_FILE_ID)
-    us_id = clean_file_id(os.environ.get("GOOGLE_DRIVE_US_FILE_ID"), DEFAULT_US_FILE_ID)
+    tw_id = resolve_csv_file_id(
+        session,
+        env_name="GOOGLE_DRIVE_TW_FILE_ID",
+        filename=TW_CSV_FILENAME,
+        fallback_id=DEFAULT_TW_FILE_ID,
+    )
+    us_id = resolve_csv_file_id(
+        session,
+        env_name="GOOGLE_DRIVE_US_FILE_ID",
+        filename=US_CSV_FILENAME,
+        fallback_id=DEFAULT_US_FILE_ID,
+    )
     tw_csv = download_csv(session, tw_id)
     us_csv = download_csv(session, us_id)
     symbol_map = load_symbol_map()

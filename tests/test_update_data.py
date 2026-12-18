@@ -6,6 +6,7 @@ import sys
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -281,6 +282,97 @@ class DriveAndPersistTests(unittest.TestCase):
         self.assertEqual(u.clean_file_id(None, u.DEFAULT_US_FILE_ID), u.DEFAULT_US_FILE_ID)
         with self.assertRaises(u.UpdateError):
             u.clean_file_id("short", u.DEFAULT_TW_FILE_ID)
+
+    def test_folder_lookup_uses_newest_non_trashed_name(self):
+        files = [
+            {
+                "id": "olderTwFile12345678901",
+                "name": u.TW_CSV_FILENAME,
+                "modifiedTime": "2026-12-17T01:00:00.000Z",
+                "trashed": False,
+            },
+            {
+                "id": "trashedTwFile123456789",
+                "name": u.TW_CSV_FILENAME,
+                "modifiedTime": "2026-12-19T01:00:00.000Z",
+                "trashed": True,
+            },
+            {
+                "id": "newerTwFile12345678901",
+                "name": u.TW_CSV_FILENAME,
+                "modifiedTime": "2026-12-18T09:30:00.000Z",
+                "trashed": False,
+            },
+            {
+                "id": "otherFile1234567890123",
+                "name": "別的.csv",
+                "modifiedTime": "2026-12-18T10:00:00.000Z",
+                "trashed": False,
+            },
+        ]
+        session = _ListSession(files)
+        env = {"GOOGLE_DRIVE_TW_FILE_ID": "", "GOOGLE_DRIVE_FOLDER_ID": ""}
+        with patch.dict(os.environ, env, clear=False):
+            file_id = u.resolve_csv_file_id(
+                session,
+                env_name="GOOGLE_DRIVE_TW_FILE_ID",
+                filename=u.TW_CSV_FILENAME,
+                fallback_id=u.DEFAULT_TW_FILE_ID,
+            )
+        self.assertEqual(file_id, "newerTwFile12345678901")
+        self.assertNotEqual(file_id, u.DEFAULT_TW_FILE_ID)
+        params = session.calls[0][1]
+        self.assertEqual(params["orderBy"], "modifiedTime desc")
+        self.assertIn(u.DEFAULT_FOLDER_ID, params["q"])
+        self.assertIn("name = '台股原始庫存.csv'", params["q"])
+        self.assertIn("trashed = false", params["q"])
+        self.assertIn("in parents", params["q"])
+
+    def test_explicit_file_id_skips_folder_lookup(self):
+        session = _ListSession([])
+        env = {"GOOGLE_DRIVE_US_FILE_ID": "explicitUsFile123456789"}
+        with patch.dict(os.environ, env, clear=False):
+            file_id = u.resolve_csv_file_id(
+                session,
+                env_name="GOOGLE_DRIVE_US_FILE_ID",
+                filename=u.US_CSV_FILENAME,
+                fallback_id=u.DEFAULT_US_FILE_ID,
+            )
+        self.assertEqual(file_id, "explicitUsFile123456789")
+        self.assertEqual(session.calls, [])
+
+    def test_folder_lookup_off_uses_builtin_file_id(self):
+        session = _ListSession(
+            [
+                {
+                    "id": "newerUsFile12345678901",
+                    "name": u.US_CSV_FILENAME,
+                    "modifiedTime": "2026-12-18T09:30:00.000Z",
+                }
+            ]
+        )
+        env = {"GOOGLE_DRIVE_US_FILE_ID": "", "GOOGLE_DRIVE_FOLDER_ID": "-"}
+        with patch.dict(os.environ, env, clear=False):
+            file_id = u.resolve_csv_file_id(
+                session,
+                env_name="GOOGLE_DRIVE_US_FILE_ID",
+                filename=u.US_CSV_FILENAME,
+                fallback_id=u.DEFAULT_US_FILE_ID,
+            )
+        self.assertEqual(file_id, u.DEFAULT_US_FILE_ID)
+        self.assertEqual(session.calls, [])
+
+    def test_empty_folder_does_not_fall_back_to_builtin_id(self):
+        session = _ListSession([])
+        env = {"GOOGLE_DRIVE_TW_FILE_ID": "  ", "GOOGLE_DRIVE_FOLDER_ID": u.DEFAULT_FOLDER_ID}
+        with patch.dict(os.environ, env, clear=False):
+            with self.assertRaises(u.UpdateError):
+                u.resolve_csv_file_id(
+                    session,
+                    env_name="GOOGLE_DRIVE_TW_FILE_ID",
+                    filename=u.TW_CSV_FILENAME,
+                    fallback_id=u.DEFAULT_TW_FILE_ID,
+                )
 
     def test_sanitize_drops_amounts_and_persist_refuses_out_of_scale_numbers(self):
         dirty = {
@@ -568,6 +660,23 @@ class SeedAndSiteContractTests(unittest.TestCase):
         )
         for token in banned:
             self.assertNotIn(token, public_text)
+
+
+class _ListSession:
+    def __init__(self, files):
+        self.files = files
+        self.calls = []
+
+    def get(self, url, params=None, timeout=None):
+        self.calls.append((url, params))
+
+        class Response:
+            status_code = 200
+
+            def json(self_inner):
+                return {"files": self.files}
+
+        return Response()
 
 
 def tree_digest(path: Path) -> str:

@@ -44,10 +44,11 @@ K9 會盡力向公開報價計算 9 日隨機指標 %K。抓不到時沿用上�
 | Secret | 內容 |
 | --- | --- |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | 服務帳戶 JSON 金鑰全文。可選用 base64。 |
-| `GOOGLE_DRIVE_TW_FILE_ID` | 選填。台股 CSV 檔案 ID，未設時使用程式內建 ID。 |
-| `GOOGLE_DRIVE_US_FILE_ID` | 選填。美股 CSV 檔案 ID，未設時使用程式內建 ID。 |
+| `GOOGLE_DRIVE_FOLDER_ID` | 選填。預設搜尋資料夾 `交易明細`。設成 `-` 會改走內建檔案 ID。 |
+| `GOOGLE_DRIVE_TW_FILE_ID` | 選填。若設定，台股 CSV 固定用這個檔案 ID，不再搜尋資料夾。 |
+| `GOOGLE_DRIVE_US_FILE_ID` | 選填。若設定，美股 CSV 固定用這個檔案 ID，不再搜尋資料夾。 |
 
-請把兩份 CSV 以「檢視者」分享給服務帳戶的 `client_email`，並在 Google Cloud 專案啟用 Drive API。不要把金鑰檔提交進倉庫。
+每天把 `台股原始庫存.csv` 與 `美股原始庫存.csv` 上傳到 Google Drive 資料夾「交易明細」。刪除後重傳會換掉檔案 ID，所以預設會在該資料夾裡找同名、未在垃圾桶、`modifiedTime` 最新的檔案。請把這個資料夾以「檢視者」分享給服務帳戶的 `client_email`，並在 Google Cloud 專案啟用 Drive API。不要把金鑰檔提交進倉庫。只有在明確指定檔案 ID，或把 `GOOGLE_DRIVE_FOLDER_ID` 設成 `-` 時，才會改用程式內建的檔案 ID。
 
 台股 CSV 欄位：`股票名稱,股數,總損益,交易別,成交均價,市價,現值,付出成本,預估損益,報酬率,幣別`。美股 CSV 欄位：`代號,股票名稱,最新價,目前庫存,投資損益,報酬率,市場,幣別,均價,可用庫存,庫存成本,現值,含息報酬率`。這些欄位只在記憶體中使用。
 

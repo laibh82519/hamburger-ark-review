@@ -54,6 +54,7 @@ jobs:
       - name: Update percentage snapshot
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}
           GOOGLE_DRIVE_TW_FILE_ID: ${{ secrets.GOOGLE_DRIVE_TW_FILE_ID }}
           GOOGLE_DRIVE_US_FILE_ID: ${{ secrets.GOOGLE_DRIVE_US_FILE_ID }}
         run: python scripts/update_data.py
