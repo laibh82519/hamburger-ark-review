@@ -613,9 +613,16 @@ class SeedAndSiteContractTests(unittest.TestCase):
         self.assertIn("2026-12-17 23:32", nova)
         self.assertIn("-10.76%", nova)
         self.assertIn("尚無前期快照可比較", nova)
+        self.assertIn("1. 先講總結", nova)
+        self.assertIn("10. 一句操作結論", nova)
         self.assertNotIn("$", nova)
         self.assertNotIn("fx_usd_twd", nova)
-        self.assertNotIn("33.12", nova)
+        self.assertEqual([item["id"] for item in document["ark_review"]["sections"]], [
+            "summary", "inventory", "structure", "holdings", "ranks",
+            "four_questions", "risk", "macro", "final", "conclusion",
+        ])
+        self.assertEqual(len(document["ark_review"]["holdings_review"]), 64)
+        self.assertTrue(document["ark_review"]["one_line"])
         symbols = json.loads(symbol_path.read_text(encoding="utf-8"))
         self.assertEqual(len(symbols), 32)
         self.assertEqual(symbols["台積電"], "2330")

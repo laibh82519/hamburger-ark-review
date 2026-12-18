@@ -337,3 +337,69 @@ td.num.down { background: var(--down-bg); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
 }
+
+.page-nav, .section-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.page-nav { margin: 18px 0 0; }
+.page-nav a, .section-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 700;
+}
+.section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 8px 0 10px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+.section-nav a { white-space: nowrap; font-weight: 650; font-size: 13px; }
+.callout {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--sesame);
+  color: #f6efe4;
+  border: 1px solid #3a2d24;
+}
+.callout p { margin: 0; }
+.callout .kicker { color: #e7c2a4; font-size: 13px; margin-bottom: 6px; }
+.callout strong { font-size: 20px; line-height: 1.45; font-weight: 700; }
+.ark-section { margin-top: 14px; }
+.ark-section h3 { margin: 0 0 8px; font-size: 20px; }
+.ark-copy { margin: 0 0 8px; }
+.pill-row, .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.tag, .score, .action {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--paper-deep);
+}
+.score.plus, .action.cut { color: var(--up); background: var(--up-bg); }
+.score.minus { color: var(--down); background: var(--down-bg); }
+.verdict { font-weight: 750; }
+.macro-list, .qa { display: grid; gap: 10px; }
+.macro-card, .qa-card, .rank-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--paper);
+}
+.macro-card h4, .qa-card h4, .rank-card h4 { margin: 0 0 6px; font-size: 15px; }
+.mini-metrics { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
+.ark-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.ark-tools button[aria-selected="true"] { background: var(--sesame); color: #f6efe4; border-color: var(--sesame); }
+.review-table td, .review-table th { font-size: 13px; }
+.logic-weak { color: var(--down); font-weight: 700; }
+.logic-ok { color: var(--up); font-weight: 700; }
+.detail-row td { background: var(--paper); color: var(--ink); }
+.stack { display: grid; gap: 8px; }
+.split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 800px) { .split { grid-template-columns: 1fr; } }

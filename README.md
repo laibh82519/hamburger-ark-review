@@ -8,6 +8,8 @@
 
 靜態檔在 `public/`。開站後會讀取 [`public/data/latest.json`](public/data/latest.json)，並提供給 Nova 直接取用的 [`public/data/nova-summary.txt`](public/data/nova-summary.txt)。
 
+`ark_review` 是十段方舟複盤：總結、庫存、結構、各檔、位階、調節四問、風控、公開行情、評估、一句結論。行情來自公開報價，抓不到就沿用上一筆或標成暫缺。若要加時事，可放 `public/data/macro-notes.json`，格式是 `{"notes": ["一句話"]}`，沒有這個檔也不影響更新。
+
 本機預覽：
 
 ```bash

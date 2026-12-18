@@ -25,6 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import ark_review
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "public" / "data"
 LATEST_PATH = DATA_DIR / "latest.json"
@@ -571,6 +573,8 @@ def build_document(
     previous: dict | None,
     number_places: int | None = 6,
     k9_places: int | None = 4,
+    macro: dict | None = None,
+    macro_notes: list[str] | None = None,
 ) -> dict:
     public_holdings = []
     for item in holdings:
@@ -602,10 +606,23 @@ def build_document(
     if fx_usd_twd is not None:
         document["fx_usd_twd"] = quantize(fx_usd_twd, 6)
         document["fx_as_of"] = clean_text(fx_as_of)[:32]
+    document["ark_review"] = ark_review.build_ark_review(
+        public_holdings,
+        portfolio_return_pct=float(document["portfolio_return_pct"]),
+        market_weights_pct=document["market_weights_pct"],
+        macro=macro,
+        macro_notes=macro_notes,
+    )
     return document
 
 
-def document_from_seed_snapshot(snapshot: dict, *, as_of: str) -> dict:
+def document_from_seed_snapshot(
+    snapshot: dict,
+    *,
+    as_of: str,
+    macro: dict | None = None,
+    macro_notes: list[str] | None = None,
+) -> dict:
     holdings = []
     for item in snapshot.get("holdings") or []:
         holdings.append(
@@ -631,6 +648,8 @@ def document_from_seed_snapshot(snapshot: dict, *, as_of: str) -> dict:
         previous=None,
         number_places=None,
         k9_places=None,
+        macro=macro,
+        macro_notes=macro_notes,
     )
 
 
@@ -763,6 +782,7 @@ def render_nova_summary(document: dict) -> str:
                     f"{fmt_pct(item.get('from_weight_pct'), signed=False)} → {fmt_pct(item.get('to_weight_pct'), signed=False)}"
                     f"（{sign}{delta:.2f}）"
                 )
+    ark_review.append_nova(lines, document.get("ark_review") or {})
     lines.extend(
         [
             "",
@@ -859,26 +879,35 @@ def sanitize_document(document: dict) -> dict:
     if "fx_usd_twd" in document and document.get("fx_usd_twd") is not None:
         clean["fx_usd_twd"] = float(document["fx_usd_twd"])
         clean["fx_as_of"] = clean_text(document.get("fx_as_of"))[:32]
+    if document.get("ark_review"):
+        try:
+            clean["ark_review"] = ark_review.public_ark_review(document["ark_review"])
+        except RuntimeError as exc:
+            raise LeakError("ark review is not publishable") from exc
     if clean["holding_count"] != len(clean["holdings"]):
         clean["holding_count"] = len(clean["holdings"])
     return clean
 
 
 def assert_safe_numbers(document: dict) -> None:
-    def walk(value, allow_fx: bool = False) -> None:
+    def walk(value, parent_key: str = "") -> None:
         if isinstance(value, dict):
             for key, inner in value.items():
-                walk(inner, allow_fx=(key == "fx_usd_twd"))
+                walk(inner, key)
         elif isinstance(value, list):
             for inner in value:
-                walk(inner, False)
+                walk(inner, parent_key)
         elif isinstance(value, (int, float)) and not isinstance(value, bool):
             number = float(value)
             if not math.isfinite(number):
                 raise LeakError("refusing to write a non-finite number")
-            if allow_fx:
+            if parent_key == "fx_usd_twd":
                 if not (5 <= number <= 200):
                     raise LeakError("refusing to write an unexpected FX quote")
+                return
+            if parent_key == "index_level":
+                if number < 0 or number > 200000:
+                    raise LeakError("refusing to write an unexpected index level")
                 return
             if abs(number) > 1000:
                 raise LeakError("refusing to write a number outside percentage scale")
@@ -1130,12 +1159,17 @@ def run_update(
     fx_as_of: str,
     now: datetime | None = None,
     k9_fetcher=None,
+    macro: dict | None = None,
+    macro_fetcher=None,
+    macro_notes: list[str] | None = None,
 ) -> dict:
     raws = merge_raws(parse_tw_csv(tw_csv, symbol_map, fx_rate) + parse_us_csv(us_csv, fx_rate))
     holdings, portfolio_return, weights = percentages_from_raws(raws, places=6)
     attach_k9(holdings, previous, fetcher=k9_fetcher, places=4)
     known = sum(1 for item in holdings if item.get("k9") is not None)
     logging.info("K9 present on %s of %s holdings", known, len(holdings))
+    if macro is None and macro_fetcher is not None:
+        macro = macro_fetcher({"tw_weight": weights["TW"], "us_weight": weights["US"]})
     moment = now_taipei(now)
     return build_document(
         holdings,
@@ -1147,12 +1181,22 @@ def run_update(
         previous=previous,
         number_places=6,
         k9_places=4,
+        macro=macro,
+        macro_notes=macro_notes,
     )
 
 
 def perform_update(info: dict, data_dir: Path = DATA_DIR, opener=None, now: datetime | None = None) -> dict:
     previous = load_previous(data_dir / "latest.json")
     fx_rate, fx_as_of, _source = resolve_fx(previous, opener=opener)
+    previous_macro = ((previous or {}).get("ark_review") or {}).get("macro")
+    notes = ark_review.read_macro_notes(data_dir / "macro-notes.json")
+
+    def macro_fetcher(context: dict) -> dict:
+        def get_bytes(url: str, timeout: float = 8) -> bytes:
+            return http_get_bytes(url, timeout=timeout, opener=opener)
+
+        return ark_review.fetch_macro(get_bytes, previous_macro, context)
     session = build_drive_session(info)
     tw_id = resolve_csv_file_id(
         session,
@@ -1182,6 +1226,8 @@ def perform_update(info: dict, data_dir: Path = DATA_DIR, opener=None, now: date
         fx_as_of=fx_as_of,
         now=now,
         k9_fetcher=k9_fetcher,
+        macro_fetcher=macro_fetcher,
+        macro_notes=notes,
     )
     summary = render_nova_summary(document)
     persist_document(document, summary, data_dir=data_dir, previous=previous)
