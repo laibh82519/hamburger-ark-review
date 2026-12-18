@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>漢堡方舟復盤</title>
+    <meta
+      name="description"
+      content="漢堡方舟復盤（@ark_hamburger_lai）公開的持股比例、報酬率、報酬貢獻與 K9。只顯示百分比與指標。"
+    />
+    <meta property="og:title" content="漢堡方舟復盤" />
+    <meta
+      property="og:description"
+      content="公開的持股比例、報酬率、報酬貢獻與 K9。不含實際金額。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#241c16" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241c16'/%3E%3Cpath d='M12 30c1-11 9-18 20-18s19 7 20 18H12z' fill='%23c4622d'/%3E%3Crect x='12' y='31' width='40' height='8' rx='2' fill='%23f6efe4'/%3E%3Cpath d='M12 40h40c-1 8-9 12-20 12S13 48 12 40z' fill='%238a3e16'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到內容</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#3a2d24" />
+            <path d="M12 30c1-11 9-18 20-18s19 7 20 18H12z" fill="#e07a3d" />
+            <circle cx="24" cy="20" r="1.3" fill="#f6efe4" />
+            <circle cx="32" cy="17" r="1.3" fill="#f6efe4" />
+            <circle cx="40" cy="21" r="1.3" fill="#f6efe4" />
+            <rect x="12" y="31" width="40" height="8" rx="2" fill="#f6efe4" />
+            <path d="M12 40h40c-1 8-9 12-20 12S13 48 12 40z" fill="#8a3e16" />
+          </svg>
+          <div>
+            <p class="eyebrow">公開比例</p>
+            <h1>漢堡方舟復盤</h1>
+          </div>
+        </div>
+        <div class="mast-side">
+          <a
+            class="ig"
+            href="https://www.instagram.com/ark_hamburger_lai"
+            target="_blank"
+            rel="noopener noreferrer"
+            >@ark_hamburger_lai</a
+          >
+          <p id="updated" class="updated">讀取更新時間…</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <p id="load-state" class="load-state">正在讀取百分比資料…</p>
+      <noscript><p class="load-state">請啟用 JavaScript 以載入復盤資料。</p></noscript>
+
+      <section id="kpis" class="kpis" hidden></section>
+
+      <section id="charts" class="block" hidden>
+        <div class="section-head">
+          <h2>配置與貢獻</h2>
+          <p>紅漲、綠跌，依台股慣例。權重與報酬貢獻都只以百分比呈現。</p>
+        </div>
+        <div class="chart-grid">
+          <article class="card" id="chart-mix"></article>
+          <article class="card" id="chart-weights"></article>
+        </div>
+        <article class="card" id="chart-contrib"></article>
+      </section>
+
+      <section id="review" class="block" hidden>
+        <div class="section-head">
+          <h2>每日復盤重點</h2>
+          <p>K9 是 9 日隨機指標的 %K。低於 20 為低檔，高於 80 為高檔。</p>
+        </div>
+        <div id="review-grid" class="review-grid"></div>
+      </section>
+
+      <section id="holdings" class="block" hidden>
+        <div class="section-head">
+          <h2>持股明細</h2>
+          <p id="holding-count-label"></p>
+        </div>
+        <div class="controls">
+          <div class="tabs" role="tablist" aria-label="市場篩選">
+            <button type="button" role="tab" data-market="ALL" aria-selected="true">全部</button>
+            <button type="button" role="tab" data-market="TW" aria-selected="false">台股</button>
+            <button type="button" role="tab" data-market="US" aria-selected="false">美股</button>
+          </div>
+          <label class="search">
+            <span>搜尋</span>
+            <input id="search" type="search" placeholder="代號或名稱" autocomplete="off" />
+          </label>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">持股百分比明細，可依權重、報酬率、報酬貢獻與 K9 排序</caption>
+            <thead>
+              <tr>
+                <th scope="col">市場</th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="symbol">代號</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="name">名稱</button></th>
+                <th scope="col" aria-sort="descending"><button type="button" data-sort="weight_pct">權重</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="unrealized_return_pct">報酬率</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="contribution_pct">報酬貢獻</button></th>
+                <th scope="col" aria-sort="none"><button type="button" data-sort="k9">K9</button></th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="table-empty" class="empty" hidden>沒有符合的持股。</p>
+        <p class="scroll-hint">手機上可左右滑動查看所有欄位。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>僅顯示比例與指標，不含實際金額與現金部位。</p>
+      <p class="footer-links">
+        <a href="./data/nova-summary.txt">Nova 純文字摘要</a>
+        <a href="./data/latest.json">最新百分比 JSON</a>
+      </p>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

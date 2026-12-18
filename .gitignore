@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.env.*
+*service-account*.json
+*service_account*.json
+secrets/
+uploads/
+.DS_Store

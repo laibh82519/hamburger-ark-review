@@ -1,0 +1,53 @@
+漢堡方舟復盤
+資料時間：2026-12-17 23:32（台北時間，UTC+8）
+整體未實現報酬率：-10.76%
+市場權重：台股 34.57% ／ 美股 65.43%
+持股檔數：64
+
+【最強 5 檔】未實現報酬率
+1. NVT nVent Electric PLC（美股）+17.17%
+2. CIEN Ciena Corp（美股）+15.60%
+3. PLTR Palantir Technologies Inc（美股）+5.23%
+4. ASML ASML Holding NV（美股）+4.54%
+5. 2330 台積電（台股）+4.24%
+
+【最弱 5 檔】未實現報酬率
+1. APLD Applied Digital Corp（美股）-62.78%
+2. MUR Murphy Oil Corp（美股）-35.95%
+3. 00947 台新臺灣IC設計（台股）-30.54%
+4. 00894 中信小資高價30（台股）-29.87%
+5. 00631L 元大台灣50正2（台股）-29.16%
+
+【主要正貢獻】前 5 名
+1. ASML ASML Holding NV（美股）+0.11%
+2. CIEN Ciena Corp（美股）+0.08%
+3. NVT nVent Electric PLC（美股）+0.05%
+4. META Meta Platforms Inc（美股）+0.03%
+5. PLTR Palantir Technologies Inc（美股）+0.03%
+
+【主要負貢獻】前 5 名
+1. NVDA NVIDIA Corp（美股）-2.54%
+2. 00631L 元大台灣50正2（台股）-1.99%
+3. 00911 兆豐洲際半導體（台股）-0.64%
+4. AMD Advanced Micro Devices Inc（美股）-0.63%
+5. OXY Occidental Petroleum Corp（美股）-0.57%
+
+【K9 低檔】低於 20
+- MUR Murphy Oil Corp（美股）K9 11.0
+- LLY Eli Lilly & Co（美股）K9 12.6
+- OXY Occidental Petroleum Corp（美股）K9 13.2
+- AAPL Apple Inc（美股）K9 13.5
+- CVX Chevron Corp（美股）K9 15.0
+- 00956 中信日經高股息（台股）K9 15.3
+- XOM ExxonMobil Holdings Corp（美股）K9 15.5
+- JNJ Johnson & Johnson（美股）K9 15.7
+- MSFT Microsoft Corp（美股）K9 16.1
+
+【K9 高檔】高於 80
+- AVGO Broadcom Inc（美股）K9 83.8
+- CSCO Cisco Systems Inc（美股）K9 83.0
+
+【持股變動】
+尚無前期快照可比較。
+
+說明：僅顯示比例與指標，不含實際金額與現金部位。

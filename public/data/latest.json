@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-17T23:32:00+08:00",
+  "timezone": "Asia/Taipei",
+  "portfolio_return_pct": -10.764809,
+  "market_weights_pct": {
+    "TW": 34.570832,
+    "US": 65.429168
+  },
+  "holding_count": 64,
+  "review": {
+    "has_previous": false,
+    "top_gainers": [
+      {
+        "market": "US",
+        "symbol": "NVT",
+        "name": "nVent Electric PLC",
+        "unrealized_return_pct": 17.171106
+      },
+      {
+        "market": "US",
+        "symbol": "CIEN",
+        "name": "Ciena Corp",
+        "unrealized_return_pct": 15.603998
+      },
+      {
+        "market": "US",
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc",
+        "unrealized_return_pct": 5.230746
+      },
+      {
+        "market": "US",
+        "symbol": "ASML",
+        "name": "ASML Holding NV",
+        "unrealized_return_pct": 4.540965
+      },
+      {
+        "market": "TW",
+        "symbol": "2330",
+        "name": "台積電",
+        "unrealized_return_pct": 4.239401
+      }
+    ],
+    "top_losers": [
+      {
+        "market": "US",
+        "symbol": "APLD",
+        "name": "Applied Digital Corp",
+        "unrealized_return_pct": -62.780831
+      },
+      {
+        "market": "US",
+        "symbol": "MUR",
+        "name": "Murphy Oil Corp",
+        "unrealized_return_pct": -35.951466
+      },
+      {
+        "market": "TW",
+        "symbol": "00947",
+        "name": "台新臺灣IC設計",
+        "unrealized_return_pct": -30.53528
+      },
+      {
+        "market": "TW",
+        "symbol": "00894",
+        "name": "中信小資高價30",
+        "unrealized_return_pct": -29.866357
+      },
+      {
+        "market": "TW",
+        "symbol": "00631L",
+        "name": "元大台灣50正2",
+        "unrealized_return_pct": -29.155476
+      }
+    ],
+    "top_positive_contributors": [
+      {
+        "market": "US",
+        "symbol": "ASML",
+        "name": "ASML Holding NV",
+        "contribution_pct": 0.107812
+      },
+      {
+        "market": "US",
+        "symbol": "CIEN",
+        "name": "Ciena Corp",
+        "contribution_pct": 0.082332
+      },
+      {
+        "market": "US",
+        "symbol": "NVT",
+        "name": "nVent Electric PLC",
+        "contribution_pct": 0.0453
+      },
+      {
+        "market": "US",
+        "symbol": "META",
+        "name": "Meta Platforms Inc",
+        "contribution_pct": 0.033239
+      },
+      {
+        "market": "US",
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc",
+        "contribution_pct": 0.027599
+      }
+    ],
+    "top_negative_contributors": [
+      {
+        "market": "US",
+        "symbol": "NVDA",
+        "name": "NVIDIA Corp",
+        "contribution_pct": -2.542165
+      },
+      {
+        "market": "TW",
+        "symbol": "00631L",
+        "name": "元大台灣50正2",
+        "contribution_pct": -1.987548
+      },
+      {
+        "market": "TW",
+        "symbol": "00911",
+        "name": "兆豐洲際半導體",
+        "contribution_pct": -0.63802
+      },
+      {
+        "market": "US",
+        "symbol": "AMD",
+        "name": "Advanced Micro Devices Inc",
+        "contribution_pct": -0.627709
+      },
+      {
+        "market": "US",
+        "symbol": "OXY",
+        "name": "Occidental Petroleum Corp",
+        "contribution_pct": -0.567986
+      }
+    ],
+    "k9_oversold": [
+      {
+        "market": "US",
+        "symbol": "MUR",
+        "name": "Murphy Oil Corp",
+        "k9": 11.010114575574915
+      },
+      {
+        "market": "US",
+        "symbol": "LLY",
+        "name": "Eli Lilly & Co",
+        "k9": 12.570128998303543
+      },
+      {
+        "market": "US",
+        "symbol": "OXY",
+        "name": "Occidental Petroleum Corp",
+        "k9": 13.21345119608088
+      },
+      {
+        "market": "US",
+        "symbol": "AAPL",
+        "name": "Apple Inc",
+        "k9": 13.537322665146007
+      },
+      {
+        "market": "US",
+        "symbol": "CVX",
+        "name": "Chevron Corp",
+        "k9": 15.047155419613793
+      },
+      {
+        "market": "TW",
+        "symbol": "00956",
+        "name": "中信日經高股息",
+        "k9": 15.256316217705402
+      },
+      {
+        "market": "US",
+        "symbol": "XOM",
+        "name": "ExxonMobil Holdings Corp",
+        "k9": 15.500148730016553
+      },
+      {
+        "market": "US",
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "k9": 15.71152638867972
+      },
+      {
+        "market": "US",
+        "symbol": "MSFT",
+        "name": "Microsoft Corp",
+        "k9": 16.13686790147674
+      }
+    ],
+    "k9_overbought": [
+      {
+        "market": "US",
+        "symbol": "AVGO",
+        "name": "Broadcom Inc",
+        "k9": 83.7530212619422
+      },
+      {
+        "market": "US",
+        "symbol": "CSCO",
+        "name": "Cisco Systems Inc",
+        "k9": 83.00106860914569
+      }
+    ],
+    "changes": {
+      "added": [],
+      "removed": [],
+      "weight_shifts": []
+    }
+  },
+  "holdings": [
+    {
+      "market": "US",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp",
+      "weight_pct": 9.272448,
+      "unrealized_return_pct": -23.50276,
+      "contribution_pct": -2.542165,
+      "k9": 39.84779327714834
+    },
+    {
+      "market": "US",
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices Inc",
+      "weight_pct": 8.165685,
+      "unrealized_return_pct": -7.931258,
+      "contribution_pct": -0.627709,
+      "k9": 59.25486348173384
+    },
+    {
+      "market": "US",
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc",
+      "weight_pct": 7.58706,
+      "unrealized_return_pct": -1.295514,
+      "contribution_pct": -0.088862,
+      "k9": 33.31901604960564
+    },
+    {
+      "market": "US",
+      "symbol": "MSFT",
+      "name": "Microsoft Corp",
+      "weight_pct": 5.87747,
+      "unrealized_return_pct": -9.633906,
+      "contribution_pct": -0.559144,
+      "k9": 16.13686790147674
+    },
+    {
+      "market": "TW",
+      "symbol": "00631L",
+      "name": "元大台灣50正2",
+      "weight_pct": 5.412123,
+      "unrealized_return_pct": -29.155476,
+      "contribution_pct": -1.987548,
+      "k9": 29.609917923217022
+    },
+    {
+      "market": "US",
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufactu",
+      "weight_pct": 4.876516,
+      "unrealized_return_pct": -2.971954,
+      "contribution_pct": -0.133288,
+      "k9": 45.13465554614812
+    },
+    {
+      "market": "US",
+      "symbol": "LLY",
+      "name": "Eli Lilly & Co",
+      "weight_pct": 3.956493,
+      "unrealized_return_pct": -4.403155,
+      "contribution_pct": -0.162617,
+      "k9": 12.570128998303543
+    },
+    {
+      "market": "US",
+      "symbol": "AMZN",
+      "name": "Amazon.com Inc",
+      "weight_pct": 3.565728,
+      "unrealized_return_pct": 0.508684,
+      "contribution_pct": 0.016104,
+      "k9": 46.428780361300824
+    },
+    {
+      "market": "US",
+      "symbol": "ISRG",
+      "name": "Intuitive Surgical Inc",
+      "weight_pct": 3.028183,
+      "unrealized_return_pct": -6.883731,
+      "contribution_pct": -0.199764,
+      "k9": 37.6327474188389
+    },
+    {
+      "market": "US",
+      "symbol": "OXY",
+      "name": "Occidental Petroleum Corp",
+      "weight_pct": 2.911155,
+      "unrealized_return_pct": -17.941539,
+      "contribution_pct": -0.567986,
+      "k9": 13.21345119608088
+    },
+    {
+      "market": "TW",
+      "symbol": "00939",
+      "name": "統一台灣高息動能",
+      "weight_pct": 2.851286,
+      "unrealized_return_pct": -5.972222,
+      "contribution_pct": -0.161606,
+      "k9": 31.21303142885401
+    },
+    {
+      "market": "US",
+      "symbol": "ASML",
+      "name": "ASML Holding NV",
+      "weight_pct": 2.781434,
+      "unrealized_return_pct": 4.540965,
+      "contribution_pct": 0.107812,
+      "k9": 62.27686727489466
+    },
+    {
+      "market": "TW",
+      "symbol": "0052",
+      "name": "富邦科技",
+      "weight_pct": 2.661446,
+      "unrealized_return_pct": -14.039409,
+      "contribution_pct": -0.387885,
+      "k9": 33.170867291583036
+    },
+    {
+      "market": "TW",
+      "symbol": "0050",
+      "name": "元大台灣50",
+      "weight_pct": 2.495098,
+      "unrealized_return_pct": -14.137075,
+      "contribution_pct": -0.366588,
+      "k9": 32.225836118561894
+    },
+    {
+      "market": "TW",
+      "symbol": "00918",
+      "name": "大華優利高填息30",
+      "weight_pct": 2.44619,
+      "unrealized_return_pct": -5.400982,
+      "contribution_pct": -0.124627,
+      "k9": 33.6208414027813
+    },
+    {
+      "market": "TW",
+      "symbol": "00701",
+      "name": "國泰股利精選30",
+      "weight_pct": 2.381165,
+      "unrealized_return_pct": -4.08575,
+      "contribution_pct": -0.090514,
+      "k9": 30.653409333761815
+    },
+    {
+      "market": "TW",
+      "symbol": "00861",
+      "name": "元大全球未來通訊",
+      "weight_pct": 2.288347,
+      "unrealized_return_pct": -14.874246,
+      "contribution_pct": -0.356806,
+      "k9": 44.760449141390986
+    },
+    {
+      "market": "TW",
+      "symbol": "00911",
+      "name": "兆豐洲際半導體",
+      "weight_pct": 2.233378,
+      "unrealized_return_pct": -24.250303,
+      "contribution_pct": -0.63802,
+      "k9": 49.74891027009783
+    },
+    {
+      "market": "TW",
+      "symbol": "00960",
+      "name": "野村全球航運龍頭",
+      "weight_pct": 2.162991,
+      "unrealized_return_pct": -4.178145,
+      "contribution_pct": -0.084161,
+      "k9": 28.252628002464476
+    },
+    {
+      "market": "US",
+      "symbol": "MPC",
+      "name": "Marathon Petroleum Corp",
+      "weight_pct": 1.556448,
+      "unrealized_return_pct": -24.790404,
+      "contribution_pct": -0.457806,
+      "k9": 29.59597792418938
+    },
+    {
+      "market": "US",
+      "symbol": "META",
+      "name": "Meta Platforms Inc",
+      "weight_pct": 1.219781,
+      "unrealized_return_pct": 3.149897,
+      "contribution_pct": 0.033239,
+      "k9": 75.3694915359453
+    },
+    {
+      "market": "TW",
+      "symbol": "0055",
+      "name": "元大MSCI金融",
+      "weight_pct": 1.186893,
+      "unrealized_return_pct": -17.36141,
+      "contribution_pct": -0.22251,
+      "k9": 27.347804301301636
+    },
+    {
+      "market": "TW",
+      "symbol": "00956",
+      "name": "中信日經高股息",
+      "weight_pct": 1.08929,
+      "unrealized_return_pct": -2.639517,
+      "contribution_pct": -0.026352,
+      "k9": 15.256316217705402
+    },
+    {
+      "market": "TW",
+      "symbol": "00972",
+      "name": "野村日本動能高息",
+      "weight_pct": 1.040733,
+      "unrealized_return_pct": -3.03442,
+      "contribution_pct": -0.029063,
+      "k9": 20.385793002125578
+    },
+    {
+      "market": "US",
+      "symbol": "ABBV",
+      "name": "AbbVie Inc",
+      "weight_pct": 0.89082,
+      "unrealized_return_pct": 0.439653,
+      "contribution_pct": 0.00348,
+      "k9": 41.94277518234037
+    },
+    {
+      "market": "US",
+      "symbol": "BRK/B",
+      "name": "Berkshire Hathaway Inc",
+      "weight_pct": 0.872829,
+      "unrealized_return_pct": -1.588834,
+      "contribution_pct": -0.012575,
+      "k9": 25.434016658915557
+    },
+    {
+      "market": "US",
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "weight_pct": 0.872744,
+      "unrealized_return_pct": -1.598269,
+      "contribution_pct": -0.012649,
+      "k9": 15.71152638867972
+    },
+    {
+      "market": "US",
+      "symbol": "ETN",
+      "name": "Eaton Corp PLC",
+      "weight_pct": 0.852501,
+      "unrealized_return_pct": -3.880929,
+      "contribution_pct": -0.030715,
+      "k9": 37.66749189626707
+    },
+    {
+      "market": "TW",
+      "symbol": "00919",
+      "name": "群益台灣精選高息",
+      "weight_pct": 0.764015,
+      "unrealized_return_pct": -17.622423,
+      "contribution_pct": -0.145846,
+      "k9": 34.25434558095805
+    },
+    {
+      "market": "TW",
+      "symbol": "00878",
+      "name": "國泰永續高股息",
+      "weight_pct": 0.746935,
+      "unrealized_return_pct": -16.926303,
+      "contribution_pct": -0.135806,
+      "k9": 29.921978020030206
+    },
+    {
+      "market": "TW",
+      "symbol": "00949",
+      "name": "復華日本龍頭",
+      "weight_pct": 0.740151,
+      "unrealized_return_pct": -1.359833,
+      "contribution_pct": -0.009105,
+      "k9": 23.106821579918392
+    },
+    {
+      "market": "TW",
+      "symbol": "00886",
+      "name": "永豐美國科技",
+      "weight_pct": 0.700364,
+      "unrealized_return_pct": 0.53775,
+      "contribution_pct": 0.003343,
+      "k9": 42.98815591660232
+    },
+    {
+      "market": "US",
+      "symbol": "CIEN",
+      "name": "Ciena Corp",
+      "weight_pct": 0.683545,
+      "unrealized_return_pct": 15.603998,
+      "contribution_pct": 0.082332,
+      "k9": 65.46251241070469
+    },
+    {
+      "market": "TW",
+      "symbol": "00678",
+      "name": "群益那斯達克生技",
+      "weight_pct": 0.661089,
+      "unrealized_return_pct": -1.027254,
+      "contribution_pct": -0.006123,
+      "k9": 25.774012608301746
+    },
+    {
+      "market": "US",
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc",
+      "weight_pct": 0.622208,
+      "unrealized_return_pct": 5.230746,
+      "contribution_pct": 0.027599,
+      "k9": 61.26399717815038
+    },
+    {
+      "market": "US",
+      "symbol": "CSCO",
+      "name": "Cisco Systems Inc",
+      "weight_pct": 0.609126,
+      "unrealized_return_pct": 3.018486,
+      "contribution_pct": 0.015926,
+      "k9": 83.00106860914569
+    },
+    {
+      "market": "US",
+      "symbol": "PANW",
+      "name": "Palo Alto Networks Inc",
+      "weight_pct": 0.602614,
+      "unrealized_return_pct": 1.916776,
+      "contribution_pct": 0.010113,
+      "k9": 60.884829893643456
+    },
+    {
+      "market": "US",
+      "symbol": "XOM",
+      "name": "ExxonMobil Holdings Corp",
+      "weight_pct": 0.587647,
+      "unrealized_return_pct": -0.614334,
+      "contribution_pct": -0.003241,
+      "k9": 15.500148730016553
+    },
+    {
+      "market": "US",
+      "symbol": "V",
+      "name": "Visa Inc",
+      "weight_pct": 0.585291,
+      "unrealized_return_pct": -1.013141,
+      "contribution_pct": -0.005346,
+      "k9": 32.7902780686325
+    },
+    {
+      "market": "US",
+      "symbol": "AAPL",
+      "name": "Apple Inc",
+      "weight_pct": 0.581047,
+      "unrealized_return_pct": -1.730838,
+      "contribution_pct": -0.009132,
+      "k9": 13.537322665146007
+    },
+    {
+      "market": "TW",
+      "symbol": "00731",
+      "name": "復華富時高息低波",
+      "weight_pct": 0.58056,
+      "unrealized_return_pct": -7.779865,
+      "contribution_pct": -0.043705,
+      "k9": 35.29280693090439
+    },
+    {
+      "market": "TW",
+      "symbol": "0056",
+      "name": "元大高股息",
+      "weight_pct": 0.577905,
+      "unrealized_return_pct": -19.634622,
+      "contribution_pct": -0.125993,
+      "k9": 34.87754508197366
+    },
+    {
+      "market": "US",
+      "symbol": "MUR",
+      "name": "Murphy Oil Corp",
+      "weight_pct": 0.568058,
+      "unrealized_return_pct": -35.951466,
+      "contribution_pct": -0.284535,
+      "k9": 11.010114575574915
+    },
+    {
+      "market": "TW",
+      "symbol": "00875",
+      "name": "國泰網路資安",
+      "weight_pct": 0.517465,
+      "unrealized_return_pct": 2.103418,
+      "contribution_pct": 0.009513,
+      "k9": 50.188445037547886
+    },
+    {
+      "market": "US",
+      "symbol": "PARR",
+      "name": "Par Pacific Holdings Inc",
+      "weight_pct": 0.441715,
+      "unrealized_return_pct": -25.295074,
+      "contribution_pct": -0.133464,
+      "k9": 36.22318705566911
+    },
+    {
+      "market": "TW",
+      "symbol": "00938",
+      "name": "凱基優選30",
+      "weight_pct": 0.422222,
+      "unrealized_return_pct": -13.549618,
+      "contribution_pct": -0.059052,
+      "k9": 34.03266584926287
+    },
+    {
+      "market": "US",
+      "symbol": "NVT",
+      "name": "nVent Electric PLC",
+      "weight_pct": 0.346405,
+      "unrealized_return_pct": 17.171106,
+      "contribution_pct": 0.0453,
+      "k9": 58.75511438699857
+    },
+    {
+      "market": "US",
+      "symbol": "AVGO",
+      "name": "Broadcom Inc",
+      "weight_pct": 0.300603,
+      "unrealized_return_pct": 1.678658,
+      "contribution_pct": 0.004429,
+      "k9": 83.7530212619422
+    },
+    {
+      "market": "US",
+      "symbol": "ABT",
+      "name": "Abbott Laboratories",
+      "weight_pct": 0.29397,
+      "unrealized_return_pct": -0.564831,
+      "contribution_pct": -0.00149,
+      "k9": 34.29530316834601
+    },
+    {
+      "market": "US",
+      "symbol": "JPM",
+      "name": "JPMorgan Chase & Co",
+      "weight_pct": 0.278474,
+      "unrealized_return_pct": -5.806266,
+      "contribution_pct": -0.015318,
+      "k9": 21.039368430398017
+    },
+    {
+      "market": "US",
+      "symbol": "NOC",
+      "name": "Northrop Grumman Corp",
+      "weight_pct": 0.274018,
+      "unrealized_return_pct": -7.313881,
+      "contribution_pct": -0.019295,
+      "k9": 33.19181207937319
+    },
+    {
+      "market": "US",
+      "symbol": "CVX",
+      "name": "Chevron Corp",
+      "weight_pct": 0.264529,
+      "unrealized_return_pct": -10.523515,
+      "contribution_pct": -0.027763,
+      "k9": 15.047155419613793
+    },
+    {
+      "market": "TW",
+      "symbol": "2330",
+      "name": "台積電",
+      "weight_pct": 0.186411,
+      "unrealized_return_pct": 4.239401,
+      "contribution_pct": 0.006765,
+      "k9": 24.940456160229814
+    },
+    {
+      "market": "TW",
+      "symbol": "00713",
+      "name": "元大台灣高息低波",
+      "weight_pct": 0.115281,
+      "unrealized_return_pct": 0.979718,
+      "contribution_pct": 0.000998,
+      "k9": 38.85617081300446
+    },
+    {
+      "market": "US",
+      "symbol": "APLD",
+      "name": "Applied Digital Corp",
+      "weight_pct": 0.102623,
+      "unrealized_return_pct": -62.780831,
+      "contribution_pct": -0.15447,
+      "k9": 20.682192555479947
+    },
+    {
+      "market": "TW",
+      "symbol": "00913",
+      "name": "兆豐台灣晶圓製造",
+      "weight_pct": 0.06934,
+      "unrealized_return_pct": -24.893488,
+      "contribution_pct": -0.020508,
+      "k9": 39.132101756686275
+    },
+    {
+      "market": "TW",
+      "symbol": "00935",
+      "name": "野村臺灣新科技50",
+      "weight_pct": 0.059536,
+      "unrealized_return_pct": -23.368349,
+      "contribution_pct": -0.016201,
+      "k9": 35.33630268687964
+    },
+    {
+      "market": "TW",
+      "symbol": "00927",
+      "name": "群益半導體收益",
+      "weight_pct": 0.048094,
+      "unrealized_return_pct": -25.72625,
+      "contribution_pct": -0.014865,
+      "k9": 40.612550739791395
+    },
+    {
+      "market": "TW",
+      "symbol": "00961",
+      "name": "FT臺灣永續高息",
+      "weight_pct": 0.045525,
+      "unrealized_return_pct": 0.084317,
+      "contribution_pct": 3.4e-05,
+      "k9": 49.41880395012615
+    },
+    {
+      "market": "TW",
+      "symbol": "00894",
+      "name": "中信小資高價30",
+      "weight_pct": 0.025837,
+      "unrealized_return_pct": -29.866357,
+      "contribution_pct": -0.009818,
+      "k9": 39.28308032358635
+    },
+    {
+      "market": "TW",
+      "symbol": "00947",
+      "name": "台新臺灣IC設計",
+      "weight_pct": 0.025464,
+      "unrealized_return_pct": -30.53528,
+      "contribution_pct": -0.009989,
+      "k9": 47.230395282445215
+    },
+    {
+      "market": "TW",
+      "symbol": "00735",
+      "name": "國泰臺韓科技",
+      "weight_pct": 0.014574,
+      "unrealized_return_pct": -26.063348,
+      "contribution_pct": -0.004584,
+      "k9": 35.819000711582994
+    },
+    {
+      "market": "TW",
+      "symbol": "00728",
+      "name": "第一金工業30",
+      "weight_pct": 0.01386,
+      "unrealized_return_pct": -27.379784,
+      "contribution_pct": -0.004663,
+      "k9": 39.88152160633377
+    },
+    {
+      "market": "TW",
+      "symbol": "00420A",
+      "name": "主動野村亞洲科技",
+      "weight_pct": 0.007264,
+      "unrealized_return_pct": -7.454545,
+      "contribution_pct": -0.000522,
+      "k9": 39.95032938649991
+    }
+  ],
+  "fx_usd_twd": 33.12,
+  "fx_as_of": "2026-12-17"
+}
